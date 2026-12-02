@@ -4,11 +4,9 @@ import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import AiMark from '../../components/AiMark';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
 import DemoVideo from '../pantry/DemoVideo';
-import BalanceSim from './BalanceSim';
 import { loadSelfBalancingCopy } from './_copy';
 import { HTML_LANG, localize, type Lang } from '@/lib/i18n';
 import '../pantry/pantry.css';
-import './balance.css';
 
 export const URL = 'https://www.chiambucket.com/self-balancing-core';
 
@@ -17,8 +15,8 @@ const BackArrow = () => (
 );
 const I = '/images/self-balancing-core/';
 const V = '/videos/self-balancing-core/';
-/* the chapter rail: section id, and whether it is a sub-chapter */
-const RAIL = [['demo'], ['try'], ['how'], ['wheel', 1], ['loop', 1], ['tuning', 1], ['story'], ['gyro', 1], ['sign', 1], ['ceiling', 1], ['cable', 1], ['hardware']] as const;
+/* the chapter rail, by section id */
+const RAIL = ['demo', 'how', 'tuning', 'story', 'hardware'] as const;
 const MOMENTS = [0, 7, 33, 48]; // the demo's moments, in seconds
 const SHOP = [
   'https://shop.m5stack.com/products/m5stack-cores3-esp32s3-lotsdevelopment-kit',
@@ -41,7 +39,7 @@ export default async function SelfBalancingArticle({ lang }: { lang: Lang }) {
   };
 
   return (
-    <main className="art pt sb">
+    <main className="art pt">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ArticleScrollSpy />
 
@@ -72,7 +70,7 @@ export default async function SelfBalancingArticle({ lang }: { lang: Lang }) {
           <div className="art-rail-inner">
             <span className="hp-eyebrow">{c.chapters}</span>
             <nav className="art-chapters article-chapter-wrapper">
-              {RAIL.map(([id, sub]) => <a key={id} href={`#${id}`} className={sub ? 'sub' : undefined}>{c.rail[id]}</a>)}
+              {RAIL.map((id) => <a key={id} href={`#${id}`}>{c.rail[id]}</a>)}
             </nav>
           </div>
         </aside>
@@ -84,69 +82,28 @@ export default async function SelfBalancingArticle({ lang }: { lang: Lang }) {
             <DemoVideo base={V} label={c.demo.video} moments={MOMENTS.map((t, i) => ({ t, ...c.demo.moments[i] }))} />
           </section>
 
-          <section id="try" className="art-section" data-reveal>
-            <h2>{c.try.h}</h2>
-            <p>{c.try.p}</p>
-            <BalanceSim t={c.sim} />
-            <p className="pt-note">{c.try.note}</p>
-          </section>
-
           <section id="how" className="art-section" data-reveal>
             <h2>{c.how.h}</h2>
-            <p>{c.how.p}</p>
-          </section>
-
-          <section id="wheel" className="art-section" data-reveal>
-            <h3>{c.wheel.h}</h3>
-            <p>{c.wheel.p}</p>
-          </section>
-
-          <section id="loop" className="art-section" data-reveal>
-            <h3>{c.loop.h}</h3>
-            <p>{c.loop.p1}</p>
-            <p>{c.loop.p2}</p>
-            <p>{c.loop.p3}</p>
+            <p>{c.how.p1}</p>
+            <p>{c.how.p2}</p>
           </section>
 
           <section id="tuning" className="art-section" data-reveal>
-            <h3>{c.tuning.h}</h3>
-            <div className="sb-tuning">
-              <div>
-                <p>{c.tuning.p1}</p>
-                <p>{c.tuning.p2}</p>
-              </div>
-              <figure className="sb-desk">
-                <img src={I + 'desk.webp'} alt={c.tuning.alt} loading="lazy" width={1000} height={1333} />
-                <figcaption>{c.tuning.caption}</figcaption>
-              </figure>
-            </div>
+            <h2>{c.tuning.h}</h2>
+            <p>{c.tuning.p}</p>
+            <figure className="art-fig">
+              <img src={I + 'desk.webp'} alt={c.tuning.alt} loading="lazy" width={1400} height={1018} />
+              <figcaption>{c.tuning.caption}</figcaption>
+            </figure>
           </section>
 
           <section id="story" className="art-section" data-reveal>
             <h2>{c.story.h}</h2>
-            <p>{c.story.p}</p>
-          </section>
-
-          <section id="gyro" className="art-section" data-reveal>
-            <h3>{c.gyro.h}</h3>
-            <p>{c.gyro.p}</p>
-          </section>
-
-          <section id="sign" className="art-section" data-reveal>
-            <h3>{c.sign.h}</h3>
-            <p>{c.sign.p1}</p>
-            <p>{c.sign.p2}</p>
-          </section>
-
-          <section id="ceiling" className="art-section" data-reveal>
-            <h3>{c.ceiling.h}</h3>
-            <p>{c.ceiling.p1}</p>
-            <p>{c.ceiling.p2}</p>
-          </section>
-
-          <section id="cable" className="art-section" data-reveal>
-            <h3>{c.cable.h}</h3>
-            <p>{c.cable.p}</p>
+            <p>{c.story.p1}</p>
+            <ul>
+              {c.story.problems.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+            <p>{c.story.p2}</p>
           </section>
 
           <section id="hardware" className="art-section" data-reveal>

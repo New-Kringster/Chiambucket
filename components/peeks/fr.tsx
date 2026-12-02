@@ -117,12 +117,12 @@ export function PeekBody({ id }: { id: string }) {
         {hero('The CoreS3 balancing on one corner with the Roller485 on its back', ['Internship Project'], 'internship')}
         <div className="hp-rd-body">
           <h2 className="hp-md-title">Self-Balancing Core</h2>
-          <p className="hp-md-meta">M5Stack CoreS3 · Unit Roller485 · C++</p>
-          <p className="hp-rd-lead">A CoreS3 that stands on one corner by itself. The Roller485 on its back is a reaction wheel, and speeding it up one way pushes the body back the other way whenever it starts to tip.</p>
-          {chapter('01', 'One wheel, one axis', <p>Standing on a corner, it can only fall left or right in the plane of its screen, and the Roller spins about that same axis, so one motor is enough to catch it.</p>)}
-          {chapter('02', 'Tuned over Wi-Fi', <><p>The USB cable was stiff enough to prop it up, so the CoreS3 serves a page with live graphs and a slider for every gain, and firmware updates go over Wi-Fi too.</p><img className="hp-rd-fig" src="/images/self-balancing-core/desk.webp" alt="The CoreS3 balancing on my desk with BALANCING on its screen" loading="lazy" /></>)}
-          {chapter('03', 'The wrong sign', <p>It only slowed its fall until I flipped the sign of the term that keeps the wheel slow, and then it balanced for 345 seconds on battery alone.</p>)}
-          {cta('Push it yourself', 'The article has a working copy of its controller, the demo video and how it learned to stand.', 'Read the full article', '/self-balancing-core')}
+          <p className="hp-md-meta">M5Stack CoreS3 · Unit Roller485</p>
+          <p className="hp-rd-lead">A CoreS3 that balances on one corner by itself. The Roller485 on its back spins to push it back up whenever it starts to tip.</p>
+          {chapter('01', 'How it works', <p>Standing on a corner, it can only fall to the left or to the right, and spinning the wheel one way pushes it the other way, so one motor is enough to catch it.</p>)}
+          {chapter('02', 'Tuning it', <><p>The USB cable was stiff enough to hold it up, so I tuned it over Wi-Fi from a web page with live graphs and sliders.</p><img className="hp-rd-fig" src="/images/self-balancing-core/desk.webp" alt="The CoreS3 balancing on my desk with BALANCING on its screen" loading="lazy" /></>)}
+          {chapter('03', 'Getting it to stand', <p>At first it only slowed its fall, and once I fixed three problems it balanced for almost six minutes on battery alone.</p>)}
+          {cta('Watch it balance', 'The article has the demo video and how it learned to stand.', 'Read the full article', '/self-balancing-core')}
         </div>
       </>
     );

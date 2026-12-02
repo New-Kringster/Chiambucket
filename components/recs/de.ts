@@ -44,7 +44,7 @@ const de: RecsCopy = {
   },
   'proj-balancer': {
     title: 'Self-Balancing Core',
-    blurb: 'An M5Stack CoreS3 that balances on one corner by itself, with the Unit Roller485 on its back as a reaction wheel and every gain tuned from a browser over Wi-Fi.',
+    blurb: 'An M5Stack CoreS3 that balances on one corner by itself, with the Roller485 on its back spinning to push it back up whenever it starts to tip.',
     alt: 'The CoreS3 balancing on one corner with the Roller485 on its back',
   },
   'proj-lora': {
