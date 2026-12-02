@@ -27,7 +27,7 @@ import { COVERS, type PeekLang } from './peeks/kit';
 
 /* Project order = the homepage gallery order (also the ALL_PROJECTS order). */
 export const PEEK_ORDER: string[] = [
-  'proj-waterslop', 'proj-june', 'proj-pip', 'proj-lidar', 'proj-beadreader', 'proj-pantry', 'proj-ruler', 'proj-cadmouse', 'proj-lora', 'proj-lumen', 'proj-ema', 'proj-pandus', 'proj-elecf',
+  'proj-waterslop', 'proj-june', 'proj-pip', 'proj-lidar', 'proj-beadreader', 'proj-pantry', 'proj-ruler', 'proj-cadmouse', 'proj-balancer', 'proj-lora', 'proj-lumen', 'proj-ema', 'proj-pandus', 'proj-elecf',
   'proj-kauli', 'proj-sol', 'proj-copyboard', 'proj-webdev', 'proj-mc',
 ];
 

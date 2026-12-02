@@ -1,0 +1,119 @@
+/* ───────────── Self-Balancing Core (/self-balancing-core) ─────────────
+   Shares pantry.css for the demo player, the parts list and the CoreS3 photo
+   frame (main carries .pt and .sb). Here: the tuning row with the desk photo,
+   and the Try it section (.sbx-*, BalanceSim.tsx): the CoreS3 on its corner
+   with the Roller peeking out behind it, the panel of readouts and gains, and
+   the eight-second graph. The screen's colours are the firmware's. */
+.sb { --sb-green: #30d158; --sb-red: #ff453a; --sb-ember: 255, 106, 61; }
+
+/* ── Tuning over Wi-Fi: the words beside the desk photo ── */
+.sb-tuning { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 250px); gap: clamp(18px, 3vw, 32px); align-items: start; }
+.sb-tuning p:first-child { margin-top: 0; }
+.sb-desk { margin: 0; }
+.sb-desk img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; display: block; border: 1px solid rgba(255, 255, 255, 0.08); }
+.sb-desk figcaption { font-family: 'inter'; font-size: 0.78rem; line-height: 1.5; color: rgba(232, 232, 232, 0.5); margin-top: 8px; }
+
+/* ───────────── Try it (BalanceSim) ───────────── */
+.sbx { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(14px, 2.4vw, 24px); margin: 22px 0 8px; align-items: stretch; }
+/* the site sets a display face on every element, so the widget sets its own on everything inside */
+.sbx, .sbx * { font-family: 'dmsans', system-ui, sans-serif; }
+.sbx .sbx-screen, .sbx .sbx-screen *, .sbx .sbx-read dd, .sbx .sbx-gain-head output { font-family: var(--pt-mono); }
+
+/* the stage: one CoreS3 on its corner, the floor line at 86 % */
+.sbx-stage {
+  --w: 40cqw;
+  position: relative; aspect-ratio: 5 / 4; width: 100%; border-radius: 18px; overflow: hidden; container-type: inline-size;
+  background:
+    radial-gradient(60% 50% at 50% 62%, rgba(var(--sb-ember), 0.16), transparent 70%),
+    radial-gradient(120% 90% at 50% 0%, rgba(var(--sa-accent), 0.08), transparent 60%),
+    #050505;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 34px 60px -36px rgba(0, 0, 0, 0.9);
+  cursor: pointer; outline: none; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.sbx-stage:focus-visible { box-shadow: 0 0 0 3px rgba(var(--sa-accent), 0.85), 0 34px 60px -36px rgba(0, 0, 0, 0.9); }
+.sbx-floor { position: absolute; left: 0; right: 0; top: 86%; bottom: 0; border-top: 1px solid rgba(255, 255, 255, 0.2); background: linear-gradient(rgba(255, 255, 255, 0.05), transparent 70%); }
+/* the arm is a point on the floor; turning it tips the body about its corner */
+.sbx-arm { position: absolute; left: 50%; top: 86%; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+.sbx-body { position: absolute; width: var(--w); height: var(--w); left: calc(var(--w) / -2); top: calc(var(--w) * -1.2071); transform: rotate(-45deg); }
+.sbx .sbx-core { position: absolute; inset: 0; z-index: 1; }
+.sbx .sbx-core .pt-core-frame { filter: brightness(0.6) contrast(1.15) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.6)); } /* the SE photo is lighter than the CoreS3's dark grey */
+/* the Roller485 on its back, flush with the top-right corner, peeking out above it */
+.sbx-roller { position: absolute; z-index: 0; width: 74%; aspect-ratio: 1; right: 2%; top: -8%; border-radius: 50%; background: #18191c; box-shadow: 0 0 0 calc(var(--w) * 0.018) #b3262e, 0 8px 18px rgba(0, 0, 0, 0.6); overflow: hidden; }
+.sbx-roller-rim { position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(#2b2d33 0deg 12deg, #5a5e68 12deg 15deg); will-change: transform; }
+.sbx-roller-rim::after { content: ''; position: absolute; inset: 9%; border-radius: 50%; background: radial-gradient(circle, #222428 0 55%, #15161a 56%); }
+
+/* its screen, in the panel's own pixels: 1 --u is one of 320 across */
+.sbx-screen { --u: calc(100cqw / 320); position: absolute; inset: 0; background: #000; color: #f5f5f7; font-family: var(--pt-mono); }
+.sbx-screen > * { position: absolute; white-space: nowrap; }
+.sbx-pill { left: calc(var(--u) * 14); top: calc(var(--u) * 14); padding: calc(var(--u) * 5) calc(var(--u) * 14); border-radius: calc(var(--u) * 16); background: var(--sb-green); color: #000; font-size: calc(var(--u) * 17); font-weight: 700; letter-spacing: 0.04em; }
+.sbx-pill.is-fallen { background: var(--sb-red); color: #fff; }
+.sbx-big { right: calc(var(--u) * 18); top: calc(var(--u) * 50); font-size: calc(var(--u) * 78); font-weight: 700; line-height: 1; color: var(--sb-green); font-variant-numeric: tabular-nums; }
+.is-fallen .sbx-big { color: var(--sb-red); }
+.sbx-small { right: calc(var(--u) * 18); top: calc(var(--u) * 138); font-size: calc(var(--u) * 13); color: #9a9a9e; }
+.sbx-line { left: calc(var(--u) * 18); top: calc(var(--u) * 172); font-size: calc(var(--u) * 16); font-variant-numeric: tabular-nums; }
+.sbx-bar { left: calc(var(--u) * 18); right: calc(var(--u) * 18); top: calc(var(--u) * 204); height: calc(var(--u) * 14); border: calc(var(--u) * 1.5) solid #4a4a4e; overflow: hidden; }
+.sbx-bar i { position: absolute; inset: 0; }
+.sbx-bar i::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: calc(var(--u) * 5); margin-left: calc(var(--u) * -2.5); background: var(--sb-green); }
+
+.sbx-hint { position: absolute; left: 50%; top: 5%; transform: translateX(-50%); margin: 0 !important; padding: 7px 14px; border-radius: 999px; white-space: nowrap; background: rgba(255, 255, 255, 0.92); color: #111 !important; font: 600 0.82rem / 1 'dmsans', system-ui, sans-serif !important; pointer-events: none; animation: sbx-hint 0.5s 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes sbx-hint { from { opacity: 0; transform: translate(-50%, -6px); } }
+
+/* the panel: readouts, pushes, gains */
+.sbx-panel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.sbx-read { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.sbx-read > div { padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.09); background: rgba(255, 255, 255, 0.03); transition: border-color 0.2s ease, background-color 0.2s ease; }
+.sbx-read dt { font-weight: 500; font-size: 0.74rem; line-height: 1.2; color: rgba(232, 232, 232, 0.55); }
+.sbx-read dd { margin: 4px 0 0; font-weight: 700; font-size: 1.12rem; line-height: 1.1; color: #f0f0f0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sbx-read dd small { font-size: 0.7em; font-weight: 500; color: rgba(232, 232, 232, 0.5); }
+.sbx-read > div.is-hot { border-color: rgba(var(--sb-ember), 0.6); background: rgba(var(--sb-ember), 0.1); }
+.sbx-read > div.is-hot dd { color: rgb(var(--sb-ember)); }
+
+.sbx-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.sbx button {
+  font-weight: 600; font-size: 0.86rem; line-height: 1; color: rgba(240, 240, 240, 0.9); cursor: pointer;
+  padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.04);
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); touch-action: manipulation;
+}
+.sbx button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.28); }
+.sbx button:active:not(:disabled) { transform: scale(0.96); }
+.sbx button:focus-visible { outline: 2px solid rgba(var(--sa-accent), 0.9); outline-offset: 2px; }
+.sbx button:disabled { opacity: 0.4; cursor: not-allowed; }
+.sbx .sbx-reset { margin-left: auto; }
+.sbx .sbx-reset.is-due { background: rgba(var(--sa-accent), 0.92); border-color: transparent; color: #140d05; }
+.sbx .sbx-reset.is-due:hover { background: rgb(var(--sa-accent)); }
+
+.sbx-gains { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; padding: 14px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.09); background: rgba(255, 255, 255, 0.025); }
+.sbx-gain { display: grid; gap: 4px; min-width: 0; }
+.sbx-gain-head { display: flex; justify-content: space-between; align-items: baseline; }
+.sbx-gain-head b { font-weight: 700; font-size: 0.92rem; line-height: 1; color: #f0f0f0; }
+.sbx-gain-head output { font-weight: 600; font-size: 0.86rem; line-height: 1; color: rgba(var(--sa-accent), 0.95); font-variant-numeric: tabular-nums; }
+.sbx-gain input[type='range'] { width: 100%; accent-color: rgb(var(--sa-accent)); margin: 2px 0; cursor: pointer; }
+.sbx-help { font-weight: 400; font-size: 0.76rem; line-height: 1.35; color: rgba(232, 232, 232, 0.52); }
+.sbx-sign { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); cursor: pointer; font-weight: 500; font-size: 0.86rem; line-height: 1.3; color: rgba(232, 232, 232, 0.82); }
+.sbx-sign input { width: 17px; height: 17px; accent-color: rgb(var(--sb-ember)); cursor: pointer; flex: none; }
+.sbx .sbx-mine { grid-column: 1 / -1; justify-self: start; padding: 8px 12px; font-size: 0.8rem; }
+
+/* the graph: tilt on top, wheel speed below with its top speed dashed */
+.sbx-graph { grid-column: 1 / -1; position: relative; margin: 0; padding: 0; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.09); background: rgba(0, 0, 0, 0.35); overflow: hidden; }
+.sbx-graph canvas { display: block; width: 100%; height: 190px; }
+.sbx-graph-labels { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr 1fr; pointer-events: none; }
+.sbx-graph-labels span { justify-self: start; align-self: start; border-radius: 0 0 10px 0; background: rgba(8, 9, 12, 0.82); padding: 7px 12px; font-weight: 500; font-size: 0.74rem; line-height: 1.2; color: rgba(232, 232, 232, 0.55); }
+.sbx-graph-labels::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.sbx-graph-labels em { font-style: normal; margin-left: 8px; color: rgba(var(--sb-ember), 0.85); }
+.sbx-graph-labels em::before { content: ''; display: inline-block; width: 14px; margin-right: 6px; vertical-align: middle; border-top: 1px dashed rgba(var(--sb-ember), 0.85); }
+
+@media (max-width: 860px) {
+  .sbx { grid-template-columns: minmax(0, 1fr); }
+  .sbx-stage { --w: 36cqw; }
+  .sb-tuning { grid-template-columns: minmax(0, 1fr); }
+  .sb-desk { max-width: 320px; }
+}
+@media (max-width: 420px) {
+  .sbx-gains { grid-template-columns: minmax(0, 1fr); }
+  .sbx-read dd { font-size: 1rem; }
+  .sbx .sbx-reset { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sbx-hint { animation: none; }
+}

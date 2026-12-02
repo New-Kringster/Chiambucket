@@ -42,6 +42,11 @@ const zh: RecsCopy = {
     blurb: '把 M5Stack Capsule 变成 Onshape 用的无线 3D 鼠标：点一下按钮，在手里转动它，屏幕上的模型就跟着转。',
     alt: '用作 3D 鼠标的 M5Stack Capsule v1.1',
   },
+  'proj-balancer': {
+    title: 'Self-Balancing Core',
+    blurb: 'An M5Stack CoreS3 that balances on one corner by itself, with the Unit Roller485 on its back as a reaction wheel and every gain tuned from a browser over Wi-Fi.',
+    alt: 'The CoreS3 balancing on one corner with the Roller485 on its back',
+  },
   'proj-lora': {
     title: 'LoRA Messenger',
     blurb: '两台 ESP32 手持设备，用 LoRa 发文字，用 ESP-NOW 实现粗糙的双向语音，用的是我在 KiCAD 里设计的第一块 PCB，外壳在 Onshape 里建模。',

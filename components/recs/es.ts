@@ -42,6 +42,11 @@ const es: RecsCopy = {
     blurb: 'Una M5Stack Capsule convertida en ratón 3D inalámbrico para Onshape: haz clic en su botón, gírala en la mano y el modelo de la pantalla gira con ella.',
     alt: 'La M5Stack Capsule v1.1 que hace de ratón 3D',
   },
+  'proj-balancer': {
+    title: 'Self-Balancing Core',
+    blurb: 'An M5Stack CoreS3 that balances on one corner by itself, with the Unit Roller485 on its back as a reaction wheel and every gain tuned from a browser over Wi-Fi.',
+    alt: 'The CoreS3 balancing on one corner with the Roller485 on its back',
+  },
   'proj-lora': {
     title: 'LoRA Messenger',
     blurb: 'Dos dispositivos de mano con ESP32 que envían texto por LoRa y voz bidireccional básica por ESP-NOW, en mi primera PCB, diseñada en KiCAD, con una carcasa modelada en Onshape.',

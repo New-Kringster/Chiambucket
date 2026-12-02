@@ -37,7 +37,7 @@ export type PeekLang = {
 /* The cover each project's reader opens with (its hero), also the peek of the next one. */
 export const COVERS: Record<string, string> = {
   'proj-june': '/images/ProjJuneBanner1.webp', 'proj-lora': '/images/borlocator-pf-context.webp',
-  'proj-waterslop': '/images/ocr-reader-pf-context.webp', 'proj-pip': '/images/pip-pf-context.webp', 'proj-pantry': '/images/pantry-pf-context.webp', 'proj-ruler': '/images/scroll-ruler-pf-context.webp', 'proj-cadmouse': '/images/cad-mouse-pf-context.webp', 'proj-lidar': '/images/stackchan-lidar-pf-context.webp',
+  'proj-waterslop': '/images/ocr-reader-pf-context.webp', 'proj-pip': '/images/pip-pf-context.webp', 'proj-pantry': '/images/pantry-pf-context.webp', 'proj-ruler': '/images/scroll-ruler-pf-context.webp', 'proj-cadmouse': '/images/cad-mouse-pf-context.webp', 'proj-balancer': '/images/self-balancing-core-pf-context.webp', 'proj-lidar': '/images/stackchan-lidar-pf-context.webp',
   'proj-lumen': '/images/lumen-pf-context.webp', 'proj-beadreader': '/images/beadreader-pf-context.webp',
   'proj-ema': '/images/Ema-pf-context.webp', 'proj-pandus': '/images/pandusarticle.webp',
   'proj-elecf': '/images/elef2-pf-context.webp', 'proj-kauli': '/images/kauli3-pf-context.webp',

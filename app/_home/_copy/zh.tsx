@@ -196,6 +196,7 @@ const zh: HomeCopy = {
     'proj-pantry': { title: '食品保质期追踪器', blurb: '一个贴在冰箱门上的保质期追踪器，扫一下条形码，选好过期日期，屏幕就会告诉你该先吃什么。' },
     'proj-ruler': { title: '滚轮尺', blurb: '用 AtomS3R 和 Unit Scroll 做的数字尺子，滚轮沿着什么滚，它就量什么。' },
     'proj-cadmouse': { title: '3D CAD 鼠标', blurb: '一个当作 Onshape 无线 3D 鼠标用的 M5Stack Capsule，你在手里转它，模型就跟着转。' },
+    'proj-balancer': { title: 'Self-Balancing Core', blurb: 'A CoreS3 that balances on one corner by itself, with the Roller485 on its back as a reaction wheel.' },
     'proj-lora': { title: 'LoRA Messenger', blurb: '两台 ESP32 手持设备，通过 LoRa 发文字，通过 ESP-NOW 进行粗糙的双向语音，用的是我的第一块 PCB。' },
     'proj-lumen': { title: 'LUMEN', blurb: '一个用 ESP32 声控的房间，Whisper 和 DeepSeek 把语音变成一条 JSON 指令，再通过 MQTT 发出去。' },
     'proj-ema': { title: 'EMA 智能家居', blurb: '一个拿了 A 的团队智能家居项目，四个 BeagleBone Black 节点向一台 SocketIO 服务器汇报，配有实时 3D 仪表盘。' },

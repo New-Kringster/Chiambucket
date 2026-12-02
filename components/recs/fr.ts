@@ -42,6 +42,11 @@ const fr: RecsCopy = {
     blurb: 'Un M5Stack Capsule en souris 3D sans fil pour Onshape : clique sur son bouton, tourne-le dans ta main et le modèle à l’écran tourne avec.',
     alt: 'Le M5Stack Capsule v1.1 qui sert de souris 3D',
   },
+  'proj-balancer': {
+    title: 'Self-Balancing Core',
+    blurb: 'An M5Stack CoreS3 that balances on one corner by itself, with the Unit Roller485 on its back as a reaction wheel and every gain tuned from a browser over Wi-Fi.',
+    alt: 'The CoreS3 balancing on one corner with the Roller485 on its back',
+  },
   'proj-lora': {
     title: 'LoRA Messenger',
     blurb: 'Deux appareils portables ESP32 qui envoient du texte par LoRa et une voix bidirectionnelle sommaire par ESP-NOW, sur mon premier PCB, conçu dans KiCAD, avec un boîtier modélisé dans Onshape.',

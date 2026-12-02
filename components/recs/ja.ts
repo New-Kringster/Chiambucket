@@ -42,6 +42,11 @@ const ja: RecsCopy = {
     blurb: 'M5Stack Capsule を Onshape 用のワイヤレス 3D マウスにしました。ボタンをクリックして手の中で回すと、画面のモデルも一緒に回ります。',
     alt: '3D マウスとして使う M5Stack Capsule v1.1',
   },
+  'proj-balancer': {
+    title: 'Self-Balancing Core',
+    blurb: 'An M5Stack CoreS3 that balances on one corner by itself, with the Unit Roller485 on its back as a reaction wheel and every gain tuned from a browser over Wi-Fi.',
+    alt: 'The CoreS3 balancing on one corner with the Roller485 on its back',
+  },
   'proj-lora': {
     title: 'LoRA Messenger',
     blurb: 'LoRa でテキストを、ESP-NOW でざっくりした双方向の音声を送る ESP32 の携帯端末 2 台です。KiCAD で設計した初めての基板に、Onshape でモデリングしたケースを組み合わせました。',

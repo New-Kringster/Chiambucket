@@ -7,7 +7,7 @@ import { usePeekKit, type PeekLabels } from './kit';
 
 export const TITLES: Record<string, string> = {
   'proj-june': 'Project June', 'proj-lora': 'LoRA Messenger', 'proj-lumen': 'LUMEN',
-  'proj-beadreader': 'BeadReader', 'proj-waterslop': 'OCR Reader', 'proj-pip': 'Pip', 'proj-pantry': 'Pantry Expiry Tracker', 'proj-ruler': 'Scroll Ruler', 'proj-cadmouse': '3D CAD Mouse', 'proj-lidar': 'Stack-chan LiDAR',
+  'proj-beadreader': 'BeadReader', 'proj-waterslop': 'OCR Reader', 'proj-pip': 'Pip', 'proj-pantry': 'Pantry Expiry Tracker', 'proj-ruler': 'Scroll Ruler', 'proj-cadmouse': '3D CAD Mouse', 'proj-balancer': 'Self-Balancing Core', 'proj-lidar': 'Stack-chan LiDAR',
   'proj-ema': 'EMA Smart Home', 'proj-pandus': 'Pandus Dispenser', 'proj-elecf': 'ELEC-F Concept',
   'proj-kauli': 'Kauli Concept', 'proj-sol': 'Series One Light', 'proj-copyboard': 'Copy Board',
   'proj-webdev': 'Web Development', 'proj-mc': 'Minecraft Live Map',
@@ -109,6 +109,20 @@ export function PeekBody({ id }: { id: string }) {
           {chapter('02', 'Suivre ta main', <><p>Elle envoie la vitesse à laquelle ta main tourne, mesurée par son gyroscope, pour que le modèle tourne du même angle que ta main. Maintenir le bouton fait un panoramique à la place, et la torsion zoome.</p><img className="hp-rd-fig" src="/images/cad-mouse/hold.webp" alt="Faire tourner un boîtier dans Onshape avec la Capsule" loading="lazy" /></>)}
           {chapter('03', 'Testé hors de l’appareil', <p>Les calculs de mouvement et les gestes du bouton sont dans une seule bibliothèque sans code matériel, si bien que 19 tests unitaires les vérifient sur un ordinateur avant chaque flash.</p>)}
           {cta('Tourne-la toi-même', 'L’article a une copie qui marche de ses commandes, la vidéo de démo et comment en monter une.', 'Lire l’article complet', '/cad-mouse')}
+        </div>
+      </>
+    );
+    case 'proj-balancer': return (
+      <>
+        {hero('The CoreS3 balancing on one corner with the Roller485 on its back', ['Internship Project'], 'internship')}
+        <div className="hp-rd-body">
+          <h2 className="hp-md-title">Self-Balancing Core</h2>
+          <p className="hp-md-meta">M5Stack CoreS3 · Unit Roller485 · C++</p>
+          <p className="hp-rd-lead">A CoreS3 that stands on one corner by itself. The Roller485 on its back is a reaction wheel, and speeding it up one way pushes the body back the other way whenever it starts to tip.</p>
+          {chapter('01', 'One wheel, one axis', <p>Standing on a corner, it can only fall left or right in the plane of its screen, and the Roller spins about that same axis, so one motor is enough to catch it.</p>)}
+          {chapter('02', 'Tuned over Wi-Fi', <><p>The USB cable was stiff enough to prop it up, so the CoreS3 serves a page with live graphs and a slider for every gain, and firmware updates go over Wi-Fi too.</p><img className="hp-rd-fig" src="/images/self-balancing-core/desk.webp" alt="The CoreS3 balancing on my desk with BALANCING on its screen" loading="lazy" /></>)}
+          {chapter('03', 'The wrong sign', <p>It only slowed its fall until I flipped the sign of the term that keeps the wheel slow, and then it balanced for 345 seconds on battery alone.</p>)}
+          {cta('Push it yourself', 'The article has a working copy of its controller, the demo video and how it learned to stand.', 'Read the full article', '/self-balancing-core')}
         </div>
       </>
     );

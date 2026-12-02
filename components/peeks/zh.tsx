@@ -8,7 +8,7 @@ import { usePeekKit, type PeekLabels } from './kit';
 
 export const TITLES: Record<string, string> = {
   'proj-june': 'Project June', 'proj-lora': 'LoRA Messenger', 'proj-lumen': 'LUMEN',
-  'proj-beadreader': 'BeadReader', 'proj-waterslop': 'OCR Reader', 'proj-pip': 'Pip', 'proj-pantry': '食品保质期追踪器', 'proj-ruler': '滚轮尺', 'proj-cadmouse': '3D CAD 鼠标', 'proj-lidar': 'Stack-chan LiDAR',
+  'proj-beadreader': 'BeadReader', 'proj-waterslop': 'OCR Reader', 'proj-pip': 'Pip', 'proj-pantry': '食品保质期追踪器', 'proj-ruler': '滚轮尺', 'proj-cadmouse': '3D CAD 鼠标', 'proj-balancer': 'Self-Balancing Core', 'proj-lidar': 'Stack-chan LiDAR',
   'proj-ema': 'EMA 智能家居', 'proj-pandus': 'Pandus 分配器', 'proj-elecf': 'ELEC-F 概念',
   'proj-kauli': 'Kauli 概念', 'proj-sol': 'Series One Light', 'proj-copyboard': 'Copy Board',
   'proj-webdev': '网页开发', 'proj-mc': 'Minecraft 实时地图',
@@ -110,6 +110,20 @@ export function PeekBody({ id }: { id: string }) {
           {chapter('02', '跟着你的手走', <><p>它用陀螺仪测出你的手转得有多快再发出去，所以模型转过的角度和你的手一样。按住按钮就变成平移，扭一扭就能缩放。</p><img className="hp-rd-fig" src="/images/cad-mouse/hold.webp" alt="用 Capsule 在 Onshape 里转动一个外壳" loading="lazy" /></>)}
           {chapter('03', '离开设备也能测试', <p>运动计算和按钮手势都放在一个没有硬件代码的库里，所以每次烧录前，19 个单元测试会先在电脑上把它们检查一遍。</p>)}
           {cta('自己转转看', '文章里有一个能操作的控制副本、演示视频，以及怎么自己搭一个。', '阅读全文', '/cad-mouse')}
+        </div>
+      </>
+    );
+    case 'proj-balancer': return (
+      <>
+        {hero('The CoreS3 balancing on one corner with the Roller485 on its back', ['Internship Project'], 'internship')}
+        <div className="hp-rd-body">
+          <h2 className="hp-md-title">Self-Balancing Core</h2>
+          <p className="hp-md-meta">M5Stack CoreS3 · Unit Roller485 · C++</p>
+          <p className="hp-rd-lead">A CoreS3 that stands on one corner by itself. The Roller485 on its back is a reaction wheel, and speeding it up one way pushes the body back the other way whenever it starts to tip.</p>
+          {chapter('01', 'One wheel, one axis', <p>Standing on a corner, it can only fall left or right in the plane of its screen, and the Roller spins about that same axis, so one motor is enough to catch it.</p>)}
+          {chapter('02', 'Tuned over Wi-Fi', <><p>The USB cable was stiff enough to prop it up, so the CoreS3 serves a page with live graphs and a slider for every gain, and firmware updates go over Wi-Fi too.</p><img className="hp-rd-fig" src="/images/self-balancing-core/desk.webp" alt="The CoreS3 balancing on my desk with BALANCING on its screen" loading="lazy" /></>)}
+          {chapter('03', 'The wrong sign', <p>It only slowed its fall until I flipped the sign of the term that keeps the wheel slow, and then it balanced for 345 seconds on battery alone.</p>)}
+          {cta('Push it yourself', 'The article has a working copy of its controller, the demo video and how it learned to stand.', 'Read the full article', '/self-balancing-core')}
         </div>
       </>
     );

@@ -42,6 +42,11 @@ const ru: RecsCopy = {
     blurb: 'M5Stack Capsule в роли беспроводной 3D-мыши для Onshape: нажмите кнопку, поверните его в руке, и модель на экране повернётся вместе с ним.',
     alt: 'M5Stack Capsule v1.1, который работает как 3D-мышь',
   },
+  'proj-balancer': {
+    title: 'Self-Balancing Core',
+    blurb: 'An M5Stack CoreS3 that balances on one corner by itself, with the Unit Roller485 on its back as a reaction wheel and every gain tuned from a browser over Wi-Fi.',
+    alt: 'The CoreS3 balancing on one corner with the Roller485 on its back',
+  },
   'proj-lora': {
     title: 'LoRA Messenger',
     blurb: 'Два портативных устройства на ESP32, которые передают текст по LoRa и грубый двусторонний голос по ESP-NOW. Это моя первая плата, разведённая в KiCAD, а корпус смоделирован в Onshape.',

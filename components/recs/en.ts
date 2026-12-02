@@ -41,6 +41,11 @@ const en = {
     blurb: 'An M5Stack Capsule as a wireless 3D mouse for Onshape: click its button and turn it in your hand, and the model on the screen turns with it.',
     alt: 'The M5Stack Capsule v1.1 that works as the 3D mouse',
   },
+  'proj-balancer': {
+    title: 'Self-Balancing Core',
+    blurb: 'An M5Stack CoreS3 that balances on one corner by itself, with the Unit Roller485 on its back as a reaction wheel and every gain tuned from a browser over Wi-Fi.',
+    alt: 'The CoreS3 balancing on one corner with the Roller485 on its back',
+  },
   'proj-lora': {
     title: 'LoRA Messenger',
     blurb: 'Two ESP32 handhelds that send text over LoRa and rough two-way voice over ESP-NOW, on my first PCB, designed in KiCAD, with a case modelled in Onshape.',

@@ -216,6 +216,7 @@ const en = {
     'proj-pantry': { title: 'Pantry Expiry Tracker', blurb: 'An expiry tracker for the fridge door, where you scan a barcode, pick when it expires and the screen shows what to eat first.' },
     'proj-ruler': { title: 'Scroll Ruler', blurb: 'A digital ruler from an AtomS3R and a Unit Scroll that measures whatever you roll its wheel along.' },
     'proj-cadmouse': { title: '3D CAD Mouse', blurb: 'An M5Stack Capsule that works as a wireless 3D mouse for Onshape, so the model turns as you turn it in your hand.' },
+    'proj-balancer': { title: 'Self-Balancing Core', blurb: 'A CoreS3 that balances on one corner by itself, with the Roller485 on its back as a reaction wheel.' },
     'proj-lora': { title: 'LoRA Messenger', blurb: 'Two ESP32 handhelds that send text over LoRa and rough two-way voice over ESP-NOW, on my first PCB.' },
     'proj-lumen': { title: 'LUMEN', blurb: 'A voice-controlled room on an ESP32, where Whisper and DeepSeek turn speech into one JSON command sent over MQTT.' },
     'proj-ema': { title: 'EMA Smart Home', blurb: 'A team smart home, graded A, where four BeagleBone Black nodes report to a SocketIO server with a live 3D dashboard.' },
