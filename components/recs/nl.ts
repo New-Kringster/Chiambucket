@@ -43,9 +43,9 @@ const nl: RecsCopy = {
     alt: 'De M5Stack Capsule v1.1 die als 3D-muis werkt',
   },
   'proj-balancer': {
-    title: 'Self-Balancing Core',
-    blurb: 'An M5Stack CoreS3 that balances on one corner by itself, with the Roller485 on its back spinning to push it back up whenever it starts to tip.',
-    alt: 'The CoreS3 balancing on one corner with the Roller485 on its back',
+    title: 'Zelfbalancerende Core',
+    blurb: 'Een M5Stack CoreS3 die uit zichzelf op één hoek balanceert, terwijl de Roller485 op zijn rug draait om hem weer omhoog te duwen zodra hij begint te kantelen.',
+    alt: 'De CoreS3 die op één hoek balanceert, met de Roller485 op zijn rug',
   },
   'proj-lora': {
     title: 'LoRA Messenger',

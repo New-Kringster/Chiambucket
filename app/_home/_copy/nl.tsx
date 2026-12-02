@@ -201,7 +201,7 @@ const nl: HomeCopy = {
     'proj-pantry': { title: 'Houdbaarheidstracker', blurb: 'Een houdbaarheidstracker voor op de koelkastdeur: je scant een barcode, kiest wanneer het over de datum gaat en het scherm laat zien wat je het eerst moet opeten.' },
     'proj-ruler': { title: 'Scroll Ruler', blurb: 'Een digitale liniaal van een AtomS3R en een Unit Scroll, die alles meet waar je het wieltje langs rolt.' },
     'proj-cadmouse': { title: '3D CAD-muis', blurb: 'Een M5Stack Capsule die werkt als draadloze 3D-muis voor Onshape, zodat het model meedraait als je hem in je hand draait.' },
-    'proj-balancer': { title: 'Self-Balancing Core', blurb: 'A CoreS3 that balances on one corner by itself, with the Roller485 on its back as a reaction wheel.' },
+    'proj-balancer': { title: 'Zelfbalancerende Core', blurb: 'Een CoreS3 die uit zichzelf op één hoek balanceert, met de Roller485 op zijn rug als reactiewiel.' },
     'proj-lora': { title: 'LoRA Messenger', blurb: 'Twee ESP32-handhelds die tekst sturen via LoRa en ruwe tweewegspraak via ESP-NOW, op mijn eerste PCB.' },
     'proj-lumen': { title: 'LUMEN', blurb: 'Een kamer die je met je stem bedient, op een ESP32, waar Whisper en DeepSeek spraak omzetten in één JSON-commando dat via MQTT gaat.' },
     'proj-ema': { title: 'EMA Smart Home', blurb: 'Een smart home dat we als team bouwden, beoordeeld met een A, waarin vier BeagleBone Black-nodes rapporteren aan een SocketIO-server met een live 3D-dashboard.' },

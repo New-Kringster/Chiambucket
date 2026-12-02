@@ -43,9 +43,9 @@ const ja: RecsCopy = {
     alt: '3D マウスとして使う M5Stack Capsule v1.1',
   },
   'proj-balancer': {
-    title: 'Self-Balancing Core',
-    blurb: 'An M5Stack CoreS3 that balances on one corner by itself, with the Roller485 on its back spinning to push it back up whenever it starts to tip.',
-    alt: 'The CoreS3 balancing on one corner with the Roller485 on its back',
+    title: 'セルフバランス Core',
+    blurb: '角ひとつで自分でバランスをとる M5Stack CoreS3 です。倒れそうになるたびに、背中の Roller485 が回って押し戻します。',
+    alt: '背中に Roller485 をつけて角ひとつでバランスをとる CoreS3',
   },
   'proj-lora': {
     title: 'LoRA Messenger',

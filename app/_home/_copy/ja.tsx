@@ -196,7 +196,7 @@ const ja: HomeCopy = {
     'proj-pantry': { title: '賞味期限トラッカー', blurb: '冷蔵庫の扉に貼る賞味期限トラッカーです。バーコードを読み取って期限を選ぶと、先に食べるべきものを画面が教えてくれます。' },
     'proj-ruler': { title: 'スクロール定規', blurb: 'AtomS3R と Unit Scroll で作ったデジタル定規で、ホイールを転がしたものの長さを測れます。' },
     'proj-cadmouse': { title: '3D CAD マウス', blurb: 'Onshape 用のワイヤレス 3D マウスとして使える M5Stack Capsule です。手の中で回すと、モデルも一緒に回ります。' },
-    'proj-balancer': { title: 'Self-Balancing Core', blurb: 'A CoreS3 that balances on one corner by itself, with the Roller485 on its back as a reaction wheel.' },
+    'proj-balancer': { title: 'セルフバランス Core', blurb: '角ひとつで自分でバランスをとる CoreS3 です。背中の Roller485 がリアクションホイールになります。' },
     'proj-lora': { title: 'LoRA Messenger', blurb: 'LoRa でテキストを、ESP-NOW で荒めの双方向音声を送る 2 台の ESP32 ハンディ端末です。僕の初めての PCB に載っています。' },
     'proj-lumen': { title: 'LUMEN', blurb: 'ESP32 を使った音声操作の部屋です。Whisper と DeepSeek が話した言葉をひとつの JSON コマンドにして、MQTT で送ります。' },
     'proj-ema': { title: 'EMA スマートホーム', blurb: '評価 A をもらったチームのスマートホームです。4 つの BeagleBone Black のノードが SocketIO サーバーに報告し、ライブの 3D ダッシュボードで見られます。' },

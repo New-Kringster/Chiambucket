@@ -1,4 +1,66 @@
-/* Not translated yet: this language shows the English until the translation pass before publishing. */
-import en from './en';
+import type { SelfBalancingCopy } from './en';
 
-export default en;
+const zh: SelfBalancingCopy = {
+  meta: {
+    title: '自平衡 Core | Braven Chiam',
+    description: '一台能自己立在一个角上的 M5Stack CoreS3。它一开始倾倒，背上的 Unit Roller485 就会转起来把它推回去，而且我是在笔记本上通过 Wi-Fi 调好它的。',
+    ogDescription: '一台靠背上的轮子自己立在一个角上的 CoreS3。',
+  },
+  ld: {
+    headline: '自平衡 Core',
+    about: ['M5Stack CoreS3', 'Unit Roller485', 'ESP32-S3', '反作用轮', '自平衡'],
+  },
+  hero: {
+    alt: '立在一个角上的 CoreS3，背上装着 Roller485，屏幕上显示 BALANCING',
+    back: '返回项目',
+    tag: '实习项目',
+    title: <>自平衡 <em>Core</em></>,
+    lead: '一台能自己立在一个角上的 CoreS3。它一开始倾倒，背上的 Roller485 就会转起来把它推回去，而且我是在笔记本上通过 Wi-Fi 调好它的。',
+    builtWith: '使用工具',
+    meta: '2026 年 12 月，M5Stack 实习项目。M5Stack CoreS3、Unit Roller485。',
+  },
+  chapters: '章节',
+  rail: { demo: '演示', how: '工作原理', tuning: '调参', story: '让它站起来', hardware: '硬件' },
+  demo: {
+    h: '演示',
+    p: '我扶着它立在角上，等它稳住了再松手，它就自己站着，背上的轮子来回转动。最后我把电机停掉，它就倒下了。',
+    video: 'CoreS3 在我的桌上立在一个角上，笔记本上显示着实时曲线，我停掉电机后 CoreS3 倒了下来',
+    moments: [
+      { label: '松手', note: '我扶着它立在角上，等它稳住了再把手拿开' },
+      { label: '轮子', note: '背上的 Roller485 一会儿往这边转，一会儿往那边转，让它保持直立' },
+      { label: '实时曲线', note: '笔记本上显示它倾斜了多少，以及轮子转得有多快' },
+      { label: '停下来', note: '我停掉电机，它就侧着倒下了' },
+    ],
+  },
+  how: {
+    h: '工作原理',
+    p1: 'CoreS3 立在它的一个角上，所以它只会往左倒或者往右倒。背上的 Roller485 是一个外壳会转的小电机，让它往一个方向加速转，CoreS3 就会被推向另一个方向。所以只要它开始倾倒，它就把轮子转得刚好够把自己推回去。',
+    p2: '它用内置的运动传感器每秒检查好几百次自己往哪边倒，屏幕上会显示它是否在平衡、倾斜了多少，以及还剩多少电。',
+  },
+  tuning: {
+    h: '调参',
+    p: 'USB 线硬到单靠它就能把 CoreS3 撑住，所以我调参的时候没有插线。CoreS3 会通过 Wi-Fi 提供一个网页，上面有它倾斜程度和轮子转速的实时曲线，还有一些滑块，可以在它平衡的时候调整它反应的力度。',
+    alt: 'CoreS3 在我的桌上立在一个角上，屏幕上显示 BALANCING、倾斜角度和电量',
+    caption: '在我的桌上保持平衡',
+  },
+  story: {
+    h: '让它站起来',
+    p1: '一开始它只能让自己倒得慢一点，挡在前面的有三个问题：',
+    problems: [
+      '它站着不动的时候，运动传感器却以为它在转，所以它搞错了哪边是上。',
+      '本来用来让轮子保持低速的那部分在往反方向推，所以不到一秒轮子就到了最高转速，再也没有余力去接住它。',
+      '之前一直是 USB 线在撑着它，所以我一拔线，它就往一边歪。',
+    ],
+    p2: '这些问题解决之后，它只靠电池就平衡了将近六分钟。',
+  },
+  hardware: {
+    h: '硬件',
+    parts: [
+      { b: 'M5Stack CoreS3', s: '感知倾斜、驱动电机，并在屏幕上显示状态。' },
+      { b: 'Unit Roller485', s: '背上的电机，它转动的外壳就是那个轮子。' },
+      { b: '电池底座', s: '装在下面的一块小电池，给两者供电。' },
+    ],
+    p: '它只能接住小的推力，因为在 CoreS3 的 5 V 供电下，轮子转得不够快，接不住更大的推力。换一个更重的轮子或者用更高的电压会有帮助，但我想让它只靠这一块小电池就能运行。',
+  },
+};
+export default zh;

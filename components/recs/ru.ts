@@ -43,9 +43,9 @@ const ru: RecsCopy = {
     alt: 'M5Stack Capsule v1.1, который работает как 3D-мышь',
   },
   'proj-balancer': {
-    title: 'Self-Balancing Core',
-    blurb: 'An M5Stack CoreS3 that balances on one corner by itself, with the Roller485 on its back spinning to push it back up whenever it starts to tip.',
-    alt: 'The CoreS3 balancing on one corner with the Roller485 on its back',
+    title: 'Самобалансирующийся Core',
+    blurb: 'M5Stack CoreS3, который сам балансирует на одном углу: Roller485 у него на спине раскручивается и толкает его обратно, как только он начинает падать.',
+    alt: 'CoreS3 балансирует на одном углу, на спине у него Roller485',
   },
   'proj-lora': {
     title: 'LoRA Messenger',

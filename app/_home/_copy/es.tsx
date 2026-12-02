@@ -197,7 +197,7 @@ const es: HomeCopy = {
     'proj-pantry': { title: 'Control de caducidad', blurb: 'Un control de caducidad para la puerta de la nevera: escaneas un código de barras, eliges cuándo caduca y la pantalla te dice qué comer primero.' },
     'proj-ruler': { title: 'Regla Scroll', blurb: 'Una regla digital hecha con un AtomS3R y una Unit Scroll que mide todo aquello sobre lo que haces rodar su rueda.' },
     'proj-cadmouse': { title: 'Ratón CAD 3D', blurb: 'Una M5Stack Capsule que funciona como ratón 3D inalámbrico para Onshape, así que el modelo gira cuando la giras en la mano.' },
-    'proj-balancer': { title: 'Self-Balancing Core', blurb: 'A CoreS3 that balances on one corner by itself, with the Roller485 on its back as a reaction wheel.' },
+    'proj-balancer': { title: 'Core autoequilibrado', blurb: 'Un CoreS3 que se mantiene en equilibrio sobre una esquina él solo, con la Roller485 de su espalda como rueda de reacción.' },
     'proj-lora': { title: 'LoRA Messenger', blurb: 'Dos dispositivos de mano con ESP32 que envían texto por LoRa y voz bidireccional, algo tosca, por ESP-NOW, en mi primera PCB.' },
     'proj-lumen': { title: 'LUMEN', blurb: 'Una habitación controlada por voz con un ESP32, donde Whisper y DeepSeek convierten lo que dices en un comando JSON enviado por MQTT.' },
     'proj-ema': { title: 'EMA Smart Home', blurb: 'Una casa inteligente en equipo, con nota A, donde cuatro nodos BeagleBone Black informan a un servidor SocketIO con un panel 3D en directo.' },

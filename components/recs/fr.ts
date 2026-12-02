@@ -44,8 +44,8 @@ const fr: RecsCopy = {
   },
   'proj-balancer': {
     title: 'Self-Balancing Core',
-    blurb: 'An M5Stack CoreS3 that balances on one corner by itself, with the Roller485 on its back spinning to push it back up whenever it starts to tip.',
-    alt: 'The CoreS3 balancing on one corner with the Roller485 on its back',
+    blurb: 'Une M5Stack CoreS3 qui tient en équilibre toute seule sur un coin : le Roller485 dans son dos tourne pour la redresser dès qu’elle commence à basculer.',
+    alt: 'La CoreS3 en équilibre sur un coin, le Roller485 dans son dos',
   },
   'proj-lora': {
     title: 'LoRA Messenger',

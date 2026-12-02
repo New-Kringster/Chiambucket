@@ -43,9 +43,9 @@ const zh: RecsCopy = {
     alt: '用作 3D 鼠标的 M5Stack Capsule v1.1',
   },
   'proj-balancer': {
-    title: 'Self-Balancing Core',
-    blurb: 'An M5Stack CoreS3 that balances on one corner by itself, with the Roller485 on its back spinning to push it back up whenever it starts to tip.',
-    alt: 'The CoreS3 balancing on one corner with the Roller485 on its back',
+    title: '自平衡 Core',
+    blurb: '一台能自己立在一个角上的 M5Stack CoreS3：它一开始倾倒，背上的 Roller485 就会转起来把它推回去。',
+    alt: '背上装着 Roller485、立在一个角上的 CoreS3',
   },
   'proj-lora': {
     title: 'LoRA Messenger',

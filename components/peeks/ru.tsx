@@ -4,7 +4,7 @@ import { usePeekKit, type PeekLabels } from './kit';
 
 export const TITLES: Record<string, string> = {
   'proj-june': 'Project June', 'proj-lora': 'LoRA Messenger', 'proj-lumen': 'LUMEN',
-  'proj-beadreader': 'BeadReader', 'proj-waterslop': 'OCR Reader', 'proj-pip': 'Pip', 'proj-pantry': 'Трекер сроков годности', 'proj-ruler': 'Линейка Scroll', 'proj-cadmouse': '3D-мышь для CAD', 'proj-balancer': 'Self-Balancing Core', 'proj-lidar': 'Stack-chan LiDAR',
+  'proj-beadreader': 'BeadReader', 'proj-waterslop': 'OCR Reader', 'proj-pip': 'Pip', 'proj-pantry': 'Трекер сроков годности', 'proj-ruler': 'Линейка Scroll', 'proj-cadmouse': '3D-мышь для CAD', 'proj-balancer': 'Самобалансирующийся Core', 'proj-lidar': 'Stack-chan LiDAR',
   'proj-ema': 'Умный дом EMA', 'proj-pandus': 'Дозатор Pandus', 'proj-elecf': 'Концепт ELEC-F',
   'proj-kauli': 'Концепт Kauli', 'proj-sol': 'Series One Light', 'proj-copyboard': 'Copy Board',
   'proj-webdev': 'Веб-разработка', 'proj-mc': 'Живая карта Minecraft',
@@ -111,15 +111,15 @@ export function PeekBody({ id }: { id: string }) {
     );
     case 'proj-balancer': return (
       <>
-        {hero('The CoreS3 balancing on one corner with the Roller485 on its back', ['Internship Project'], 'internship')}
+        {hero('CoreS3 балансирует на одном углу, на спине у него Roller485', ['Проект стажировки'], 'internship')}
         <div className="hp-rd-body">
-          <h2 className="hp-md-title">Self-Balancing Core</h2>
+          <h2 className="hp-md-title">Самобалансирующийся Core</h2>
           <p className="hp-md-meta">M5Stack CoreS3 · Unit Roller485</p>
-          <p className="hp-rd-lead">A CoreS3 that balances on one corner by itself. The Roller485 on its back spins to push it back up whenever it starts to tip.</p>
-          {chapter('01', 'How it works', <p>Standing on a corner, it can only fall to the left or to the right, and spinning the wheel one way pushes it the other way, so one motor is enough to catch it.</p>)}
-          {chapter('02', 'Tuning it', <><p>The USB cable was stiff enough to hold it up, so I tuned it over Wi-Fi from a web page with live graphs and sliders.</p><img className="hp-rd-fig" src="/images/self-balancing-core/desk.webp" alt="The CoreS3 balancing on my desk with BALANCING on its screen" loading="lazy" /></>)}
-          {chapter('03', 'Getting it to stand', <p>At first it only slowed its fall, and once I fixed three problems it balanced for almost six minutes on battery alone.</p>)}
-          {cta('Watch it balance', 'The article has the demo video and how it learned to stand.', 'Read the full article', '/self-balancing-core')}
+          <p className="hp-rd-lead">CoreS3, который сам балансирует на одном углу. Roller485 у него на спине раскручивается и толкает его обратно, как только он начинает падать.</p>
+          {chapter('01', 'Как это работает', <p>Стоя на углу, он может упасть только влево или вправо, а колесо, раскрученное в одну сторону, толкает его в другую, поэтому поймать его хватает одного мотора.</p>)}
+          {chapter('02', 'Настройка', <><p>Жёсткий кабель USB сам удерживал его стоя, поэтому настраивал я его по Wi-Fi, через веб-страницу с живыми графиками и ползунками.</p><img className="hp-rd-fig" src="/images/self-balancing-core/desk.webp" alt="CoreS3 балансирует у меня на столе, на экране BALANCING" loading="lazy" /></>)}
+          {chapter('03', 'Как он научился стоять', <p>Сначала он лишь замедлял падение, а когда я исправил три проблемы, он продержался почти шесть минут на одном аккумуляторе.</p>)}
+          {cta('Посмотрите, как он балансирует', 'В статье демо-видео и рассказ о том, как он научился стоять.', 'Читать статью', '/self-balancing-core')}
         </div>
       </>
     );

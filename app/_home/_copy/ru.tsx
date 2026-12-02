@@ -196,7 +196,7 @@ const ru: HomeCopy = {
     'proj-pantry': { title: 'Трекер сроков годности', blurb: 'Трекер сроков годности для дверцы холодильника: сканируете штрихкод, выбираете срок, и экран показывает, что съесть первым.' },
     'proj-ruler': { title: 'Линейка Scroll', blurb: 'Цифровая линейка из AtomS3R и Unit Scroll, которая измеряет всё, по чему прокатишь её колёсико.' },
     'proj-cadmouse': { title: '3D-мышь для CAD', blurb: 'M5Stack Capsule, который работает как беспроводная 3D-мышь для Onshape: модель вращается, когда вы вращаете его в руке.' },
-    'proj-balancer': { title: 'Self-Balancing Core', blurb: 'A CoreS3 that balances on one corner by itself, with the Roller485 on its back as a reaction wheel.' },
+    'proj-balancer': { title: 'Самобалансирующийся Core', blurb: 'CoreS3, который сам балансирует на одном углу, а Roller485 у него на спине работает как маховик.' },
     'proj-lora': { title: 'LoRA Messenger', blurb: 'Два карманных устройства на ESP32, которые передают текст по LoRa и простенький двусторонний голос по ESP-NOW, на моей первой плате.' },
     'proj-lumen': { title: 'LUMEN', blurb: 'Комната с голосовым управлением на ESP32, где Whisper и DeepSeek превращают речь в одну JSON-команду, которая уходит по MQTT.' },
     'proj-ema': { title: 'Умный дом EMA', blurb: 'Командный умный дом с оценкой A: четыре узла на BeagleBone Black отчитываются серверу SocketIO с живой 3D-панелью.' },

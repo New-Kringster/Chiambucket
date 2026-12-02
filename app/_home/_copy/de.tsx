@@ -197,7 +197,7 @@ const de: HomeCopy = {
     'proj-pantry': { title: 'Haltbarkeits-Tracker', blurb: 'Ein Tracker fürs Ablaufdatum an der Kühlschranktür: Du scannst einen Barcode, wählst, wann es abläuft, und der Bildschirm zeigt, was du zuerst essen solltest.' },
     'proj-ruler': { title: 'Scroll-Lineal', blurb: 'Ein digitales Lineal aus einem AtomS3R und einer Unit Scroll, das alles misst, woran du sein Rad entlangrollst.' },
     'proj-cadmouse': { title: '3D-CAD-Maus', blurb: 'Eine M5Stack Capsule als kabellose 3D-Maus für Onshape, sodass sich das Modell dreht, wenn du sie in der Hand drehst.' },
-    'proj-balancer': { title: 'Self-Balancing Core', blurb: 'A CoreS3 that balances on one corner by itself, with the Roller485 on its back as a reaction wheel.' },
+    'proj-balancer': { title: 'Selbstbalancierender Core', blurb: 'Ein CoreS3, der ganz allein auf einer Ecke balanciert, mit dem Roller485 auf seinem Rücken als Reaktionsrad.' },
     'proj-lora': { title: 'LoRA Messenger', blurb: 'Zwei ESP32-Handgeräte, die Text über LoRa und holprige Zwei-Wege-Sprache über ESP-NOW schicken, auf meiner ersten Platine.' },
     'proj-lumen': { title: 'LUMEN', blurb: 'Ein sprachgesteuerter Raum auf einem ESP32, in dem Whisper und DeepSeek Sprache in einen JSON-Befehl verwandeln, der über MQTT rausgeht.' },
     'proj-ema': { title: 'EMA Smart Home', blurb: 'Ein Smart Home im Team, mit A bewertet, bei dem vier BeagleBone-Black-Knoten an einen SocketIO-Server mit Live-3D-Dashboard melden.' },
