@@ -3172,7 +3172,7 @@ html.sensory-active .hp-pf-card.is-soon:hover {
 .reel-caps li.is-now { opacity: 1; transform: none; }
 /* article pages set headings in a condensed face; the chips keep a plain one */
 .hp-pf-thumb .reel-caps li { font-family: 'dmsans', system-ui, sans-serif; text-transform: none; }
-.reel-btn { position: absolute; right: 10px; bottom: 10px; z-index: 7; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(10, 10, 10, 0.62); color: #fff; cursor: pointer; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease; }
+.reel-btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; position: absolute; right: 10px; bottom: 10px; z-index: 7; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(10, 10, 10, 0.62); color: #fff; cursor: pointer; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease; }
 .reel-btn svg { width: 20px; height: 20px; fill: currentColor; }
 .reel-btn:hover { background: rgba(0, 0, 0, 0.86); border-color: rgba(255, 255, 255, 0.75); transform: scale(1.06); }
 .reel-btn:active { transform: scale(0.94); }
@@ -3180,4 +3180,10 @@ html.sensory-active .hp-pf-card.is-soon:hover {
 @media (prefers-reduced-motion: reduce) {
   .reel, .reel-caps li, .reel-btn { transition: none; }
   .reel-caps li { transform: none; }
+}
+/* Touch screens: a tap sets :hover, so the cards don't lift or zoom on the tap
+   that presses the play button (it read as the card being selected first). */
+@media (hover: none) {
+  .hs-pc:hover, .hp-pf-card:hover { transform: none !important; }
+  .hs-pc:hover .hs-pc-thumb > img, .hp-pf-card:hover .hp-pf-thumb img { transform: none !important; }
 }

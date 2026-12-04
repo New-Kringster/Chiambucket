@@ -81,17 +81,19 @@ export default function ProjectReel({ id, title }: { id: string; title: string }
       el.style.setProperty('--rp', Math.min(1, (t - k * per) / per).toFixed(3));
       raf = requestAnimationFrame(tick);
     };
+    let run = 0; // each play gets its own number, so a stale play's result is ignored
     c.play = (mode) => {
+      const me = ++run;
       c.mode = mode;
       video.loop = mode === 'hover';
       video.currentTime = 0;
       last = -1; setBeat(0); el.style.setProperty('--rp', '0');
       video.play().then(() => {
-        if (c.mode !== mode) return;
+        if (me !== run) return;
         setOn(true); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
-      }).catch(() => { if (c.mode === mode) c.stop(); });
+      }).catch(() => { if (me === run) c.stop(); });
     };
-    c.stop = () => { c.mode = null; video.pause(); setOn(false); cancelAnimationFrame(raf); };
+    c.stop = () => { run++; c.mode = null; video.pause(); setOn(false); cancelAnimationFrame(raf); };
     const ended = () => { if (c.mode === 'once') c.stop(); };
     video.addEventListener('ended', ended);
     const out: (() => void)[] = [() => video.removeEventListener('ended', ended)];
@@ -123,7 +125,10 @@ export default function ProjectReel({ id, title }: { id: string; title: string }
   }, [src]);
 
   if (!src) return null;
-  const toggle = () => { const c = ctl.current; if (!c) return; if (c.mode) c.stop(); else c.play('once'); };
+  /* Goes by what the button shows, not by whether a play was asked for: a clip
+     the scroll started can still be loading (the button still shows play), and
+     a tap then has to start it, not quietly cancel it. */
+  const toggle = () => { const c = ctl.current; if (!c) return; if (on) c.stop(); else c.play('once'); };
   return (
     <>
       <div ref={root} className={`reel${on ? ' is-on' : ''}`} aria-hidden="true">
