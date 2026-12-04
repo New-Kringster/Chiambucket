@@ -1,6 +1,6 @@
 /*
   Icons — one small set for every button on the site, so each one shows what
-  it does: read, peek, watch, open on GitHub, download, open a 3D model, email,
+  it does: read, watch, open on GitHub, download, open a 3D model, email,
   copy, go home, browse, expand, and leave the site. All are 24px line icons
   in currentColor, sized by the button (1.05em by default) and hidden from
   screen readers, since the button's text already says what it does.
@@ -15,10 +15,6 @@ const base = (p: P) => ({
 /** Read the full article: an open book */
 export const IcRead = (p: P) => (
   <svg {...base(p)}><path d="M12 6.5C10.4 5.2 8 4.5 4 4.5v13c4 0 6.4.7 8 2 1.6-1.3 4-2 8-2v-13c-4 0-6.4.7-8 2z" /><path d="M12 6.5v13" /></svg>
-);
-/** Peek at a summary: a magnifying glass */
-export const IcPeek = (p: P) => (
-  <svg {...base(p)}><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
 );
 /** Watch a video: a play button */
 export const IcPlay = (p: P) => (

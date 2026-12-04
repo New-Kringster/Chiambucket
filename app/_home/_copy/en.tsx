@@ -105,12 +105,6 @@ const en = {
     label: '{name}, {badge}',
     tools: 'Tools',
     read: 'Read the article',
-    peek: 'Peek summary',
-  },
-  /** the peek reader's dialog */
-  peek: {
-    label: 'Project summary',
-    close: 'Close the summary',
   },
 
   /* ── The set pieces ── */
@@ -152,7 +146,6 @@ const en = {
     atM5: 'at M5Stack',
     flagship: 'Flagship',
     highlight: 'Highlight',
-    peek: 'Peek at a summary of {title}',
     read: 'Read',
     soon: 'Write-up coming soon',
   },
@@ -177,19 +170,6 @@ const en = {
     'proj-copyboard': { title: 'Copy Board', blurb: 'A KiCad recreation of my school’s dev board, made because I couldn’t bring the original home.' },
     'proj-mc': { title: 'Minecraft Live Map', blurb: 'A Paper Minecraft server in Docker on my homelab, with a live Dynmap of the whole world.' },
     'proj-webdev': { title: 'Web Development Prj', blurb: 'My very first working website, written by hand in HTML and CSS for web class.' },
-  },  /** the three points over each project's summary clip on hover, in clip order (one per shot) */
-  reels: {
-    'proj-waterslop': ['A four-layer board in KiCad', 'A snap-fit case with no screws', 'Reads the meter on the chip'],
-    'proj-june': ['Three phones stream live over 5G', 'GPS and sensors report back', 'Driven from over 8 km away'],
-    'proj-pip': ['Points things out on screen', 'Builds its own apps', 'A desktop for every chat'],
-    'proj-lidar': ['Four sensors sweep the room', 'The scan fills in as it turns', '68,206 points, in colour'],
-    'proj-beadreader': ['A private reader for friends', 'It remembers your page', 'See who is reading live'],
-    'proj-pantry': ['Scan the barcode', 'Pick when it expires', 'See what to eat first'],
-    'proj-ruler': ['Roll the wheel along anything', 'It measures as it rolls', 'The length shows on screen'],
-    'proj-cadmouse': ['A wireless 3D mouse for Onshape', 'Turn it and the model turns', 'Zoom in on the details'],
-    'proj-balancer': ['Let go and it stays up', 'The wheel catches every tip', 'Tuned live over Wi-Fi'],
-    'proj-lumen': ['Speak in plain words', 'Whisper and DeepSeek parse it', 'The room responds'],
-    'proj-ema': ['A live smart-home dashboard', 'Lights switch from the browser', 'The 3D room follows along'],
   },
 
 

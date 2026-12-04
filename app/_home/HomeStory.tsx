@@ -13,7 +13,7 @@
                   run's telemetry and the signal path, then its card
      Pip          the 3D Tab5 playing its recordings through three beats,
                   then its card
-     Projects     the gallery of the other projects (peek or read)
+     Projects     the gallery of the other projects (play its clip or read)
      My skills    a bento of pictures, each opening its details
      HomeLab      the cloud-and-N mark in ASCII behind the copy
      Photos       a dense masonry wall
@@ -34,7 +34,7 @@ import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react
 import Link from 'next/link';
 import { homeSans, homeSerif } from '../fonts';
 import { BENCH, SHOW_BENCH, PHOTOS, OCR_CARD, JUNE_CARD, PIP_CARD } from './content';
-import { FlagCard, ProjectGallery, Bento, usePeek, Crown, Star } from './Cards';
+import { FlagCard, ProjectGallery, Bento, Crown, Star } from './Cards';
 import { JuneHud, PipTab } from './SetPieces';
 import { createPipStage } from './pipStage';
 import AsciiLab from './AsciiLab';
@@ -214,7 +214,6 @@ function Story() {
   const c = useHomeCopy();
   const lang = useLang();
   const root = useRef<HTMLDivElement>(null);
-  const peek = usePeek();
   const cols = useCols();
 
   /* Skip the opening on the first scroll, key or tap; drop the scroll cue once scrolled. */
@@ -714,7 +713,7 @@ function Story() {
                 ))}
               </ol>
               <div className="hs-reader-card hs-stagecard">
-                <FlagCard p={OCR_CARD} onPeek={peek.show} variant="ocr" slot={<span className="hs-fc-slot" />} />
+                <FlagCard p={OCR_CARD} variant="ocr" slot={<span className="hs-fc-slot" />} />
               </div>
               <div className="hs-reader-rail" aria-hidden="true"><span /></div>
             </div>
@@ -733,7 +732,7 @@ function Story() {
               </div>
               <JuneHud />
               <div className="hs-fl-card hs-stagecard">
-                <FlagCard p={JUNE_CARD} onPeek={peek.show} variant="june" />
+                <FlagCard p={JUNE_CARD} variant="june" />
               </div>
             </div>
           </section>
@@ -753,7 +752,7 @@ function Story() {
               </div>
               <PipTab />
               <div className="hs-fl-card hs-stagecard">
-                <FlagCard p={PIP_CARD} onPeek={peek.show} variant="pip" slot={<img className="hs-fc-slot hs-pt-cardstill" src={PIP_CARD.poster} alt={c.flagships['proj-pip'].posterAlt} loading="lazy" />} />
+                <FlagCard p={PIP_CARD} variant="pip" slot={<img className="hs-fc-slot hs-pt-cardstill" src={PIP_CARD.poster} alt={c.flagships['proj-pip'].posterAlt} loading="lazy" />} />
               </div>
             </div>
           </section>
@@ -766,7 +765,7 @@ function Story() {
                 <h2 className="hs-ctitle">{c.gallery.title}</h2>
                 <Sub>{c.gallery.sub}</Sub>
               </div>
-              <ProjectGallery onPeek={peek.show} />
+              <ProjectGallery />
             </div>
           </section>
 
@@ -865,7 +864,6 @@ function Story() {
           </div>
         </section>
       </main>
-      {peek.modal}
     </div>
   );
 }

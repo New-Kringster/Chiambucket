@@ -2073,34 +2073,8 @@ html[data-theme="paper"] {
 .hp-pf-empty { font-family: 'dmsans'; color: rgba(255,255,255,0.45); text-align: center; padding: 48px 0; font-size: 0.95rem; }
 
 /* ── Project detail modal ── */
-.hp-modal {
-  position: fixed; inset: 0; z-index: 10000;
-  display: flex; align-items: center; justify-content: center;
-  padding: 24px; opacity: 0; transition: opacity 0.3s ease;
-}
-.hp-modal[hidden] { display: none; }
-.hp-modal.is-open { opacity: 1; }
-.hp-modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 /* Panel clips (overflow:hidden) and the inner .hp-modal-content scrolls, so the
    absolutely-positioned .hp-modal-close stays pinned instead of scrolling away. */
-.hp-modal-panel {
-  position: relative; z-index: 2;
-  width: min(880px, 100%); max-height: 86vh; overflow: hidden;
-  background: linear-gradient(160deg, rgba(24,24,26,0.98), rgba(13,13,14,0.99));
-  border: 1px solid rgba(255,255,255,0.12); border-radius: 24px;
-  box-shadow: 0 40px 100px -30px rgba(0,0,0,0.9);
-  transform: translateY(16px) scale(0.98); transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
-}
-.hp-modal.is-open .hp-modal-panel { transform: translateY(0) scale(1); }
-.hp-modal-close {
-  position: absolute; top: 16px; right: 16px; z-index: 5;
-  width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
-  color: #e8e8e8; font-size: 1.3rem; line-height: 1; transition: background 0.3s ease, transform 0.2s ease;
-}
-.hp-modal-close:hover { background: rgba(255,255,255,0.16); transform: rotate(90deg); }
-.hp-modal-content { --pad: clamp(12px, 2.4vw, 24px); box-sizing: border-box; padding: 18px var(--pad) 30px; max-height: inherit; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .hp-md-tag { font-family: 'inter'; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 999px; }
 .hp-md-tag.personal { background: rgba(239,122,5,0.18); color: #f0a868; border: 1px solid rgba(239,122,5,0.38); }
 .hp-md-tag.school { background: rgba(94,178,196,0.16); color: #93d6e4; border: 1px solid rgba(94,178,196,0.42); }
@@ -2195,8 +2169,6 @@ html[data-theme="paper"] {
   .hp-pf-filters { justify-content: flex-start; overflow-x: auto; }
   .hp-pf-card { flex-basis: 100%; }
   .hp-homelab-stats { gap: 18px; }
-  .hp-modal { padding: 0; align-items: flex-end; }
-  .hp-modal-panel { max-height: 92vh; border-radius: 22px 22px 0 0; width: 100%; }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -2333,119 +2305,20 @@ html[data-theme="paper"] {
 .hp-pf-lead span { font-family: 'dmsans'; font-size: 0.85rem; color: rgba(255,255,255,0.4); }
 
 /* ── Chaptered reader (project modal) ── */
-.hp-rd-hero { position: relative; border-radius: 16px; overflow: hidden; height: clamp(170px, 28vw, 260px); }
-.hp-rd-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hp-rd-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,13,14,0.85), transparent 62%); }
-.hp-rd-hero-tags { position: absolute; bottom: 12px; left: 14px; z-index: 2; display: flex; gap: 8px; flex-wrap: wrap; }
-.hp-rd-body { padding-top: 16px; }
-.hp-rd-lead { font-family: 'dmsans'; font-size: 1rem; line-height: 1.6; color: rgba(232,232,232,0.72); margin: 10px 0 2px; }
-.hp-rd-chapter { display: flex; gap: 16px; padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.07); }
-.hp-rd-ch-num { flex-shrink: 0; width: 26px; padding-top: 2px; font-family: 'oswaldbold'; font-size: 0.92rem; letter-spacing: 0.06em; color: rgba(var(--sa-accent),0.85); }
-.hp-rd-ch-body { flex: 1; min-width: 0; }
-.hp-rd-ch-body h4 { font-family: 'inter'; font-size: 0.96rem; font-weight: 700; color: #ececec; letter-spacing: -0.005em; margin-bottom: 7px; }
-.hp-rd-ch-body p { font-family: 'dmsans'; font-size: 0.9rem; line-height: 1.6; color: rgba(232,232,232,0.66); }
-.hp-rd-fig { width: 100%; border-radius: 12px; margin-top: 14px; border: 1px solid rgba(255,255,255,0.08); display: block; }
-.hp-rd-cta {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-  margin-top: 24px; padding: 20px 22px; border-radius: 16px;
-  background: linear-gradient(135deg, rgba(var(--sa-accent),0.18), rgba(var(--sa-accent),0.08));
-  border: 1px solid rgba(var(--sa-accent),0.28);
-}
-.hp-rd-cta-text { display: flex; flex-direction: column; gap: 3px; }
-.hp-rd-cta-text strong { font-family: 'oswaldbold'; font-size: 1.1rem; color: #f2f2f2; letter-spacing: -0.01em; }
-.hp-rd-cta-text span { font-family: 'dmsans'; font-size: 0.82rem; color: rgba(232,232,232,0.6); }
 
 /* ── Peek feed: scroll from one project's reader straight into the next ──
    Each project is a card of its own, a raised sheet on the reader's tray,
    with a labelled gap before the next one, so the feed reads as separate
    write-ups and not as one long page. */
-.hp-rd-feed-item {
-  position: relative; padding: clamp(12px, 1.8vw, 18px); border-radius: 22px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
-  border: 1px solid rgba(255,255,255,0.1);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 24px 46px -30px rgba(0,0,0,0.85);
-}
-.hp-rd-feed-item .hp-rd-hero { border-radius: 14px; }
-.hp-rd-feed-sep { display: flex; align-items: center; gap: 16px; margin: 34px 0 22px; }
-.hp-rd-feed-sep::before, .hp-rd-feed-sep::after {
-  content: ''; flex: 1; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(var(--sa-accent, 150,178,255), 0.34), transparent);
-}
-.hp-rd-feed-sep span {
-  font-family: var(--font-ddt, ui-monospace, monospace);
-  font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase;
-  color: rgba(var(--sa-accent, 150,178,255), 0.72); white-space: nowrap;
-}
 /* Placeholder that holds scroll height until a slot's reader lazy-mounts */
-.hp-rd-feed-skel {
-  min-height: 72vh; border-radius: 16px;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.012)),
-    repeating-linear-gradient(115deg, transparent 0 22px, rgba(var(--sa-accent, 150,178,255),0.03) 22px 24px);
-  border: 1px solid rgba(255,255,255,0.05);
-}
 /* ── Pull the next project up (components/ProjectPeek.tsx PullNext) ──
    At the end of a reader the next project's cover peeks up from the bottom
    edge, blurred and mostly hidden. --pull (0 to 1) follows a wheel or a
    finger pulling past the end: the card rises, sharpens and grows; let go
    early and it springs back, past the line it pops open. */
-.hp-rd-pull {
-  position: relative; height: 176px; overflow: hidden;
-  margin: 36px calc(-1 * var(--pad)) -34px; padding: 0 var(--pad);
-}
-.hp-rd-pull-hint {
-  display: flex; align-items: center; justify-content: center; gap: 8px; height: 30px;
-  font-family: 'dmsans', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.01em;
-  color: rgba(232, 236, 246, 0.72);
-}
-.hp-rd-pull-hint svg { animation: hp-rd-nudge 1.8s ease-in-out 3; }
 @keyframes hp-rd-nudge { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-3px); } }
-.hp-rd-pull-card {
-  --pull: 0;
-  position: relative; display: block; width: 100%; height: 300px; margin-top: 12px; padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 22px; overflow: hidden; cursor: pointer;
-  background: #0d0f14;
-  transform: translateY(calc(var(--pull) * -84px)) scale(calc(0.93 + var(--pull) * 0.07));
-  transform-origin: 50% 0%;
-  filter: blur(calc((1 - var(--pull)) * 5px)) saturate(calc(0.7 + var(--pull) * 0.3));
-  opacity: calc(0.72 + var(--pull) * 0.28);
-  box-shadow: 0 -10px 40px -18px rgba(0, 0, 0, 0.6);
-  /* letting go springs it back */
-  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s ease, opacity 0.4s ease;
-}
-.hp-rd-pull-card.is-held { transition: none; }
-.hp-rd-pull-card:hover { --pull: 0.12; }
-.hp-rd-pull-card:active { transform: translateY(calc(var(--pull) * -84px)) scale(0.91); }
-.hp-rd-pull-card:focus-visible { outline: 2px solid rgba(var(--sa-accent), 0.9); outline-offset: 3px; }
-.hp-rd-pull-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hp-rd-pull-title {
-  position: absolute; left: 0; right: 0; top: 0; padding: 18px 20px 30px; text-align: left;
-  font-family: 'oswaldbold', sans-serif; font-size: clamp(1.3rem, 3vw, 1.7rem); letter-spacing: -0.01em; color: #fff;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.62), transparent);
-}
 /* popping open: it springs up into place, then the full reader takes its spot */
-.hp-rd-pull.is-popping .hp-rd-pull-card {
-  transition: transform 0.42s cubic-bezier(0.34, 1.7, 0.64, 1), filter 0.25s ease, opacity 0.25s ease;
-  transform: translateY(-120px) scale(1.02); filter: none; opacity: 1;
-}
-.hp-rd-pull.is-popping .hp-rd-pull-hint { opacity: 0; transition: opacity 0.2s ease; }
-@media (prefers-reduced-motion: reduce) {
-  .hp-rd-pull-hint svg { animation: none; }
-  .hp-rd-pull-card, .hp-rd-pull.is-popping .hp-rd-pull-card { transition: none; filter: none; }
-}
 /* the reader scrolls on its own: pulling past its end must not move the page */
-.hp-modal-content { overscroll-behavior: contain; }
-
-.hp-rd-feed-end {
-  display: flex; align-items: center; justify-content: center; gap: 12px;
-  margin-top: 40px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,0.07);
-}
-.hp-rd-feed-end span {
-  font-family: var(--font-ddt, ui-monospace, monospace);
-  font-size: 0.56rem; letter-spacing: 0.28em; text-transform: uppercase;
-  color: rgba(180,198,238,0.4);
-}
-.hp-rd-feed-end span::before, .hp-rd-feed-end span::after { content: '· '; color: rgba(var(--sa-accent, 150,178,255),0.6); }
 
 /* ── In-place photo gallery switcher ── */
 .hp-gallery-stage { transition: opacity 0.26s ease, transform 0.26s ease; min-height: 220px; }
@@ -2476,8 +2349,6 @@ html[data-theme="paper"] {
   .hp-spotlight-solo .hp-spot-media { padding-top: 50px; background: #000; }
   .hp-spot-stats { gap: 16px; }
   .hp-spot-cta .hp-btn, .hp-spot-solo-cta .hp-btn { flex: 1 1 auto; justify-content: center; }
-  .hp-rd-cta { padding: 16px 18px; }
-  .hp-rd-chapter { gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hp-pf-card.just-shown { animation: none; }
@@ -2511,32 +2382,7 @@ html[data-theme="paper"] {
 
 /* ── Card "Peek" affordance: hover reveals a quick-summary trigger,
       while the footer button goes to the full article ── */
-.hp-pf-peek {
-  position: absolute; inset: 0; z-index: 4;
-  display: flex; align-items: center; justify-content: center;
-  border: none; cursor: pointer; padding: 0;
-  background: rgba(8,10,16,0.44);
-  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
-  opacity: 0; transition: opacity 0.35s ease;
-}
-.hp-pf-peek-pill {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-family: 'inter'; font-size: 0.82rem; font-weight: 600; color: #fff;
-  padding: 0.5rem 1rem; border-radius: 999px;
-  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  box-shadow: 0 10px 26px -12px rgba(0,0,0,0.85);
-  transform: translateY(8px); transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
-}
-.hp-pf-peek-pill svg { width: 15px; height: 15px; }
-.hp-pf-card:hover .hp-pf-peek, .hp-pf-peek:focus-visible { opacity: 1; }
-.hp-pf-card:hover .hp-pf-peek-pill { transform: translateY(0); }
-.hp-pf-peek:focus-visible { outline: 2px solid var(--hp-indigo); outline-offset: -4px; }
 /* Touch devices (no hover): keep a persistent peek cue in the corner */
-@media (hover: none) {
-  .hp-pf-peek { opacity: 1; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; align-items: flex-end; justify-content: flex-end; padding: 12px; }
-  .hp-pf-peek-pill { transform: none; font-size: 0.74rem; padding: 0.38rem 0.78rem; background: rgba(8,10,16,0.62); border-color: rgba(255,255,255,0.24); }
-}
 
 /* ── Bigger section + portfolio headers on mobile ── */
 @media only screen and (max-width: 820px) {
@@ -2557,7 +2403,6 @@ html[data-theme="paper"] {
   .hp-roll em.is-out, .hp-roll em.is-in { animation: none; }
   .hp-roll { transition: none; }
   .hp-spot-badge svg { animation: none; }
-  .hp-pf-peek-pill { transition: none; }
 }
 
 /* ───────────────────  CREDITS / COLOPHON PAGE  ───────────────── */
@@ -3100,7 +2945,7 @@ html.sensory-active .art-next-label { font-family: var(--font-ddt); letter-spaci
 html.sensory-active .arec-section { border-top-color: rgba(var(--sa-accent),0.1); }
 
 /* ── InfoModal + peek modals → frosted console panes ── */
-html.sensory-active .im-panel, html.sensory-active .hp-modal-panel {
+html.sensory-active .im-panel {
   background: linear-gradient(180deg, rgba(32,25,18,0.94), rgba(15,11,7,0.96)) !important;
   border: 1px solid rgba(var(--sa-accent),0.2) !important;
   box-shadow: 0 40px 110px -40px rgba(0,0,0,0.95), 0 0 60px -22px rgba(var(--sa-accent),0.25), inset 0 1px 0 rgba(196,210,255,0.08) !important; }
@@ -3154,7 +2999,6 @@ html.sensory-active[data-theme="datacenter"] {
   --sa-btn: rgba(17,21,34,0.95);
 }
 html.sensory-active .hp-btn { background: rgba(var(--sa-accent),0.08) !important; }
-.hp-modal-backdrop { background: rgba(0,0,0,0.86) !important; }
 
 /* stop the loops */
 .hp-hero::before, .hp-hero::after, .hp-spot-badge svg,
@@ -3216,30 +3060,14 @@ body::after,
 .hp-homelab-glow img { filter: none; }
 
 /* ── Project card hierarchy (2026-10) ──
-   Flagship and highlight projects keep full cards, two to a row, with their
-   gold edge. Ordinary projects use compact horizontal cards, three to a row.
-   Projects with no write-up yet (.is-soon) are muted grey and show a
+   Every card has its picture on top at 16:9, so its summary clip shows whole;
+   flagship and highlight cards keep their gold edge. Projects with no write-up yet (.is-soon) are muted grey and show a
    "Coming soon" label instead of a link. */
 .hp-pf-grid > .hp-pf-card { flex: 0 1 calc((100% - 18px) / 2); }
-.hp-pf-grid > .hp-pf-card:not(.is-compact) .hp-pf-thumb { aspect-ratio: 16 / 9; }
-.hp-pf-grid > .hp-pf-card.is-compact {
-  flex: 0 1 calc((100% - 36px) / 3);
-  flex-direction: row; align-items: stretch; border-radius: 16px;
-}
-.hp-pf-card.is-compact .hp-pf-thumb { flex: 0 0 36%; aspect-ratio: auto; min-height: 140px; }
-.hp-pf-card.is-compact .hp-pf-thumb::after { background: linear-gradient(to right, transparent 55%, rgba(10,10,11,0.55)); }
-.hp-pf-card.is-compact .hp-pf-type { font-size: 0.6rem; padding: 3px 7px; }
-.hp-pf-card.is-compact .hp-pf-info { padding: 14px 16px 14px; gap: 6px; min-width: 0; }
-.hp-pf-card.is-compact .hp-pf-name { font-size: 1.12rem; }
-.hp-pf-card.is-compact .hp-pf-blurb {
-  font-size: 0.8rem; line-height: 1.45;
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.hp-pf-card.is-compact .hp-pf-foot { margin-top: 2px; gap: 8px; }
-.hp-pf-card.is-compact .hp-pf-foot .icon-stack { margin-left: 8px; }
-.hp-pf-card.is-compact .hp-pf-foot .icon-stack img { width: 22px; height: 22px; }
-.hp-pf-card.is-compact .hp-pf-view { padding: 6px 11px; font-size: 0.74rem; }
-.hp-pf-card.is-compact .hp-pf-peek-pill { padding: 0.38rem 0.7rem; font-size: 0.72rem; }
-.hp-pf-card.is-compact:hover { transform: translateY(-3px); }
+.hp-pf-grid > .hp-pf-card .hp-pf-thumb { aspect-ratio: 16 / 9; }
+.arec-section .hp-pf-grid > .hp-pf-card { flex-basis: calc((100% - 36px) / 3); }
+@media (max-width: 1100px) { .arec-section .hp-pf-grid > .hp-pf-card { flex-basis: calc((100% - 18px) / 2); } }
+@media (max-width: 760px) { .arec-section .hp-pf-grid > .hp-pf-card { flex-basis: 100%; } }
 
 html.sensory-active .hp-pf-card.is-soon {
   background: linear-gradient(180deg, rgba(36,36,38,0.94), rgba(24,24,26,0.96)) !important;
@@ -3261,32 +3089,13 @@ html.sensory-active .hp-pf-card.is-soon:hover {
   color: rgba(226,226,230,0.62);
   padding: 5px 11px; border-radius: 999px; border: 1px dashed rgba(255,255,255,0.22);
 }
-.hp-rd-cta.is-soon .hp-pf-soon { font-size: 0.82rem; padding: 8px 14px; }
-
-@media (max-width: 1100px) {
-  .hp-pf-grid > .hp-pf-card.is-compact { flex-basis: calc((100% - 18px) / 2); }
-}
 @media (max-width: 760px) {
-  .hp-pf-grid > .hp-pf-card,
-  .hp-pf-grid > .hp-pf-card.is-compact { flex-basis: 100%; }
-}
-@media (max-width: 420px) {
-  .hp-pf-card.is-compact .hp-pf-thumb { flex-basis: 34%; min-height: 128px; }
-  .hp-pf-card.is-compact .hp-pf-foot .icon-stack { display: none; }
+  .hp-pf-grid > .hp-pf-card { flex-basis: 100%; }
 }
 /* touch screens: the compact thumbnail is small, so the peek cue is icon-only
    (the button keeps its aria-label) */
-@media (hover: none) {
-  .hp-pf-card.is-compact .hp-pf-peek { padding: 8px; }
-  .hp-pf-card.is-compact .hp-pf-peek-pill { font-size: 0; gap: 0; padding: 0.5rem; }
-  .hp-pf-card.is-compact .hp-pf-peek-pill svg { width: 15px; height: 15px; }
-}
 /* compact cards keep their own height when they share a row with a full card */
-.hp-pf-grid > .hp-pf-card.is-compact { align-self: flex-start; }
 /* end-of-article recommendations: three across, full cards first */
-.arec-section .hp-pf-grid > .hp-pf-card:not(.is-compact) { flex-basis: calc((100% - 36px) / 3); }
-@media (max-width: 1100px) { .arec-section .hp-pf-grid > .hp-pf-card:not(.is-compact) { flex-basis: calc((100% - 18px) / 2); } }
-@media (max-width: 760px) { .arec-section .hp-pf-grid > .hp-pf-card:not(.is-compact) { flex-basis: 100%; } }
 
 /* ═══════════════════════════════════════════════════════════════
    BUTTON ICONS AND IMPORTANCE (October 2026)
@@ -3314,7 +3123,7 @@ html.sensory-active .hp-pf-card.is-soon:hover {
    ========================================================= */
 .ai-mark { --ai-h: 72px; position: relative; z-index: 5; display: inline-flex; flex: none; align-self: center; line-height: 0; border-radius: 9px;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
-.ai-mark img, .hp-pf-thumb .ai-mark img, .hp-spot-media .ai-mark img, .hp-rd-hero .ai-mark img {
+.ai-mark img, .hp-pf-thumb .ai-mark img, .hp-spot-media .ai-mark img {
   display: block; width: auto; max-width: none; height: var(--ai-h); object-fit: contain; transform: none; transition: none;
   filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.4)); }
 .ai-mark:hover { transform: translateY(-1px) scale(1.04); }
@@ -3326,13 +3135,8 @@ html.sensory-active .hp-pf-card.is-soon:hover {
 .hp-pf-badges > * { pointer-events: auto; }
 .hp-pf-badges > .hp-pf-type { position: static; }
 .hp-pf-badges > .ai-mark { align-self: flex-start; }
-.hp-pf-card.is-compact .hp-pf-badges { top: 8px; left: 8px; gap: 6px; }
-.hp-pf-card.is-compact .hp-pf-badges > .ai-mark { --ai-h: 58px; border-radius: 7px; }
 .hp-spot-media > .ai-mark { --ai-h: 88px; top: 14px; right: 14px; }
-.hp-pf-card.is-compact .hp-pf-thumb > .ai-mark { --ai-h: 58px; top: 8px; right: 8px; border-radius: 7px; }
-.hp-rd-hero-tags { align-items: flex-end; }
-.hp-rd-hero-tags .ai-mark { --ai-h: 68px; align-self: flex-end; }
-/* tags sit on the AI mark's bottom line, as in the peek reader, so a short pill never hangs beside the tall mark */
+/* tags sit on the AI mark’s bottom line, so a short pill never hangs beside the tall mark */
 .art-tags { align-items: flex-end; }
 .art-tags .ai-mark { --ai-h: 76px; }
 /* OCR Reader hero: under the lead, on the lead's left edge (the copy column is right-aligned) */
@@ -3340,14 +3144,41 @@ html.sensory-active .hp-pf-card.is-soon:hover {
 @media (max-width: 560px) {
   .ai-mark { --ai-h: 46px; border-radius: 6px; }
   .hp-pf-thumb > .ai-mark { top: 9px; right: 9px; }
-  .hp-pf-card.is-compact .hp-pf-thumb > .ai-mark { --ai-h: 38px; top: 6px; right: 6px; border-radius: 5px; }
   .hp-pf-badges { top: 9px; left: 9px; }
-  .hp-pf-card.is-compact .hp-pf-badges { top: 6px; left: 6px; }
-  .hp-pf-card.is-compact .hp-pf-badges > .ai-mark { --ai-h: 38px; border-radius: 5px; }
   /* the spotlight badges are long on a phone, so the label moves to the bottom corner */
   .hp-spot-media > .ai-mark { --ai-h: 46px; top: auto; bottom: 9px; right: 9px; }
-  .hp-rd-hero-tags .ai-mark { --ai-h: 44px; }
   .art-tags .ai-mark, .ws-hero-copy > .ai-mark { --ai-h: 50px; }
-  .ai-mark img, .hp-pf-thumb .ai-mark img, .hp-spot-media .ai-mark img, .hp-rd-hero .ai-mark img { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4)); }
+  .ai-mark img, .hp-pf-thumb .ai-mark img, .hp-spot-media .ai-mark img { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4)); }
 }
 @media (prefers-reduced-motion: reduce) { .ai-mark { transition: none; } .ai-mark:hover { transform: none; } }
+
+/* =========================================================
+   PROJECT SUMMARY CLIPS (components/ProjectReel.tsx)
+   The clip covers a card's picture while it plays, shown whole on black; a
+   bar per shot along the top, the shot's point in a chip at the bottom left,
+   and the play button in the bottom-right corner. Used by the homepage
+   gallery (.hs-pc-thumb) and the article recommendations (.hp-pf-thumb).
+   ========================================================= */
+.reel { position: absolute; inset: 0; z-index: 6; background: #060606; opacity: 0; pointer-events: none; transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.reel.is-on { opacity: 1; }
+.reel video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.reel-bars { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; }
+.reel-bars i { position: relative; flex: 1; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, 0.3); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); }
+.reel-bars i::after { content: ''; position: absolute; inset: 0; background: #fff; transform-origin: 0 50%; transform: scaleX(0); }
+.reel-bars i.is-done::after { transform: scaleX(1); }
+.reel-bars i.is-now::after { transform: scaleX(var(--rp, 0)); }
+.reel-caps { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 74px); margin: 0; padding: 0; list-style: none; display: grid; }
+.reel-caps li { grid-area: 1 / 1; justify-self: start; align-self: end; padding: 0.36rem 0.7rem; border-radius: 9px; background: rgba(8, 8, 8, 0.74); color: #fff; font-size: 0.86rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; opacity: 0; transform: translateY(6px); transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.reel-caps li.is-now { opacity: 1; transform: none; }
+/* article pages set headings in a condensed face; the chips keep a plain one */
+.hp-pf-thumb .reel-caps li { font-family: 'dmsans', system-ui, sans-serif; text-transform: none; }
+.reel-btn { position: absolute; right: 10px; bottom: 10px; z-index: 7; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(10, 10, 10, 0.62); color: #fff; cursor: pointer; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease; }
+.reel-btn svg { width: 46%; height: 46%; fill: currentColor; }
+.reel-btn:not(.is-on) svg { transform: translateX(6%); }
+.reel-btn:hover { background: rgba(0, 0, 0, 0.86); border-color: rgba(255, 255, 255, 0.75); transform: scale(1.06); }
+.reel-btn:active { transform: scale(0.94); }
+.reel-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .reel, .reel-caps li, .reel-btn { transition: none; }
+  .reel-caps li { transform: none; }
+}

@@ -93,11 +93,6 @@ const zh: HomeCopy = {
     label: '{name}，{badge}',
     tools: '工具',
     read: '阅读文章',
-    peek: '快速预览',
-  },
-  peek: {
-    label: '项目摘要',
-    close: '关闭摘要',
   },
 
   june: {
@@ -134,7 +129,6 @@ const zh: HomeCopy = {
     atM5: '在 M5Stack',
     flagship: '旗舰',
     highlight: '精选',
-    peek: '快速预览 {title}',
     read: '阅读',
     soon: '文章即将推出',
   },
@@ -158,19 +152,6 @@ const zh: HomeCopy = {
     'proj-copyboard': { title: 'Copy Board', blurb: '我用 KiCad 复刻了学校的开发板，因为原版没法带回家。' },
     'proj-mc': { title: 'Minecraft 实时地图', blurb: '一台跑在我 homelab 的 Docker 里的 Paper 服务器，配有世界的实时 Dynmap。' },
     'proj-webdev': { title: '网页开发项目', blurb: '我的第一个能用的网站，用 HTML 和 CSS 写的，是网页开发课的作业。' },
-  },  /** the three points over each project's summary clip on hover, in clip order (one per shot) */
-  reels: {
-    'proj-waterslop': ['A four-layer board in KiCad', 'A snap-fit case with no screws', 'Reads the meter on the chip'],
-    'proj-june': ['Three phones stream live over 5G', 'GPS and sensors report back', 'Driven from over 8 km away'],
-    'proj-pip': ['Points things out on screen', 'Builds its own apps', 'A desktop for every chat'],
-    'proj-lidar': ['Four sensors sweep the room', 'The scan fills in as it turns', '68,206 points, in colour'],
-    'proj-beadreader': ['A private reader for friends', 'It remembers your page', 'See who is reading live'],
-    'proj-pantry': ['Scan the barcode', 'Pick when it expires', 'See what to eat first'],
-    'proj-ruler': ['Roll the wheel along anything', 'It measures as it rolls', 'The length shows on screen'],
-    'proj-cadmouse': ['A wireless 3D mouse for Onshape', 'Turn it and the model turns', 'Zoom in on the details'],
-    'proj-balancer': ['Let go and it stays up', 'The wheel catches every tip', 'Tuned live over Wi-Fi'],
-    'proj-lumen': ['Speak in plain words', 'Whisper and DeepSeek parse it', 'The room responds'],
-    'proj-ema': ['A live smart-home dashboard', 'Lights switch from the browser', 'The 3D room follows along'],
   },
 
 

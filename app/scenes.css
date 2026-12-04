@@ -317,10 +317,6 @@ html.sensory-active.is-night {
 }
 
 /* The reader's close button at night: a solid chip, so it never sits on text */
-html.sensory-active.is-night .hp-modal-close {
-  background: rgba(22, 32, 54, 0.9) !important; border: 1px solid rgba(200, 214, 250, 0.24) !important;
-  -webkit-backdrop-filter: blur(10px) !important; backdrop-filter: blur(10px) !important;
-  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.6); }
 
 /* Buttons at night. The dark design drew every .hp-btn as a faint outline, so
    the main action did not stand out. Primary is moonlight now, filled; the
@@ -344,5 +340,4 @@ html.sensory-active.is-night {
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     box-shadow: inset 1px 1px 0 -0.5px rgba(220, 230, 255, 0.3) !important; }
   & :is(.hp-btn.hp-btn-ghost, .art-link:not(.primary)):hover { background: rgba(36, 50, 82, 0.72) !important; border-color: rgba(214, 226, 255, 0.45) !important; }
-  & .hp-pf-peek-pill { color: #e8eefc; background: rgba(18, 26, 46, 0.78); border-color: rgba(200, 214, 250, 0.28); }
 }

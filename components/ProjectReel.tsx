@@ -1,0 +1,139 @@
+'use client';
+/*
+  ProjectReel: a project's summary clip over its card's picture, with a play
+  button in the picture's corner. Used by the homepage gallery and the
+  "More to explore" cards at the end of every article.
+
+  - Pointer screens: the clip plays, looping, while the pointer is on the card
+    (the element marked data-reel-host).
+  - Touch screens: it plays once, the first time the card crosses the middle of
+    the screen, then fades back to the picture.
+  - The play button plays it once from the start, and stops it while it plays.
+  - Nothing is fetched until it first plays. With reduced motion or Save-Data it
+    never starts by itself, but the button still plays it.
+
+  Each shot has one point (components/reels/<lang>.ts) shown in a caption at
+  the bottom left, with one progress bar per shot along the top. The clip is
+  shown whole (object-fit: contain), so nothing in it is cropped by the card.
+*/
+import { useEffect, useRef, useState } from 'react';
+import { fill } from '@/lib/fill';
+import { useLang } from '@/lib/useLang';
+import type { Lang } from '@/lib/i18n';
+import type { ReelCopy } from './reels/en';
+
+/** Every project with a clip: /videos/reels/<name>.webm and .mp4, built 800 × 450, 2.4 s a shot. */
+export const REEL_SRC: Partial<Record<string, string>> = {
+  'proj-waterslop': '/videos/reels/ocr-reader',
+  'proj-june': '/videos/reels/june',
+  'proj-pip': '/videos/reels/pip',
+  'proj-lidar': '/videos/reels/lidar',
+  'proj-beadreader': '/videos/reels/beadreader',
+  'proj-pantry': '/videos/reels/pantry',
+  'proj-ruler': '/videos/reels/ruler',
+  'proj-cadmouse': '/videos/reels/cad-mouse',
+  'proj-balancer': '/videos/reels/self-balancing-core',
+  'proj-lumen': '/videos/reels/lumen',
+  'proj-ema': '/videos/reels/ema',
+};
+
+/* Only the page's language is fetched, once, and shared by every card. */
+const loaded: Partial<Record<Lang, Promise<ReelCopy>>> = {};
+function useReelCopy(lang: Lang) {
+  const [copy, setCopy] = useState<ReelCopy | null>(null);
+  useEffect(() => {
+    let live = true;
+    loaded[lang] ??= import(`./reels/${lang}`).then((m: { default: ReelCopy }) => m.default);
+    loaded[lang]!.then((c) => { if (live) setCopy(c); }, () => {});
+    return () => { live = false; };
+  }, [lang]);
+  return copy;
+}
+
+type Mode = 'hover' | 'once';
+
+export default function ProjectReel({ id, title }: { id: string; title: string }) {
+  const src = REEL_SRC[id];
+  const lang = useLang();
+  const copy = useReelCopy(lang);
+  const points = copy?.points[id] ?? [];
+  const root = useRef<HTMLDivElement>(null);
+  const vid = useRef<HTMLVideoElement>(null);
+  const ctl = useRef<{ play: (m: Mode) => void; stop: () => void; mode: Mode | null } | null>(null);
+  const [on, setOn] = useState(false);
+  const [beat, setBeat] = useState(0);
+  // read through a ref, so the effect isn't set up again (and the clip stopped) when the words arrive
+  const shots = useRef(1);
+  shots.current = Math.max(points.length, 1);
+
+  useEffect(() => {
+    if (!src) return;
+    const el = root.current!, video = vid.current!;
+    const host = el.closest<HTMLElement>('[data-reel-host]') ?? el.parentElement!;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const auto = !matchMedia('(prefers-reduced-motion: reduce)').matches && !saveData;
+    let raf = 0, last = -1;
+    const c = ctl.current = { mode: null as Mode | null, play: (_: Mode) => {}, stop: () => {} };
+    const tick = () => {
+      const n = shots.current, per = (video.duration || n * 2.4) / n, t = video.currentTime;
+      const k = Math.min(n - 1, Math.floor(t / per));
+      if (k !== last) { last = k; setBeat(k); }
+      el.style.setProperty('--rp', Math.min(1, (t - k * per) / per).toFixed(3));
+      raf = requestAnimationFrame(tick);
+    };
+    c.play = (mode) => {
+      c.mode = mode;
+      video.loop = mode === 'hover';
+      video.currentTime = 0;
+      last = -1; setBeat(0); el.style.setProperty('--rp', '0');
+      video.play().then(() => {
+        if (c.mode !== mode) return;
+        setOn(true); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+      }).catch(() => { if (c.mode === mode) c.stop(); });
+    };
+    c.stop = () => { c.mode = null; video.pause(); setOn(false); cancelAnimationFrame(raf); };
+    const ended = () => { if (c.mode === 'once') c.stop(); };
+    video.addEventListener('ended', ended);
+    const out: (() => void)[] = [() => video.removeEventListener('ended', ended)];
+
+    if (auto && matchMedia('(hover: hover)').matches) {
+      const enter = () => { if (!c.mode) c.play('hover'); };
+      const leave = () => { if (c.mode === 'hover') c.stop(); };
+      host.addEventListener('pointerenter', enter); host.addEventListener('pointerleave', leave);
+      out.push(() => { host.removeEventListener('pointerenter', enter); host.removeEventListener('pointerleave', leave); });
+    } else if (auto) {
+      let done = false;
+      const io = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !done && !c.mode) { done = true; c.play('once'); }
+      }, { rootMargin: '-35% 0px -35% 0px' });
+      io.observe(host);
+      out.push(() => io.disconnect());
+    }
+    return () => { c.stop(); out.forEach((f) => f()); };
+  }, [src]);
+
+  if (!src) return null;
+  const toggle = () => { const c = ctl.current; if (!c) return; if (c.mode) c.stop(); else c.play('once'); };
+  return (
+    <>
+      <div ref={root} className={`reel${on ? ' is-on' : ''}`} aria-hidden="true">
+        <video ref={vid} muted playsInline preload="none" disablePictureInPicture>
+          <source src={src + '.webm'} type="video/webm" />
+          <source src={src + '.mp4'} type="video/mp4" />
+        </video>
+        <div className="reel-bars">{points.map((_, i) => <i key={i} className={i < beat ? 'is-done' : i === beat ? 'is-now' : ''} />)}</div>
+        <ol className="reel-caps">{points.map((t, i) => <li key={i} className={i === beat ? 'is-now' : ''}>{t}</li>)}</ol>
+      </div>
+      <button
+        type="button"
+        className={`reel-btn${on ? ' is-on' : ''}`}
+        onClick={toggle}
+        aria-label={copy ? fill(on ? copy.stop : copy.play, { title }) : title}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          {on ? <rect x="7" y="7" width="10" height="10" rx="1.8" /> : <path d="M8.6 6.4v11.2c0 .8.9 1.3 1.6.9l9-5.6c.6-.4.6-1.3 0-1.7l-9-5.6c-.7-.5-1.6 0-1.6.8z" />}
+        </svg>
+      </button>
+    </>
+  );
+}

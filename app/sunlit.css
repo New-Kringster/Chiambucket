@@ -269,7 +269,6 @@ html.sensory-active.is-day {
     box-shadow: var(--gl-pine-rim), 0 8px 18px -10px rgba(31, 43, 28, 0.6); }
   & .hp-pf-view:hover { color: var(--sl-cream); background: var(--gl-pine); border-color: rgba(255, 255, 240, 0.4); filter: brightness(1.1); }
   & .hp-pf-view:focus-visible { outline: 2px solid var(--sl-ink); outline-offset: 2px; }
-  & .hp-pf-card.is-compact .hp-pf-thumb::after { background: none; }
   /* not written up yet: the glass drains the colour out of what is behind it */
   & .hp-pf-card.is-soon {
     background: linear-gradient(160deg, rgba(235, 237, 232, 0.4), rgba(220, 223, 216, 0.3)) !important;
@@ -349,16 +348,15 @@ html.sensory-active.is-day {
 html.sensory-active.is-day {
   /* the page behind softens; the panel is a thicker pane of glass so long text stays easy to read */
   & .im-scrim { background: rgba(38, 50, 34, 0.26); -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important; }
-  & .hp-modal-backdrop { background: rgba(38, 50, 34, 0.32) !important; -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important; }
-  & .im-panel, & .hp-modal-panel {
+  & .im-panel {
     background:
       radial-gradient(120% 70% at 0% 0%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 50%),
       linear-gradient(160deg, rgba(250, 251, 246, 0.8), rgba(242, 245, 236, 0.72)) !important;
     -webkit-backdrop-filter: blur(28px) saturate(180%) !important; backdrop-filter: blur(28px) saturate(180%) !important;
     border: 1px solid rgba(255, 255, 255, 0.7) !important;
     box-shadow: var(--gl-rim), 0 2px 6px rgba(31, 43, 28, 0.08), 0 40px 90px -36px rgba(31, 43, 28, 0.6) !important; }
-  & .im-x, & .hp-modal-close { background: var(--gl-chip); border-color: var(--gl-chip-line); color: var(--sl-ink); }
-  & .im-x:hover, & .hp-modal-close:hover { background: rgba(255, 255, 255, 0.7); }
+  & .im-x { background: var(--gl-chip); border-color: var(--gl-chip-line); color: var(--sl-ink); }
+  & .im-x:hover { background: rgba(255, 255, 255, 0.7); }
   & .im-eyebrow { color: var(--sl-label); }
   & .im-title, & .hp-md-title { color: var(--sl-ink); }
   & .im-blurb { color: var(--sl-ink-soft); }
@@ -370,35 +368,8 @@ html.sensory-active.is-day {
 
   & .hp-md-meta { color: var(--sl-ink-dim); }
   & .hp-md-video { border-color: rgba(31, 43, 28, 0.12); }
-  & .hp-rd-lead { color: var(--sl-ink-soft); }
-  & .hp-rd-chapter { border-top-color: rgba(31, 43, 28, 0.1); }
-  & .hp-rd-ch-num { color: #8a701e; }
-  & .hp-rd-ch-body h4 { color: var(--sl-ink); }
-  & .hp-rd-ch-body p { color: var(--sl-ink-soft); }
-  & .hp-rd-fig { border-color: rgba(31, 43, 28, 0.1); }
-  & .hp-rd-cta { background: linear-gradient(135deg, rgba(214, 191, 104, 0.24), rgba(214, 191, 104, 0.1)); border-color: rgba(138, 112, 30, 0.3); }
-  & .hp-rd-cta-text strong { color: var(--sl-ink); }
-  & .hp-rd-cta-text span { color: var(--sl-ink-dim); }
   /* each project is a whiter sheet on the cream tray */
-  & .hp-modal-content { background: rgba(31, 43, 28, 0.045); }
-  & .hp-rd-feed-item {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.6));
-    border-color: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 1px 2px rgba(31, 43, 28, 0.06), 0 22px 44px -28px rgba(31, 43, 28, 0.5); }
-  & .hp-rd-feed-sep::before, & .hp-rd-feed-sep::after {
-    background: linear-gradient(90deg, transparent, rgba(31, 43, 28, 0.25), transparent); }
-  & .hp-rd-feed-sep span { color: var(--sl-label); }
-  & .hp-rd-feed-skel { background: rgba(31, 43, 28, 0.04); border-color: rgba(31, 43, 28, 0.08); }
-  & .hp-rd-feed-end { border-top-color: rgba(31, 43, 28, 0.1); }
-  & .hp-rd-pull-hint { color: var(--sl-ink-soft); }
-  & .hp-rd-pull-card { border-color: rgba(255, 255, 255, 0.85); box-shadow: 0 -10px 40px -18px rgba(31, 43, 28, 0.45); }
-  & .hp-rd-pull-card:focus-visible { outline-color: var(--sl-ink); }
   /* the close button floats over the reader's text as it scrolls: give it a solid chip */
-  & .hp-modal-close {
-    background: rgba(252, 253, 249, 0.86) !important; border: 1px solid rgba(255, 255, 255, 0.95) !important;
-    -webkit-backdrop-filter: blur(10px) !important; backdrop-filter: blur(10px) !important;
-    box-shadow: 0 6px 16px -8px rgba(31, 43, 28, 0.5); }
-  & .hp-rd-feed-end span { color: var(--sl-ink-dim); }
 }
 
 /* Buttons and pills inside a glass card: a translucent fill and no blur of their
@@ -432,9 +403,7 @@ html.sensory-active.is-day {
 /* "Reduce transparency" (macOS/iOS and others): solid frosted panels, no blur or bending */
 @media (prefers-reduced-transparency: reduce) {
   html.sensory-active.is-day {
-    & .hp-collab-card, & .hp-pf-card, & .hp-spot-card, & .hp-spotlight,
-    & .hp-tile, & .ab-photos, & .cr-card, & .ct-email-card, & .hp-pf-search-wrap, & .hp-pf-filter:not(.is-active),
-    & .hp-album-link:not(.is-active), & .hp-btn.hp-btn-ghost, & .im-panel, & .hp-modal-panel {
+    & .hp-collab-card, & .hp-pf-card, & .hp-spot-card, & .hp-spotlight, & .hp-tile, & .ab-photos, & .cr-card, & .ct-email-card, & .hp-pf-search-wrap, & .hp-pf-filter:not(.is-active), & .hp-album-link:not(.is-active), & .hp-btn.hp-btn-ghost, & .im-panel {
       background: rgba(248, 249, 243, 0.97) !important;
       -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
     & .hp-btn:not(.hp-btn-ghost), & .hp-pf-filter.is-active, & .hp-album-link.is-active {

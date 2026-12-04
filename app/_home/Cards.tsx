@@ -1,56 +1,18 @@
 'use client';
 /* Project cards for the homepage story: the full-screen flagship card, the
-   project gallery (with the shared peek reader) and the What I do bento. */
+   project gallery (each card with its summary clip) and the What I do bento. */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import AiMark from '../../components/AiMark';
 import InfoModal, { type InfoItem } from '../../components/InfoModal';
 import LazyVideo from '../../components/LazyVideo';
-import { PeekFeed, preloadPeeks } from '../../components/ProjectPeek';
-import { IcRead, IcPeek, IcPlay, IcGitHub, IcOut } from '../../components/Icons';
+import ProjectReel, { REEL_SRC } from '../../components/ProjectReel';
+import { IcRead, IcPlay, IcGitHub, IcOut } from '../../components/Icons';
 import { fill } from '@/lib/fill';
 import { localize } from '@/lib/i18n';
 import { useLang } from '@/lib/useLang';
 import { PROJECTS, TILES, type Flagship, type Project, type ProjectType, type Tile } from './content';
 import { useHomeCopy } from './copyContext';
 import type { HomeCopy } from './_copy';
-
-/* ── The peek reader, shared by every card on the page ── */
-export function usePeek() {
-  const c = useHomeCopy().peek;
-  const lang = useLang();
-  const [open, setOpen] = useState(false);
-  const [anim, setAnim] = useState(false);
-  const [id, setId] = useState<string | null>(null);
-  const show = (pid: string) => { setId(pid); setOpen(true); document.body.style.overflow = 'hidden'; };
-  const close = () => {
-    setAnim(false);
-    document.body.style.overflow = '';
-    setTimeout(() => { setOpen(false); setId(null); }, 320);
-  };
-  useEffect(() => { if (open) requestAnimationFrame(() => setAnim(true)); }, [open]);
-  // fetch this language's peeks once the page has settled, so the first open isn't empty
-  useEffect(() => {
-    const go = () => preloadPeeks(lang);
-    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-    const t = ric ? ric(go, { timeout: 4000 }) : window.setTimeout(go, 2500);
-    return () => { if (!ric) window.clearTimeout(t); };
-  }, [lang]);
-  useEffect(() => {
-    const h = (e: KeyboardEvent) => { if (e.key === 'Escape' && open) close(); };
-    document.addEventListener('keydown', h);
-    return () => document.removeEventListener('keydown', h);
-  }, [open]);
-  const modal = (
-    <div className={`hp-modal${anim ? ' is-open' : ''}`} hidden={!open}>
-      <div className="hp-modal-backdrop" onClick={close} />
-      <div className="hp-modal-panel" role="dialog" aria-modal aria-label={c.label}>
-        <button className="hp-modal-close" onClick={close} aria-label={c.close}>&times;</button>
-        <div className="hp-modal-content">{id && <PeekFeed key={id} startId={id} />}</div>
-      </div>
-    </div>
-  );
-  return { show, modal };
-}
 
 const extraIcon = { play: <IcPlay />, github: <IcGitHub />, report: <IcOut /> };
 
@@ -65,7 +27,7 @@ export const Star = () => <svg className="hs-tier-ic" viewBox="0 0 24 24" fill="
     width: the badge with the AI-use mark at the right edge, the title beside
     the lead, the facts, and the tools beside the actions. `slot` lets the
     OCR card leave its picture band to the live 3D reader. */
-export function FlagCard({ p, onPeek, variant, slot }: { p: Flagship; onPeek: (id: string) => void; variant: 'ocr' | 'june' | 'pip'; slot?: ReactNode }) {
+export function FlagCard({ p, variant, slot }: { p: Flagship; variant: 'ocr' | 'june' | 'pip'; slot?: ReactNode }) {
   const c = useHomeCopy();
   const lang = useLang();
   // the card's words: its title from the gallery copy, the rest from its flagship copy
@@ -97,74 +59,11 @@ export function FlagCard({ p, onPeek, variant, slot }: { p: Flagship; onPeek: (i
           </div>
           <div className="hs-btns">
             <a className="hs-btn is-primary" href={localize(p.read, lang)}><IcRead /> {c.card.read}</a>
-            <button type="button" className="hs-btn" onClick={() => onPeek(p.id)}><IcPeek /> {c.card.peek}</button>
             {p.extra && <a className="hs-btn" href={p.extra.url} target="_blank" rel="noopener">{extraIcon[p.extra.kind]} {f.extra}</a>}
           </div>
         </div>
       </div>
     </article>
-  );
-}
-
-/* ── A project's summary clip ──
-   Seven seconds in three shots, each with one point over it. It plays while
-   the pointer is on the card (or it has keyboard focus), from the start each
-   time; on touch screens it plays while the card crosses the middle of the
-   screen. Nothing is fetched until it first plays, and with reduced motion or
-   Save-Data it never does: the card keeps its picture. */
-function Reel({ src, points }: { src: string; points: string[] }) {
-  const root = useRef<HTMLDivElement>(null);
-  const vid = useRef<HTMLVideoElement>(null);
-  const [on, setOn] = useState(false);
-  const [beat, setBeat] = useState(0);
-  const [off, setOff] = useState(false);
-  useEffect(() => {
-    const el = root.current!, video = vid.current!, card = el.closest<HTMLElement>('.hs-pc')!;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || saveData) { setOff(true); return; }
-    let raf = 0, last = -1, want = false;
-    const tick = () => {
-      const third = (video.duration || 7.2) / points.length, t = video.currentTime;
-      const k = Math.min(points.length - 1, Math.floor(t / third));
-      if (k !== last) { last = k; setBeat(k); }
-      el.style.setProperty('--rp', ((t - k * third) / third).toFixed(3));
-      raf = requestAnimationFrame(tick);
-    };
-    const start = () => {
-      if (want) return;
-      want = true;
-      video.currentTime = 0;
-      video.play().then(() => {
-        if (!want) return video.pause();
-        setOn(true); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
-      }).catch(() => {});
-    };
-    const stop = () => { want = false; video.pause(); setOn(false); cancelAnimationFrame(raf); last = -1; };
-    const out: (() => void)[] = [];
-    if (matchMedia('(hover: hover)').matches) {
-      const blur = (e: FocusEvent) => { if (!card.contains(e.relatedTarget as Node)) stop(); };
-      card.addEventListener('pointerenter', start); card.addEventListener('pointerleave', stop);
-      card.addEventListener('focusin', start); card.addEventListener('focusout', blur);
-      out.push(() => { card.removeEventListener('pointerenter', start); card.removeEventListener('pointerleave', stop); card.removeEventListener('focusin', start); card.removeEventListener('focusout', blur); });
-    } else {
-      const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { rootMargin: '-38% 0px -38% 0px' });
-      io.observe(card);
-      out.push(() => io.disconnect());
-    }
-    return () => { stop(); out.forEach((f) => f()); };
-  }, [points.length]);
-  if (off) return null;
-  return (
-    <div ref={root} className={`hs-pc-reel${on ? ' is-on' : ''}`} aria-hidden="true">
-      <video ref={vid} muted playsInline loop preload="none" disablePictureInPicture>
-        <source src={src + '.webm'} type="video/webm" />
-        <source src={src + '.mp4'} type="video/mp4" />
-      </video>
-      <div className="hs-pc-beats">
-        <div className="hs-pc-bars">{points.map((_, i) => <i key={i} className={i < beat ? 'is-done' : i === beat ? 'is-now' : ''} />)}</div>
-        <ol className="hs-pc-caps">{points.map((t, i) => <li key={i} className={i === beat ? 'is-now' : ''}>{t}</li>)}</ol>
-      </div>
-    </div>
   );
 }
 
@@ -187,9 +86,8 @@ function bySize(list: Project[]): { p: Project; size: Size; pair?: boolean }[] {
   ];
 }
 
-export function ProjectGallery({ onPeek }: { onPeek: (id: string) => void }) {
-  const { gallery: g, projects: words, reels } = useHomeCopy();
-  const points = reels as Record<string, string[] | undefined>;
+export function ProjectGallery() {
+  const { gallery: g, projects: words } = useHomeCopy();
   const lang = useLang();
   const [filter, setFilter] = useState<'all' | ProjectType>('all');
   const shown = bySize(PROJECTS.filter((p) => filter === 'all' || p.type === filter));
@@ -230,10 +128,10 @@ export function ProjectGallery({ onPeek }: { onPeek: (id: string) => void }) {
       </div>
       <ul className="hs-pg" ref={grid}>
         {shown.map(({ p, size, pair }, i) => (
-          <li key={p.id} className={`hs-pc is-${size}${pair ? ' is-pair' : ''}${p.url ? '' : ' is-soon'}`} style={{ '--i': i } as CSSProperties}>
+          <li key={p.id} data-reel-host className={`hs-pc is-${size}${pair ? ' is-pair' : ''}${REEL_SRC[p.id] ? ' has-reel' : ''}${p.url ? '' : ' is-soon'}`} style={{ '--i': i } as CSSProperties}>
             <div className="hs-pc-thumb">
               <img src={p.img} alt="" loading="lazy" />
-              {p.reel && points[p.id] && <Reel src={p.reel} points={points[p.id]!} />}
+              <ProjectReel id={p.id} title={words[p.id].title} />
               <div className="hs-pc-tags">
                 <AiMark project={p.id} lang={lang} />
                 <span className="hs-pc-type">{g.types[p.type]}{p.type === 'internship' && <i className="hs-m5" role="img" aria-label={g.atM5} />}</span>
@@ -247,7 +145,6 @@ export function ProjectGallery({ onPeek }: { onPeek: (id: string) => void }) {
                 <div className="hs-pc-icons">{p.icons.map((ic) => <img key={ic.src} src={ic.src} alt={ic.alt} title={ic.alt} loading="lazy" />)}</div>
                 {p.url ? (
                   <div className="hs-pc-act">
-                    <button type="button" className="hs-pc-peek" onClick={() => onPeek(p.id)} aria-label={fill(g.peek, { title: words[p.id].title })}><IcPeek /></button>
                     <a className="hs-pc-read" href={localize(p.url, lang)}><IcRead /> {g.read}</a>
                   </div>
                 ) : <span className="hs-pc-soon">{g.soon}</span>}
