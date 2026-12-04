@@ -35,15 +35,20 @@ type StatusMap = Record<string, 'up' | 'down'>;
 function useStatus() {
   const [status, setStatus] = useState<StatusMap>({});
   useEffect(() => {
+    // Checks again every 5 minutes (the route's cache), and only while the tab
+    // is visible, so a forgotten tab doesn't run the server function all month.
     let alive = true;
-    const load = () =>
+    const load = () => {
+      if (document.hidden) return;
       fetch('/api/homelab-status')
         .then((r) => r.json())
         .then((d) => { if (alive) setStatus(d.services || {}); })
         .catch(() => {});
+    };
     load();
-    const id = setInterval(load, 60000);
-    return () => { alive = false; clearInterval(id); };
+    const id = setInterval(load, 5 * 60000);
+    document.addEventListener('visibilitychange', load);
+    return () => { alive = false; clearInterval(id); document.removeEventListener('visibilitychange', load); };
   }, []);
   return status;
 }

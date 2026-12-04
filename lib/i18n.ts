@@ -3,9 +3,10 @@
   other language has the same page under its code (/ja/contact). Every page
   is in LOCALIZED (scripts/check-i18n.mjs makes sure of it); embeds stay English.
 
-  A visitor's first request to an English page is sent to their
-  browser's preferred language by proxy.ts, unless they picked a language with
-  the globe in the nav, which is remembered in the `lang` cookie.
+  A visitor's request for an English page is sent to their browser's first
+  language by redirect rules in next.config.mjs (built from LANGS and
+  LOCALIZED), unless they picked a language with the globe in the nav, which
+  is remembered in the `lang` cookie.
 
   Page copy lives next to each page in a _copy folder: en.tsx defines the shape
   (`export type XCopy = typeof en`) and every other language fills the same
@@ -56,29 +57,6 @@ export function localize(href: string, lang: Lang): string {
   const clean = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
   if (!LOCALIZED.includes(clean)) return href;
   return `/${lang}${clean === '/' ? '' : clean}${tail}`;
-}
-
-/** The best supported language from an Accept-Language header, or null. Traditional Chinese has no match. */
-export function pickLang(header: string | null | undefined): Lang | null {
-  if (!header) return null;
-  const wanted = header
-    .split(',')
-    .map((part) => {
-      const [tag, ...params] = part.trim().toLowerCase().split(';');
-      const q = params.map((s) => s.trim()).find((s) => s.startsWith('q='));
-      return { tag, q: q ? parseFloat(q.slice(2)) || 0 : 1 };
-    })
-    .filter((w) => w.tag && w.q > 0)
-    .sort((a, b) => b.q - a.q);
-  for (const { tag } of wanted) {
-    const [base, ...sub] = tag.split('-');
-    if (base === 'zh') {
-      if (sub.some((s) => s === 'hant' || s === 'tw' || s === 'hk' || s === 'mo')) continue;
-      return 'zh';
-    }
-    if (isLang(base)) return base;
-  }
-  return null;
 }
 
 /** hreflang alternates for a localized page (Next metadata `alternates.languages`). */
