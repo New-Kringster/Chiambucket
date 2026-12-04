@@ -6,7 +6,7 @@ import { SHELL } from '../lib/shell';
 
 /*
   Choosing the site's language. Picking one remembers it (the `lang` cookie,
-  which proxy.ts reads) and opens the same page in that language.
+  which the language redirects in next.config.mjs read) and opens the same page in that language.
 
   - LangGlobe (desktop): a round glass button at the right end of the nav that
     opens the list of languages, each in its own words. It is the last of the

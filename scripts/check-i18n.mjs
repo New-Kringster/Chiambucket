@@ -7,7 +7,7 @@
     node scripts/check-i18n.mjs --staged   structure + "did this commit change English copy without
                                            changing every translation of it?" (the pre-commit hook)
 
-  Structure: every page has a /[lang] route, is listed in LOCALIZED, proxy.ts and the sitemap, and every
+  Structure: every page has a /[lang] route, is listed in LOCALIZED (which next.config.mjs reads for the language redirects) and the sitemap, and every
   copy file has a translation in each language that its loader actually imports.
   Staleness: an English copy file changed in a later commit than one of its translations.
   A commit that really only touches English (a typo in a code comment, say) can skip the hook with
@@ -26,7 +26,6 @@ const i18n = read('lib/i18n.ts');
 const LANGS = JSON.parse(i18n.match(/LANGS = (\[[^\]]+\])/)[1].replace(/'/g, '"'));
 const OTHER = LANGS.filter((l) => l !== 'en');
 const LOCALIZED = JSON.parse(i18n.match(/LOCALIZED = (\[[^\]]*\])/s)[1].replace(/'/g, '"').replace(/,\s*\]/, ']'));
-const MATCHER = JSON.parse(read('proxy.ts').match(/matcher: (\[[^\]]*\])/s)[1].replace(/'/g, '"').replace(/,\s*\]/, ']'));
 const SITEMAP = read('public/sitemap.xml');
 
 /* Pages that are deliberately English only, and pages kept out of the sitemap. */
@@ -53,7 +52,6 @@ for (const f of files.filter((f) => basename(f) === 'page.tsx' && !f.startsWith(
   const langPage = join('app/[lang]', base === '/' ? '' : base, 'page.tsx');
   if (!existsSync(join(ROOT, langPage))) add(`${base}: no ${langPage}, so the page has no translated route`, dirname(f));
   if (!LOCALIZED.includes(base)) add(`${base}: missing from LOCALIZED in lib/i18n.ts`, dirname(f));
-  if (!MATCHER.includes(base)) add(`${base}: missing from config.matcher in proxy.ts`, dirname(f));
   if (!NOT_IN_SITEMAP.includes(base)) {
     for (const l of OTHER) {
       const url = `https://www.chiambucket.com/${l}${base === '/' ? '' : base}`;

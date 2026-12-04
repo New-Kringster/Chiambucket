@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 /* Live status for the publicly reachable homelab services. Pings each
    host server-side (so there are no CORS issues) and reports up/down.
    Kept lightweight: HEAD-ish GET with a short timeout, any non-5xx
-   response counts as reachable. Cached briefly at the edge. */
+   response counts as reachable. Cached for 5 minutes at the edge. */
 
 export const dynamic = 'force-dynamic';
 
@@ -41,6 +41,8 @@ export async function GET() {
   );
   return NextResponse.json(
     { checkedAt: new Date().toISOString(), services: Object.fromEntries(results) },
-    { headers: { 'Cache-Control': 'public, max-age=30, s-maxage=30' } },
+    // The CDN answers for 5 minutes, so the function runs at most once per
+    // 5 minutes per region however many tabs poll it.
+    { headers: { 'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=60' } },
   );
 }
