@@ -38,6 +38,7 @@ import { FlagCard, ProjectGallery, Bento, Crown, Star } from './Cards';
 import { JuneHud, PipTab } from './SetPieces';
 import { createPipStage } from './pipStage';
 import AsciiLab from './AsciiLab';
+import AutoplayDiag from '../../components/AutoplayDiag'; // temporary, ?diag only
 import type { Box } from './readerScene';
 import { IcGitHub, IcMail, IcServer, IcPhotos } from '../../components/Icons';
 import { VERSIONS } from '../archive/versions';
@@ -603,6 +604,7 @@ function Story() {
 
   return (
     <div ref={root} className={`hs ${sans.variable} ${serif.variable}`}>
+      <AutoplayDiag />
       <main className="hs-main">
         {/* ── Start ── */}
         <section className="hs-hero" id="top" data-tone="art">
