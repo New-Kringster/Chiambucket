@@ -3187,3 +3187,16 @@ html.sensory-active .hp-pf-card.is-soon:hover {
   .hs-pc:hover, .hp-pf-card:hover { transform: none !important; }
   .hs-pc:hover .hs-pc-thumb > img, .hp-pf-card:hover .hp-pf-thumb img { transform: none !important; }
 }
+/* The autoplay note (components/AutoplayNote.tsx): shown when the browser
+   refuses to start videos by themselves, so the stills don't look broken. */
+.ap-note { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 60; width: min(460px, calc(100vw - 24px)); display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; padding: 12px 8px 12px 14px; border-radius: 16px; background: rgba(14, 14, 13, 0.88); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); color: #f3f1ea; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.6), 0 4px 12px -6px rgba(0, 0, 0, 0.4); transform: translateX(-50%); animation: apNoteIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ap-note p { margin: 0; font: 500 0.86rem/1.45 dmsans, system-ui, sans-serif; text-wrap: pretty; }
+.ap-note-ic { width: 20px; height: 20px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.6; opacity: 0.8; }
+.ap-note-ic path { fill: currentColor; stroke: none; }
+.ap-note-x { display: grid; place-items: center; width: 32px; height: 32px; margin: -6px 0 -6px 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; touch-action: manipulation; transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.ap-note-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.ap-note-x:hover { background: rgba(255, 255, 255, 0.12); }
+.ap-note-x:active { transform: scale(0.92); }
+.ap-note-x:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+@keyframes apNoteIn { from { opacity: 0; transform: translate(-50%, 16px); } }
+@media (prefers-reduced-motion: reduce) { .ap-note { animation: none; } }

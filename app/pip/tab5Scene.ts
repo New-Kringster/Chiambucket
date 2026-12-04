@@ -40,6 +40,9 @@ export type Tab5Scene = {
   setFrames(turned: Rect, facing: Rect): void;
   /** Homepage mode: a screen recording over the home picture (null for none) and its opacity. */
   setClip(video: HTMLVideoElement | null, opacity: number): void;
+  /** For a browser that won't start videos by themselves: a still for the home screen (Pip in it) and one
+      per clip, each shown until its video has a picture of its own. Loaded only when called. */
+  useStills(home: string, clips: [HTMLVideoElement, string][]): void;
   resize(): void;
   render(): void;
   destroy(): void;
@@ -152,6 +155,16 @@ export function createTab5Scene(host: HTMLElement, opts: { video: HTMLVideoEleme
   tilt.add(clipPlane);
   const clipTex = new Map<HTMLVideoElement, THREE.VideoTexture>();
   let clipVideo: HTMLVideoElement | null = null;
+  // stills for when autoplay is refused (useStills): the home screen with Pip in it, and one per clip
+  const stillTex = new Map<HTMLVideoElement, THREE.Texture>();
+  let homeStill: THREE.Texture | null = null;
+  const loadStill = (url: string) => {
+    const t = new THREE.TextureLoader().load(url, wake);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.minFilter = THREE.LinearFilter;
+    t.generateMipmaps = false;
+    return t;
+  };
 
   // Pip, its own plane over the picture. `anchor` marks where the tablet draws it.
   const pipTex = new THREE.VideoTexture(opts.video);
@@ -307,11 +320,16 @@ export function createTab5Scene(host: HTMLElement, opts: { video: HTMLVideoEleme
         t.generateMipmaps = false;
         clipTex.set(video, t);
       }
-      const map = video ? clipTex.get(video)! : null;
+      const map = video ? (video.readyState < 2 ? stillTex.get(video) : undefined) ?? clipTex.get(video)! : null;
       if (clipMat.map !== map) { clipMat.map = map; clipMat.needsUpdate = true; }
       clipVideo = video;
       clipMat.opacity = opacity;
       clipPlane.visible = !!video && opacity > 0.001;
+      needs = true;
+    },
+    useStills(home, clips) {
+      homeStill ??= loadStill(home);
+      for (const [v, url] of clips) if (!stillTex.has(v)) stillTex.set(v, loadStill(url));
       needs = true;
     },
     resize,
@@ -319,6 +337,18 @@ export function createTab5Scene(host: HTMLElement, opts: { video: HTMLVideoEleme
       // the video texture changes every frame it plays, so render whenever it is running
       if (!needs && opts.video.paused && (!clipVideo || clipVideo.paused || !clipPlane.visible)) return;
       needs = false;
+      // a still stands in for each video until it has a picture (the videos wake the render when they do)
+      if (homeStill) {
+        const live = opts.video.readyState >= 2;
+        const m = live ? tex : homeStill;
+        if (wallMat.map !== m) { wallMat.map = m; wallMat.needsUpdate = true; }
+        pip.visible = live && !opts.still;
+      }
+      if (clipVideo) {
+        const st = clipVideo.readyState < 2 ? stillTex.get(clipVideo) : undefined;
+        const m = st ?? clipTex.get(clipVideo)!;
+        if (clipMat.map !== m) { clipMat.map = m; clipMat.needsUpdate = true; }
+      }
       place();
       /* three.js copies a video's new picture when the browser reports a new frame, and Safari on
          iPhone doesn't report them for a video this small on the page, so the screen stayed blank
@@ -336,6 +366,8 @@ export function createTab5Scene(host: HTMLElement, opts: { video: HTMLVideoEleme
       tex.dispose();
       pipTex.dispose();
       clipTex.forEach((t) => t.dispose());
+      stillTex.forEach((t) => t.dispose());
+      homeStill?.dispose();
       scene.traverse((o) => {
         const m = o as THREE.Mesh;
         if (m.isMesh) { m.geometry.dispose(); (Array.isArray(m.material) ? m.material : [m.material]).forEach((mm) => mm.dispose()); }

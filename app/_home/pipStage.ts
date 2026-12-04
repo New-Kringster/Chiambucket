@@ -15,6 +15,7 @@
   .hs-pt-flat and CSS shows still pictures instead.
 */
 import type { Tab5Scene, Rect } from '../pip/tab5Scene';
+import { autoplayBlocked, noteRefused, onAutoplayBlocked } from '@/lib/autoplay';
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const ramp = (v: number, a: number, b: number) => clamp01((v - a) / (b - a));
@@ -97,11 +98,18 @@ export function createPipStage(section: HTMLElement) {
   const started = new Set<HTMLVideoElement>();
   const play = (v: HTMLVideoElement | null | undefined, go: boolean) => {
     if (!v) return;
-    if (go) { if (v.paused) v.play().then(() => started.add(v), () => {}); }
+    // once the browser has refused (autoplay blocked), only a tap starts a video (unlock), so stop asking every frame
+    if (go) { if (v.paused && (started.has(v) || !autoplayBlocked())) v.play().then(() => started.add(v), noteRefused); }
     else if (!v.paused) v.pause();
   };
-  /* If Safari still refuses (Low Power Mode does), the reader's first tap starts every video once,
-     which lets them play from then on; apply() pauses the ones not on screen right after. */
+  /* If Safari still refuses (Auto-Play Video Previews off, or Low Power Mode), the tablet shows stills
+     of the recordings, and the reader's first tap starts every video once, which lets them play from
+     then on; apply() pauses the ones not on screen right after. */
+  const stills = () => {
+    if (!scene || !autoplayBlocked()) return;
+    scene.useStills('/images/pip/mopi-home-still.webp', clips.map((v, i) => [v, `/videos/pip/${CLIPS[i]}.webp`]));
+  };
+  const offBlocked = onAutoplayBlocked(stills);
   const unlock = () => {
     for (const v of [layer, ...clips]) {
       if (!v || started.has(v)) continue;
@@ -158,6 +166,7 @@ export function createPipStage(section: HTMLElement) {
         });
       } catch { section.classList.add('hs-pt-flat'); return; }
       frames();
+      stills();
       apply();
       scene.render();
       start();
@@ -194,7 +203,7 @@ export function createPipStage(section: HTMLElement) {
   return {
     set(v: number) { p = v; if (!raf && scene) { apply(); scene.render(); } },
     destroy() {
-      alive = false; io.disconnect(); vis.disconnect();
+      alive = false; io.disconnect(); vis.disconnect(); offBlocked();
       for (const ev of GESTURES) document.removeEventListener(ev, unlock, { capture: true });
       window.removeEventListener('resize', onResize);
       window.removeEventListener('pointermove', onMove);

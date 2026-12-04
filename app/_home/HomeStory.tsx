@@ -38,7 +38,8 @@ import { FlagCard, ProjectGallery, Bento, Crown, Star } from './Cards';
 import { JuneHud, PipTab } from './SetPieces';
 import { createPipStage } from './pipStage';
 import AsciiLab from './AsciiLab';
-import AutoplayDiag from '../../components/AutoplayDiag'; // temporary, ?diag only
+import AutoplayNote from '../../components/AutoplayNote';
+import { noteRefused } from '@/lib/autoplay';
 import type { Box } from './readerScene';
 import { IcGitHub, IcMail, IcServer, IcPhotos } from '../../components/Icons';
 import { VERSIONS } from '../archive/versions';
@@ -446,7 +447,7 @@ function Story() {
             if (on === playing) return;
             playing = on;
             for (const v of videos) {
-              if (on) { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); } else v.pause();
+              if (on) { if (!v.src) v.src = v.dataset.src!; v.play().catch(noteRefused); } else v.pause();
             }
           };
           const set = (k: string, v: number) => fl.style.setProperty(k, v.toFixed(4));
@@ -604,7 +605,7 @@ function Story() {
 
   return (
     <div ref={root} className={`hs ${sans.variable} ${serif.variable}`}>
-      <AutoplayDiag />
+      <AutoplayNote />
       <main className="hs-main">
         {/* ── Start ── */}
         <section className="hs-hero" id="top" data-tone="art">

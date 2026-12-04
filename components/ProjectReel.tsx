@@ -20,6 +20,7 @@ import { useEffect, useRef, useState } from 'react';
 import { fill } from '@/lib/fill';
 import { useLang } from '@/lib/useLang';
 import type { Lang } from '@/lib/i18n';
+import { autoplayBlocked, noteRefused } from '@/lib/autoplay';
 import type { ReelCopy } from './reels/en';
 
 /** Every project with a clip: /videos/reels/<name>.webm and .mp4, built 800 × 450, 2.4 s a shot. */
@@ -39,7 +40,7 @@ export const REEL_SRC: Partial<Record<string, string>> = {
 
 /* Only the page's language is fetched, once, and shared by every card. */
 const loaded: Partial<Record<Lang, Promise<ReelCopy>>> = {};
-function useReelCopy(lang: Lang) {
+export function useReelCopy(lang: Lang) {
   const [copy, setCopy] = useState<ReelCopy | null>(null);
   useEffect(() => {
     let live = true;
@@ -118,7 +119,7 @@ export default function ProjectReel({ id, title }: { id: string; title: string }
       video.play().then(() => {
         if (me !== run) return;
         setOn(true); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
-      }).catch(() => { if (me === run) c.stop(); });
+      }).catch((e) => { noteRefused(e); if (me === run) c.stop(); });
     };
     c.stop = () => { run++; if (playing === c) playing = null; c.mode = null; video.pause(); setOn(false); cancelAnimationFrame(raf); if (!hover) release(); };
     const ended = () => { if (c.mode === 'once') c.stop(); };
@@ -140,7 +141,7 @@ export default function ProjectReel({ id, title }: { id: string; title: string }
       // fires as the picture moves through the band; it plays once the picture's own middle is inside it
       const mid = new IntersectionObserver(([e]) => {
         const r = e.boundingClientRect, band = e.rootBounds, y = (r.top + r.bottom) / 2;
-        if (e.isIntersecting && band && y >= band.top && y <= band.bottom && armed && !c.mode) { armed = false; c.play('once'); }
+        if (e.isIntersecting && band && y >= band.top && y <= band.bottom && armed && !c.mode && !autoplayBlocked()) { armed = false; c.play('once'); }
       }, { rootMargin: '-40% 0px -40% 0px', threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
       const gone = new IntersectionObserver(([e]) => {
         if (!e.isIntersecting) { armed = true; if (c.mode) c.stop(); }
