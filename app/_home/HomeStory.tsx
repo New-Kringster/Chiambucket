@@ -11,8 +11,8 @@
                   and case in 3D through three beats, ending as a project card
      Project June mission control: the three phones' live feeds, the night
                   run's telemetry and the signal path, then its card
-     BeadReader   the real app on two phones: it remembers your page and
-                  theme, then friends reading together; then its card
+     Pip          the 3D Tab5 playing its recordings through three beats,
+                  then its card
      Projects     the gallery of the other projects (peek or read)
      My skills    a bento of pictures, each opening its details
      HomeLab      the cloud-and-N mark in ASCII behind the copy
@@ -33,11 +33,10 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { homeSans, homeSerif } from '../fonts';
-import { BENCH, SHOW_BENCH, PHOTOS, OCR_CARD, JUNE_CARD, PIP_CARD, LIDAR_CARD, BEAD_CARD } from './content';
+import { BENCH, SHOW_BENCH, PHOTOS, OCR_CARD, JUNE_CARD, PIP_CARD } from './content';
 import { FlagCard, ProjectGallery, Bento, usePeek, Crown, Star } from './Cards';
-import { JuneHud, PipTab, LidarSet, BeadBook } from './SetPieces';
+import { JuneHud, PipTab } from './SetPieces';
 import { createPipStage } from './pipStage';
-import { createLidarStage } from './lidarStage';
 import AsciiLab from './AsciiLab';
 import type { Box } from './readerScene';
 import { IcGitHub, IcMail, IcServer, IcPhotos } from '../../components/Icons';
@@ -437,7 +436,7 @@ function Story() {
         document.fonts?.ready.then(onR);
         disposers.push(() => { near.disconnect(); window.removeEventListener('resize', onR); readerF.stop(); scene?.dispose(); });
 
-        /* ── Project June, Pip and BeadReader: the title, the beats, then the
+        /* ── Project June and Pip: the title, the beats, then the
            scene steps back into the card. Each value eases toward the scroll. ── */
         gsap.utils.toArray<HTMLElement>('.hs-fl').forEach((fl) => {
           const counters = Array.from(fl.querySelectorAll<HTMLElement>('[data-to]'));
@@ -451,34 +450,11 @@ function Story() {
             }
           };
           const set = (k: string, v: number) => fl.style.setProperty(k, v.toFixed(4));
-          const bead = fl.classList.contains('is-bead');
           const pipStage = fl.classList.contains('is-pip') ? createPipStage(fl) : null;
           if (pipStage) disposers.push(() => pipStage.destroy());
-          const lidarStage = fl.classList.contains('is-lidar') ? createLidarStage(fl) : null;
-          if (lidarStage) disposers.push(() => lidarStage.destroy());
           const apply = (p: number) => {
             set('--t', ease(ramp(p, 0.08, 0.16)));             // the title leaves
-            if (bead) {
-              // two beats. Beat 1 on Mara's phone: her row of Who's reading,
-              // lifted out as a cut-out, settles in its slot, is tapped, and
-              // the reader slides in and scrolls to the line she stopped on.
-              set('--f', ease(ramp(p, 0.1, 0.22)));
-              set('--lift', 1 - ease(ramp(p, 0.2, 0.29)));
-              set('--tap', ramp(p, 0.3, 0.38));
-              set('--push', ease(ramp(p, 0.37, 0.43)));
-              set('--scr', ease(ramp(p, 0.41, 0.47)));
-              set('--mark', ease(ramp(p, 0.455, 0.485)));
-              // beat 2: reading together
-              set('--g', ease(ramp(p, 0.54, 0.61)));
-              set('--gp', ramp(p, 0.58, 0.83));
-              set('--c1', show(p, 0.13, 0.54));
-              set('--c2', show(p, 0.54, 0.85));
-              set('--k', ease(ramp(p, 0.84, 0.93)));
-              fl.querySelector('.hs-fl-card')!.classList.toggle('is-live', p > 0.89);
-              return;
-            }
             pipStage?.set(p);                                  // Pip: the 3D tablet turns, then plays the beats on its screen
-            lidarStage?.set(p);                                // LiDAR: the sweep, the sensors, the colours
             set('--f', ease(ramp(p, 0.1, 0.26)));              // beat 1 builds
             set('--g', ease(ramp(p, 0.38, 0.52)));             // beat 2 builds
             set('--fp', ramp(p, 0.16, 0.38));                  // beat 1 plays out (the pages turn)
@@ -778,44 +754,6 @@ function Story() {
               <PipTab />
               <div className="hs-fl-card hs-stagecard">
                 <FlagCard p={PIP_CARD} onPeek={peek.show} variant="pip" slot={<img className="hs-fc-slot hs-pt-cardstill" src={PIP_CARD.poster} alt={c.flagships['proj-pip'].posterAlt} loading="lazy" />} />
-              </div>
-            </div>
-          </section>
-
-          {/* ── Stack-chan LiDAR ── */}
-          <section className="hs-fl is-lidar" id="lidar" data-tone="dark">
-            <div className="hs-fl-stage">
-              <div className="hs-fl-scene" aria-hidden="true">
-                {/* the 3D Stack-chan and its real scan (lidarStage.ts); the photo stands in until it loads, and without WebGL */}
-                <img className="hs-ld-still" src="/images/stackchan-lidar/cover.webp" alt="" loading="lazy" />
-                <div className="hs-ld-gl" />
-              </div>
-              <div className="hs-fl-head">
-                <p className="hs-tag"><Star />{c.flagships['proj-lidar'].badge}</p>
-                <h2 className="hs-fl-title"><Chars text={c.projects['proj-lidar'].title} /></h2>
-                <Sub>{c.flagships['proj-lidar'].sub}</Sub>
-              </div>
-              <LidarSet />
-              <div className="hs-fl-card hs-stagecard">
-                <FlagCard p={LIDAR_CARD} onPeek={peek.show} variant="lidar" />
-              </div>
-            </div>
-          </section>
-
-          {/* ── BeadReader ── */}
-          <section className="hs-fl is-bead" id="beadreader" data-tone="dark">
-            <div className="hs-fl-stage">
-              <div className="hs-fl-scene" aria-hidden="true">
-                <img className="hs-fl-photo" src="/images/home/beadreader-phones.webp" alt="" loading="lazy" />
-              </div>
-              <div className="hs-fl-head">
-                <p className="hs-tag"><Star />{c.flagships['proj-beadreader'].badge}</p>
-                <h2 className="hs-fl-title"><Chars text={c.projects['proj-beadreader'].title} /></h2>
-                <Sub>{c.flagships['proj-beadreader'].sub}</Sub>
-              </div>
-              <BeadBook />
-              <div className="hs-fl-card hs-stagecard">
-                <FlagCard p={BEAD_CARD} onPeek={peek.show} variant="bead" />
               </div>
             </div>
           </section>

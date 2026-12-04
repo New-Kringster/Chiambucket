@@ -8,7 +8,7 @@
 import type { HomeCopy } from './_copy';
 
 /* ── Flagship project cards ── */
-export type FlagshipId = 'proj-waterslop' | 'proj-june' | 'proj-pip' | 'proj-lidar' | 'proj-beadreader';
+export type FlagshipId = 'proj-waterslop' | 'proj-june' | 'proj-pip';
 export type Flagship = {
   id: FlagshipId;
   gold?: boolean;
@@ -41,21 +41,6 @@ export const PIP_CARD: Flagship = {
   tools: [{ src: '/images/esp-icon.webp', alt: 'ESP32-P4' }, { src: '/images/PlatformIO-icon.webp', alt: 'PlatformIO' }, { src: '/images/docker-icon.webp', alt: 'Docker' }],
   poster: '/images/pip-pf-context.webp',
   read: '/pip',
-};
-
-export const LIDAR_CARD: Flagship = {
-  id: 'proj-lidar',
-  tools: [{ src: '/images/esp-icon.webp', alt: 'ESP32-S3' }, { src: '/images/PlatformIO-icon.webp', alt: 'PlatformIO' }, { src: '/images/blender-icon.webp', alt: 'Blender' }],
-  poster: '/images/stackchan-lidar/cover.webp',   // the transparent cutout, so no box shows on the card
-  read: '/stackchan-lidar',
-};
-
-export const BEAD_CARD: Flagship = {
-  id: 'proj-beadreader',
-  tools: [{ src: '/images/nextjs-icon.webp', alt: 'Next.js' }, { src: '/images/supabase-icon.webp', alt: 'Supabase' }, { src: '/images/tailwind-icon.webp', alt: 'Tailwind CSS' }, { src: '/images/cloudflare-icon.webp', alt: 'Cloudflare R2' }],
-  poster: '/images/home/bead-banner.webp',
-  read: '/beadreader',
-  extra: { url: 'https://github.com/New-Kringster/BeadReader', kind: 'github' },
 };
 
 /* ── The project gallery: every project, the story-scroll ones first ── */
