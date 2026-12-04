@@ -145,6 +145,8 @@ Pages are recoloured by a single `data-theme` attribute on `<html>` so each rout
 
 **Media perf rules:** animated content is **always `.webm` + `.mp4`, never `.gif`** (GIFs are an order of magnitude heavier; the old redundant GIF twins were deleted and `*.gif` is `.vercelignore`d as a backstop). Decorative autoplay loops use `<LazyVideo>` (in-view loading + Save-Data/reduced-motion fallback to a poster) rather than a raw `<video autoPlay>`. When adding a clip, generate a small poster still (`ffmpeg -i clip.webm -vframes 1 ... → cwebp`) and pass it to `LazyVideo`.
 
+**Project summary clips (homepage gallery):** `public/videos/reels/<name>.webm` + `.mp4`, 7.2 s, 800 × 450, muted, three 2.4 s shots. A project opts in with `reel` in `PROJECTS` (`app/_home/content.ts`); its three points (one per shot, short enough for the small cards) are the homepage copy's `reels[id]`. `Reel` in `app/_home/Cards.tsx` plays the clip from the start while the pointer or keyboard focus is on the card, or on touch screens while the card crosses the middle of the screen; nothing loads before the first play, and reduced motion or Save-Data keeps the still.
+
 ## Local development
 
 - **Dev server:** `npm run dev` (Next defaults to port 3000; this project is often run on **3001**). The user starts it themselves — do not start a second instance or restart it.

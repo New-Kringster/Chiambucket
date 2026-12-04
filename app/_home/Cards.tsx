@@ -106,6 +106,68 @@ export function FlagCard({ p, onPeek, variant, slot }: { p: Flagship; onPeek: (i
   );
 }
 
+/* ── A project's summary clip ──
+   Seven seconds in three shots, each with one point over it. It plays while
+   the pointer is on the card (or it has keyboard focus), from the start each
+   time; on touch screens it plays while the card crosses the middle of the
+   screen. Nothing is fetched until it first plays, and with reduced motion or
+   Save-Data it never does: the card keeps its picture. */
+function Reel({ src, points }: { src: string; points: string[] }) {
+  const root = useRef<HTMLDivElement>(null);
+  const vid = useRef<HTMLVideoElement>(null);
+  const [on, setOn] = useState(false);
+  const [beat, setBeat] = useState(0);
+  const [off, setOff] = useState(false);
+  useEffect(() => {
+    const el = root.current!, video = vid.current!, card = el.closest<HTMLElement>('.hs-pc')!;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || saveData) { setOff(true); return; }
+    let raf = 0, last = -1, want = false;
+    const tick = () => {
+      const third = (video.duration || 7.2) / points.length, t = video.currentTime;
+      const k = Math.min(points.length - 1, Math.floor(t / third));
+      if (k !== last) { last = k; setBeat(k); }
+      el.style.setProperty('--rp', ((t - k * third) / third).toFixed(3));
+      raf = requestAnimationFrame(tick);
+    };
+    const start = () => {
+      if (want) return;
+      want = true;
+      video.currentTime = 0;
+      video.play().then(() => {
+        if (!want) return video.pause();
+        setOn(true); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+      }).catch(() => {});
+    };
+    const stop = () => { want = false; video.pause(); setOn(false); cancelAnimationFrame(raf); last = -1; };
+    const out: (() => void)[] = [];
+    if (matchMedia('(hover: hover)').matches) {
+      const blur = (e: FocusEvent) => { if (!card.contains(e.relatedTarget as Node)) stop(); };
+      card.addEventListener('pointerenter', start); card.addEventListener('pointerleave', stop);
+      card.addEventListener('focusin', start); card.addEventListener('focusout', blur);
+      out.push(() => { card.removeEventListener('pointerenter', start); card.removeEventListener('pointerleave', stop); card.removeEventListener('focusin', start); card.removeEventListener('focusout', blur); });
+    } else {
+      const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { rootMargin: '-38% 0px -38% 0px' });
+      io.observe(card);
+      out.push(() => io.disconnect());
+    }
+    return () => { stop(); out.forEach((f) => f()); };
+  }, [points.length]);
+  if (off) return null;
+  return (
+    <div ref={root} className={`hs-pc-reel${on ? ' is-on' : ''}`} aria-hidden="true">
+      <video ref={vid} muted playsInline loop preload="none" disablePictureInPicture>
+        <source src={src + '.webm'} type="video/webm" />
+        <source src={src + '.mp4'} type="video/mp4" />
+      </video>
+      <div className="hs-pc-beats">
+        <div className="hs-pc-bars">{points.map((_, i) => <i key={i} className={i < beat ? 'is-done' : i === beat ? 'is-now' : ''} />)}</div>
+        <ol className="hs-pc-caps">{points.map((t, i) => <li key={i} className={i === beat ? 'is-now' : ''}>{t}</li>)}</ol>
+      </div>
+    </div>
+  );
+}
+
 /* ── The project gallery ──
    Cards are sized by tier: the flagship across the whole row, highlights two
    to a row, everything else three to a row (a six-column grid). An odd
@@ -126,7 +188,8 @@ function bySize(list: Project[]): { p: Project; size: Size; pair?: boolean }[] {
 }
 
 export function ProjectGallery({ onPeek }: { onPeek: (id: string) => void }) {
-  const { gallery: g, projects: words } = useHomeCopy();
+  const { gallery: g, projects: words, reels } = useHomeCopy();
+  const points = reels as Record<string, string[] | undefined>;
   const lang = useLang();
   const [filter, setFilter] = useState<'all' | ProjectType>('all');
   const shown = bySize(PROJECTS.filter((p) => filter === 'all' || p.type === filter));
@@ -170,6 +233,7 @@ export function ProjectGallery({ onPeek }: { onPeek: (id: string) => void }) {
           <li key={p.id} className={`hs-pc is-${size}${pair ? ' is-pair' : ''}${p.url ? '' : ' is-soon'}`} style={{ '--i': i } as CSSProperties}>
             <div className="hs-pc-thumb">
               <img src={p.img} alt="" loading="lazy" />
+              {p.reel && points[p.id] && <Reel src={p.reel} points={points[p.id]!} />}
               <div className="hs-pc-tags">
                 <AiMark project={p.id} lang={lang} />
                 <span className="hs-pc-type">{g.types[p.type]}{p.type === 'internship' && <i className="hs-m5" role="img" aria-label={g.atM5} />}</span>
