@@ -52,6 +52,9 @@ function useReelCopy(lang: Lang) {
 
 type Mode = 'hover' | 'once';
 
+/* One clip plays at a time across the page: starting one stops the last. */
+let playing: { stop: () => void } | null = null;
+
 export default function ProjectReel({ id, title }: { id: string; title: string }) {
   const src = REEL_SRC[id];
   const lang = useLang();
@@ -81,10 +84,34 @@ export default function ProjectReel({ id, title }: { id: string; title: string }
       el.style.setProperty('--rp', Math.min(1, (t - k * per) / per).toFixed(3));
       raf = requestAnimationFrame(tick);
     };
+    /* The clip's file is attached only to play it. On touch screens it is let go
+       again once it has stopped (after the fade), so a phone holds one clip at
+       a time instead of every clip scrolled past: iPhones give a page only so
+       many video players, and the homepage's stories need theirs. The H.264
+       copy comes first because iPhones decode it in hardware. */
+    let drop = 0;
+    const attach = () => {
+      clearTimeout(drop);
+      if (video.firstChild) return;
+      for (const [ext, type] of [['mp4', 'video/mp4'], ['webm', 'video/webm']]) {
+        const s = document.createElement('source');
+        s.src = `${src}.${ext}`; s.type = type;
+        video.appendChild(s);
+      }
+      video.load();
+    };
+    const release = () => {
+      clearTimeout(drop);
+      drop = window.setTimeout(() => { if (!c.mode && video.firstChild) { video.replaceChildren(); video.load(); } }, 600);
+    };
+    const hover = matchMedia('(hover: hover)').matches;
     let run = 0; // each play gets its own number, so a stale play's result is ignored
     c.play = (mode) => {
       const me = ++run;
+      if (playing && playing !== c) playing.stop();
+      playing = c;
       c.mode = mode;
+      attach();
       video.loop = mode === 'hover';
       video.currentTime = 0;
       last = -1; setBeat(0); el.style.setProperty('--rp', '0');
@@ -93,12 +120,12 @@ export default function ProjectReel({ id, title }: { id: string; title: string }
         setOn(true); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
       }).catch(() => { if (me === run) c.stop(); });
     };
-    c.stop = () => { run++; c.mode = null; video.pause(); setOn(false); cancelAnimationFrame(raf); };
+    c.stop = () => { run++; if (playing === c) playing = null; c.mode = null; video.pause(); setOn(false); cancelAnimationFrame(raf); if (!hover) release(); };
     const ended = () => { if (c.mode === 'once') c.stop(); };
     video.addEventListener('ended', ended);
     const out: (() => void)[] = [() => video.removeEventListener('ended', ended)];
 
-    if (auto && matchMedia('(hover: hover)').matches) {
+    if (auto && hover) {
       const enter = () => { if (!c.mode) c.play('hover'); };
       const leave = () => { if (c.mode === 'hover') c.stop(); };
       host.addEventListener('pointerenter', enter); host.addEventListener('pointerleave', leave);
@@ -121,7 +148,7 @@ export default function ProjectReel({ id, title }: { id: string; title: string }
       mid.observe(pic); gone.observe(pic);
       out.push(() => { mid.disconnect(); gone.disconnect(); });
     }
-    return () => { c.stop(); out.forEach((f) => f()); };
+    return () => { c.stop(); clearTimeout(drop); out.forEach((f) => f()); };
   }, [src]);
 
   if (!src) return null;
@@ -132,10 +159,8 @@ export default function ProjectReel({ id, title }: { id: string; title: string }
   return (
     <>
       <div ref={root} className={`reel${on ? ' is-on' : ''}`} aria-hidden="true">
-        <video ref={vid} muted playsInline preload="none" disablePictureInPicture>
-          <source src={src + '.webm'} type="video/webm" />
-          <source src={src + '.mp4'} type="video/mp4" />
-        </video>
+        {/* its sources are added when it first plays (see attach) */}
+        <video ref={vid} muted playsInline preload="none" disablePictureInPicture />
         <div className="reel-bars">{points.map((_, i) => <i key={i} className={i < beat ? 'is-done' : i === beat ? 'is-now' : ''} />)}</div>
         <ol className="reel-caps">{points.map((t, i) => <li key={i} className={i === beat ? 'is-now' : ''}>{t}</li>)}</ol>
       </div>
