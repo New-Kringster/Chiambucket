@@ -3173,8 +3173,7 @@ html.sensory-active .hp-pf-card.is-soon:hover {
 /* article pages set headings in a condensed face; the chips keep a plain one */
 .hp-pf-thumb .reel-caps li { font-family: 'dmsans', system-ui, sans-serif; text-transform: none; }
 .reel-btn { position: absolute; right: 10px; bottom: 10px; z-index: 7; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(10, 10, 10, 0.62); color: #fff; cursor: pointer; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease; }
-.reel-btn svg { width: 46%; height: 46%; fill: currentColor; }
-.reel-btn:not(.is-on) svg { transform: translateX(6%); }
+.reel-btn svg { width: 20px; height: 20px; fill: currentColor; }
 .reel-btn:hover { background: rgba(0, 0, 0, 0.86); border-color: rgba(255, 255, 255, 0.75); transform: scale(1.06); }
 .reel-btn:active { transform: scale(0.94); }
 .reel-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

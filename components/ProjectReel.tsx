@@ -6,8 +6,8 @@
 
   - Pointer screens: the clip plays, looping, while the pointer is on the card
     (the element marked data-reel-host).
-  - Touch screens: it plays once, the first time the card crosses the middle of
-    the screen, then fades back to the picture.
+  - Touch screens: it plays once whenever the picture reaches the middle of the
+    screen, then fades back to the picture.
   - The play button plays it once from the start, and stops it while it plays.
   - Nothing is fetched until it first plays. With reduced motion or Save-Data it
     never starts by itself, but the button still plays it.
@@ -102,12 +102,22 @@ export default function ProjectReel({ id, title }: { id: string; title: string }
       host.addEventListener('pointerenter', enter); host.addEventListener('pointerleave', leave);
       out.push(() => { host.removeEventListener('pointerenter', enter); host.removeEventListener('pointerleave', leave); });
     } else if (auto) {
-      let done = false;
-      const io = new IntersectionObserver(([e]) => {
-        if (e.isIntersecting && !done && !c.mode) { done = true; c.play('once'); }
-      }, { rootMargin: '-35% 0px -35% 0px' });
-      io.observe(host);
-      out.push(() => io.disconnect());
+      /* Touch screens: the clip plays once each time its picture reaches the
+         middle of the screen (its own middle inside the band 40 to 60 % down), stops when the
+         picture leaves the screen, and plays again the next time it comes
+         back to the middle. */
+      const pic = el.parentElement!;
+      let armed = true;
+      // fires as the picture moves through the band; it plays once the picture's own middle is inside it
+      const mid = new IntersectionObserver(([e]) => {
+        const r = e.boundingClientRect, band = e.rootBounds, y = (r.top + r.bottom) / 2;
+        if (e.isIntersecting && band && y >= band.top && y <= band.bottom && armed && !c.mode) { armed = false; c.play('once'); }
+      }, { rootMargin: '-40% 0px -40% 0px', threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
+      const gone = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) { armed = true; if (c.mode) c.stop(); }
+      });
+      mid.observe(pic); gone.observe(pic);
+      out.push(() => { mid.disconnect(); gone.disconnect(); });
     }
     return () => { c.stop(); out.forEach((f) => f()); };
   }, [src]);
@@ -131,7 +141,7 @@ export default function ProjectReel({ id, title }: { id: string; title: string }
         aria-label={copy ? fill(on ? copy.stop : copy.play, { title }) : title}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          {on ? <rect x="7" y="7" width="10" height="10" rx="1.8" /> : <path d="M8.6 6.4v11.2c0 .8.9 1.3 1.6.9l9-5.6c.6-.4.6-1.3 0-1.7l-9-5.6c-.7-.5-1.6 0-1.6.8z" />}
+          {on ? <rect x="7" y="7" width="10" height="10" rx="1.8" /> : <path d="M8.5 7.3v9.4c0 .8.9 1.3 1.6.9l7.9-4.7c.6-.4.6-1.3 0-1.7l-7.9-4.7c-.7-.4-1.6.1-1.6.8z" />}
         </svg>
       </button>
     </>
