@@ -3,29 +3,28 @@
    clip order. A clip's shot count lives in its build, so a project's list must
    stay as long as its clip has shots. */
 import type { ReelCopy } from './en';
-// English placeholder, translated before publishing
 const ru: ReelCopy = {
   /** the play button's aria-label before and while the clip plays */
-  play: 'Play the {title} clip',
-  stop: 'Stop the {title} clip',
+  play: 'Воспроизвести клип «{title}»',
+  stop: 'Остановить клип «{title}»',
   /** the note shown when the browser won't start videos by themselves (components/AutoplayNote.tsx) */
   autoplay: {
-    ios: "Autoplay is blocked on this device. To turn it on, go to Settings > Accessibility > Motion > Auto-Play Video Previews, and turn off Low Power Mode if it's on.",
-    other: 'Autoplay is blocked in this browser, so videos show a still picture instead.',
-    close: 'Close',
+    ios: 'Автовоспроизведение на этом устройстве заблокировано. Чтобы включить его, откройте «Настройки» > «Универсальный доступ» > «Движение» > «Автовоспроизведение видео для предварительного просмотра» и выключите «Режим энергосбережения», если он включён.',
+    other: 'Автовоспроизведение в этом браузере заблокировано, поэтому вместо видео показан неподвижный кадр.',
+    close: 'Закрыть',
   },
   points: {
-    'proj-waterslop': ['A four-layer board in KiCad', 'A snap-fit case with no screws', 'Reads the digits on the chip', 'Set up from a Cardputer', 'Trained on simulated meters'],
-    'proj-june': ['Three phones stream live over 5G', 'Driven from my web console', 'GPS and sensors report back', 'Laser and buzzer on command', 'About a second behind from 8 km away'],
-    'proj-pip': ['Points things out on screen', 'Builds its own apps', 'A desktop for every chat', 'Plays tic-tac-toe with you', 'Each helper agent gets its own Pip'],
-    'proj-lidar': ['Four sensors sweep the room', 'The scan fills in as it turns', 'Spin it around in your browser', '68,206 points, in colour'],
-    'proj-beadreader': ['A private reader for a few friends', 'It remembers your page', 'See who is reading live', 'A content gate set per reader'],
-    'proj-pantry': ['Scan the barcode', 'Pick when it expires', 'See what to eat first'],
-    'proj-ruler': ['Roll the wheel along anything', 'It measures as it rolls', 'The length shows on screen'],
-    'proj-cadmouse': ['A wireless 3D mouse for Onshape', 'Turn it and the model turns', 'Zoom in on the details'],
-    'proj-balancer': ['Let go and it stays up', 'The wheel catches every tip', 'Tuned live over Wi-Fi'],
-    'proj-lumen': ['Speak in plain words', 'Whisper and DeepSeek parse it', 'The room responds'],
-    'proj-ema': ['A live smart-home dashboard', 'Lights switch from the browser', 'The 3D room follows along'],
+    'proj-waterslop': ['Четырёхслойная плата в KiCad', 'Корпус на защёлках без винтов', 'Читает цифры прямо на чипе', 'Настройка с Cardputer', 'Обучен на симуляции счётчиков'],
+    'proj-june': ['Три телефона транслируют по 5G', 'Управление из веб-консоли', 'GPS и датчики шлют данные', 'Лазер и зуммер по команде', 'Задержка секунда с 8 км'],
+    'proj-pip': ['Показывает на экране, где что', 'Пишет себе приложения', 'Свой стол для каждого чата', 'Играет с вами в крестики-нолики', 'У каждого агента свой Pip'],
+    'proj-lidar': ['Четыре датчика сканируют комнату', 'Скан заполняется по ходу поворота', 'Крутите его в браузере', '68 206 точек в цвете'],
+    'proj-beadreader': ['Закрытая читалка для друзей', 'Помнит вашу страницу', 'Видно, кто читает сейчас', 'Фильтр контента для каждого'],
+    'proj-pantry': ['Сканируйте штрихкод', 'Выберите срок годности', 'Смотрите, что съесть первым'],
+    'proj-ruler': ['Катите колёсико по чему угодно', 'Измеряет на ходу', 'Длина видна на экране'],
+    'proj-cadmouse': ['Беспроводная 3D-мышь для Onshape', 'Повернули её, повернулась модель', 'Приближайте детали'],
+    'proj-balancer': ['Отпустили, а он стоит', 'Колесо ловит каждый наклон', 'Настройка на лету по Wi-Fi'],
+    'proj-lumen': ['Говорите обычными словами', 'Whisper и DeepSeek разбирают речь', 'Комната отвечает'],
+    'proj-ema': ['Живая панель умного дома', 'Свет включается из браузера', '3D-комната повторяет за ним'],
   },
 };
 export default ru;

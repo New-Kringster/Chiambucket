@@ -3,29 +3,28 @@
    clip order. A clip's shot count lives in its build, so a project's list must
    stay as long as its clip has shots. */
 import type { ReelCopy } from './en';
-// English placeholder, translated before publishing
 const fr: ReelCopy = {
   /** the play button's aria-label before and while the clip plays */
-  play: 'Play the {title} clip',
-  stop: 'Stop the {title} clip',
+  play: 'Lancer le clip {title}',
+  stop: 'Arrêter le clip {title}',
   /** the note shown when the browser won't start videos by themselves (components/AutoplayNote.tsx) */
   autoplay: {
-    ios: "Autoplay is blocked on this device. To turn it on, go to Settings > Accessibility > Motion > Auto-Play Video Previews, and turn off Low Power Mode if it's on.",
-    other: 'Autoplay is blocked in this browser, so videos show a still picture instead.',
-    close: 'Close',
+    ios: 'La lecture automatique est bloquée sur cet appareil. Pour l’activer, va dans Réglages > Accessibilité > Animation > Lecture automatique des extraits vidéo, et désactive le mode Économie d’énergie s’il est activé.',
+    other: 'La lecture automatique est bloquée dans ce navigateur, donc les vidéos s’affichent en image fixe.',
+    close: 'Fermer',
   },
   points: {
-    'proj-waterslop': ['A four-layer board in KiCad', 'A snap-fit case with no screws', 'Reads the digits on the chip', 'Set up from a Cardputer', 'Trained on simulated meters'],
-    'proj-june': ['Three phones stream live over 5G', 'Driven from my web console', 'GPS and sensors report back', 'Laser and buzzer on command', 'About a second behind from 8 km away'],
-    'proj-pip': ['Points things out on screen', 'Builds its own apps', 'A desktop for every chat', 'Plays tic-tac-toe with you', 'Each helper agent gets its own Pip'],
-    'proj-lidar': ['Four sensors sweep the room', 'The scan fills in as it turns', 'Spin it around in your browser', '68,206 points, in colour'],
-    'proj-beadreader': ['A private reader for a few friends', 'It remembers your page', 'See who is reading live', 'A content gate set per reader'],
-    'proj-pantry': ['Scan the barcode', 'Pick when it expires', 'See what to eat first'],
-    'proj-ruler': ['Roll the wheel along anything', 'It measures as it rolls', 'The length shows on screen'],
-    'proj-cadmouse': ['A wireless 3D mouse for Onshape', 'Turn it and the model turns', 'Zoom in on the details'],
-    'proj-balancer': ['Let go and it stays up', 'The wheel catches every tip', 'Tuned live over Wi-Fi'],
-    'proj-lumen': ['Speak in plain words', 'Whisper and DeepSeek parse it', 'The room responds'],
-    'proj-ema': ['A live smart-home dashboard', 'Lights switch from the browser', 'The 3D room follows along'],
-  },
+    'proj-waterslop': ['Une carte à quatre couches dans KiCad', 'Un boîtier à clips, sans vis', 'Lit les chiffres sur la puce', 'Réglé depuis une Cardputer', 'Entraîné sur des compteurs simulés'],
+    'proj-june': ['Trois téléphones filment en direct en 5G', 'Piloté depuis ma console web', 'Le GPS et les capteurs remontent', 'Laser et buzzer sur commande', 'Environ une seconde de retard à 8 km'],
+    'proj-pip': ['Montre les choses à l’écran', 'Crée ses propres applis', 'Un bureau par conversation', 'Joue au morpion avec toi', 'Chaque agent aidant a son Pip'],
+    'proj-lidar': ['Quatre capteurs balaient la pièce', 'Le scan se remplit en tournant', 'Fais-le pivoter dans ton navigateur', '68 206 points, en couleur'],
+    'proj-beadreader': ['Un lecteur privé pour quelques amis', 'Il retient ta page', 'Vois qui lit en direct', 'Un filtre de contenu par lecteur'],
+    'proj-pantry': ['Scanne le code-barres', 'Choisis la date de péremption', 'Vois quoi manger en premier'],
+    'proj-ruler': ['Fais rouler la molette sur tout', 'Il mesure en roulant', 'La longueur s’affiche à l’écran'],
+    'proj-cadmouse': ['Une souris 3D sans fil pour Onshape', 'Tourne-la, le modèle tourne', 'Zoome sur les détails'],
+    'proj-balancer': ['Lâche-le, il reste debout', 'La roue rattrape chaque bascule', 'Réglé en direct en Wi-Fi'],
+    'proj-lumen': ['Parle avec des mots simples', 'Whisper et DeepSeek l’analysent', 'La pièce répond'],
+    'proj-ema': ['Un tableau de bord de maison connectée', 'Les lumières s’allument du navigateur', 'La pièce 3D suit le mouvement'],
+  } as Record<string, string[]>,
 };
 export default fr;

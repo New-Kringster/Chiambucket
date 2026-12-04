@@ -3,29 +3,28 @@
    clip order. A clip's shot count lives in its build, so a project's list must
    stay as long as its clip has shots. */
 import type { ReelCopy } from './en';
-// English placeholder, translated before publishing
 const ja: ReelCopy = {
   /** the play button's aria-label before and while the clip plays */
-  play: 'Play the {title} clip',
-  stop: 'Stop the {title} clip',
+  play: '{title} のクリップを再生',
+  stop: '{title} のクリップを停止',
   /** the note shown when the browser won't start videos by themselves (components/AutoplayNote.tsx) */
   autoplay: {
-    ios: "Autoplay is blocked on this device. To turn it on, go to Settings > Accessibility > Motion > Auto-Play Video Previews, and turn off Low Power Mode if it's on.",
-    other: 'Autoplay is blocked in this browser, so videos show a still picture instead.',
-    close: 'Close',
+    ios: 'このデバイスでは自動再生がブロックされています。オンにするには、設定 > アクセシビリティ > 動作 > ビデオプレビュー自動再生 を開き、低電力モードがオンならオフにしてください。',
+    other: 'このブラウザでは自動再生がブロックされているため、動画は静止画で表示されます。',
+    close: '閉じる',
   },
   points: {
-    'proj-waterslop': ['A four-layer board in KiCad', 'A snap-fit case with no screws', 'Reads the digits on the chip', 'Set up from a Cardputer', 'Trained on simulated meters'],
-    'proj-june': ['Three phones stream live over 5G', 'Driven from my web console', 'GPS and sensors report back', 'Laser and buzzer on command', 'About a second behind from 8 km away'],
-    'proj-pip': ['Points things out on screen', 'Builds its own apps', 'A desktop for every chat', 'Plays tic-tac-toe with you', 'Each helper agent gets its own Pip'],
-    'proj-lidar': ['Four sensors sweep the room', 'The scan fills in as it turns', 'Spin it around in your browser', '68,206 points, in colour'],
-    'proj-beadreader': ['A private reader for a few friends', 'It remembers your page', 'See who is reading live', 'A content gate set per reader'],
-    'proj-pantry': ['Scan the barcode', 'Pick when it expires', 'See what to eat first'],
-    'proj-ruler': ['Roll the wheel along anything', 'It measures as it rolls', 'The length shows on screen'],
-    'proj-cadmouse': ['A wireless 3D mouse for Onshape', 'Turn it and the model turns', 'Zoom in on the details'],
-    'proj-balancer': ['Let go and it stays up', 'The wheel catches every tip', 'Tuned live over Wi-Fi'],
-    'proj-lumen': ['Speak in plain words', 'Whisper and DeepSeek parse it', 'The room responds'],
-    'proj-ema': ['A live smart-home dashboard', 'Lights switch from the browser', 'The 3D room follows along'],
+    'proj-waterslop': ['KiCad で作った 4 層基板', 'ネジなしのスナップフィットケース', 'チップの上で桁を読み取る', 'Cardputer から設定', 'シミュレーションのメーターで学習'],
+    'proj-june': ['3 台のスマホが 5G でライブ配信', '僕の Web コンソールから運転', 'GPS とセンサーが報告', 'レーザーとブザーを操作', '8 km 先でも遅れは約 1 秒'],
+    'proj-pip': ['画面の上で指し示す', '自分でアプリを作る', 'チャットごとにデスクトップ', '三目並べで遊べる', 'ヘルパーごとに専用の Pip'],
+    'proj-lidar': ['4 つのセンサーが部屋を走査', '回るほどスキャンが埋まる', 'ブラウザでぐるぐる回せる', '68,206 点、カラーで'],
+    'proj-beadreader': ['友だち向けのプライベートリーダー', '読んだページを覚えている', '誰が読んでいるかライブで見える', '読む人ごとにコンテンツ制限'],
+    'proj-pantry': ['バーコードをスキャン', '賞味期限を選ぶ', '先に食べるものがわかる'],
+    'proj-ruler': ['何でもホイールで転がす', '転がしながら測る', '長さが画面に出る'],
+    'proj-cadmouse': ['Onshape 用のワイヤレス 3D マウス', '回すとモデルも回る', '細部にズーム'],
+    'proj-balancer': ['手を離しても立ったまま', 'ホイールが傾きを受け止める', 'Wi-Fi 越しにリアルタイム調整'],
+    'proj-lumen': ['ふつうの言葉で話す', 'Whisper と DeepSeek が解釈', '部屋が反応する'],
+    'proj-ema': ['ライブのスマートホームダッシュボード', 'ブラウザから照明を切り替え', '3D の部屋も連動'],
   },
 };
 export default ja;

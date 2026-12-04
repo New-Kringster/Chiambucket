@@ -3,29 +3,28 @@
    clip order. A clip's shot count lives in its build, so a project's list must
    stay as long as its clip has shots. */
 import type { ReelCopy } from './en';
-// English placeholder, translated before publishing
 const es: ReelCopy = {
   /** the play button's aria-label before and while the clip plays */
-  play: 'Play the {title} clip',
-  stop: 'Stop the {title} clip',
+  play: 'Reproducir el clip de {title}',
+  stop: 'Detener el clip de {title}',
   /** the note shown when the browser won't start videos by themselves (components/AutoplayNote.tsx) */
   autoplay: {
-    ios: "Autoplay is blocked on this device. To turn it on, go to Settings > Accessibility > Motion > Auto-Play Video Previews, and turn off Low Power Mode if it's on.",
-    other: 'Autoplay is blocked in this browser, so videos show a still picture instead.',
-    close: 'Close',
+    ios: "La reproducción automática está bloqueada en este dispositivo. Para activarla, ve a Ajustes > Accesibilidad > Movimiento > Previsualizar vídeos automáticamente, y desactiva el Modo de bajo consumo si lo tienes activado.",
+    other: 'La reproducción automática está bloqueada en este navegador, así que los vídeos muestran una imagen fija.',
+    close: 'Cerrar',
   },
   points: {
-    'proj-waterslop': ['A four-layer board in KiCad', 'A snap-fit case with no screws', 'Reads the digits on the chip', 'Set up from a Cardputer', 'Trained on simulated meters'],
-    'proj-june': ['Three phones stream live over 5G', 'Driven from my web console', 'GPS and sensors report back', 'Laser and buzzer on command', 'About a second behind from 8 km away'],
-    'proj-pip': ['Points things out on screen', 'Builds its own apps', 'A desktop for every chat', 'Plays tic-tac-toe with you', 'Each helper agent gets its own Pip'],
-    'proj-lidar': ['Four sensors sweep the room', 'The scan fills in as it turns', 'Spin it around in your browser', '68,206 points, in colour'],
-    'proj-beadreader': ['A private reader for a few friends', 'It remembers your page', 'See who is reading live', 'A content gate set per reader'],
-    'proj-pantry': ['Scan the barcode', 'Pick when it expires', 'See what to eat first'],
-    'proj-ruler': ['Roll the wheel along anything', 'It measures as it rolls', 'The length shows on screen'],
-    'proj-cadmouse': ['A wireless 3D mouse for Onshape', 'Turn it and the model turns', 'Zoom in on the details'],
-    'proj-balancer': ['Let go and it stays up', 'The wheel catches every tip', 'Tuned live over Wi-Fi'],
-    'proj-lumen': ['Speak in plain words', 'Whisper and DeepSeek parse it', 'The room responds'],
-    'proj-ema': ['A live smart-home dashboard', 'Lights switch from the browser', 'The 3D room follows along'],
+    'proj-waterslop': ['Placa de cuatro capas en KiCad', 'Carcasa a presión sin tornillos', 'Lee los dígitos en el chip', 'Se configura desde una Cardputer', 'Entrenada con contadores simulados'],
+    'proj-june': ['Tres móviles en directo por 5G', 'Se conduce desde mi consola web', 'Informa con GPS y sensores', 'Láser y zumbador a demanda', 'Un segundo de retraso a 8 km'],
+    'proj-pip': ['Te señala cosas en pantalla', 'Crea sus propias apps', 'Un escritorio por chat', 'Juega al tres en raya contigo', 'Cada agente ayudante tiene su Pip'],
+    'proj-lidar': ['Cuatro sensores barren la sala', 'El escaneo se rellena al girar', 'Gíralo en tu navegador', '68.206 puntos, en color'],
+    'proj-beadreader': ['Un lector privado para amigos', 'Recuerda tu página', 'Mira quién lee en directo', 'Filtro de contenido por lector'],
+    'proj-pantry': ['Escanea el código de barras', 'Elige cuándo caduca', 'Mira qué comer primero'],
+    'proj-ruler': ['Rueda sobre lo que sea', 'Mide mientras rueda', 'La longitud sale en pantalla'],
+    'proj-cadmouse': ['Ratón 3D inalámbrico para Onshape', 'Lo giras y el modelo gira', 'Acércate a los detalles'],
+    'proj-balancer': ['Lo sueltas y se mantiene en pie', 'La rueda frena cada vaivén', 'Se ajusta en vivo por Wi-Fi'],
+    'proj-lumen': ['Habla con palabras normales', 'Whisper y DeepSeek lo interpretan', 'La habitación responde'],
+    'proj-ema': ['Panel de casa inteligente en vivo', 'Luces desde el navegador', 'La habitación 3D lo sigue'],
   },
 };
 export default es;
