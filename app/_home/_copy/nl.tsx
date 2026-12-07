@@ -145,6 +145,7 @@ const nl: HomeCopy = {
     'proj-beadreader': { title: 'BeadReader', blurb: 'Een privé-boekenlezer voor een paar vrienden, die inloggen met één toegangscode en elkaar live kunnen zien lezen.' },
     'proj-pantry': { title: 'Houdbaarheidstracker', blurb: 'Een houdbaarheidstracker voor op de koelkastdeur: je scant een barcode, kiest de houdbaarheidsdatum en het scherm laat zien wat je het eerst moet opeten.' },
     'proj-ruler': { title: 'Scroll Ruler', blurb: 'Een digitale liniaal gebouwd uit een AtomS3R en een Unit Scroll, die alles meet waar je het wieltje langs rolt.' },
+    'proj-spotify': { title: 'Captain Spotify', blurb: 'Een kleine Spotify-speler op een Chain Captain die het album, de wachtrij of de meelopende songtekst laat zien, afhankelijk van hoe je hem vasthoudt.' },
     'proj-cadmouse': { title: '3D CAD-muis', blurb: 'Een M5Stack Capsule die werkt als draadloze 3D-muis voor Onshape, zodat het model meedraait als je hem in je hand draait.' },
     'proj-balancer': { title: 'Zelfbalancerende Core', blurb: 'Een CoreS3 die op de een of andere manier op één hoek balanceert, met de Roller485 op zijn rug als reactiewiel.' },
     'proj-lora': { title: 'LoRA Messenger', blurb: 'Twee ESP32-handhelds op mijn allereerste PCB, die tekst sturen via LoRa en ruwe tweewegspraak via ESP-NOW.' },

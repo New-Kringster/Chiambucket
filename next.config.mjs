@@ -39,6 +39,7 @@ const nextConfig = {
     return [
       ...languageRedirects,
       { source: '/index.html', destination: '/', permanent: true },
+      { source: '/captain-spotify', destination: '/captainspotify', permanent: true },
       { source: '/contact.html', destination: '/contact', permanent: true },
       { source: '/credits.html', destination: '/credits', permanent: true },
       { source: '/photography.html', destination: '/photography', permanent: true },

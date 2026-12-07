@@ -37,6 +37,11 @@ const de: RecsCopy = {
     blurb: 'Ein digitales Lineal aus einem M5Stack AtomS3R und einer Unit Scroll: Drück das Rad runter, roll es an etwas entlang, und der Bildschirm zeigt, wie lang es ist, nach einer einmaligen Kalibrierung auf 10 cm.',
     alt: 'Das Scroll-Lineal, ein AtomS3R mit angesteckter Unit Scroll',
   },
+  'proj-spotify': {
+    title: 'Captain Spotify',
+    blurb: 'Ein kleiner Spotify-Player auf einem M5Stack Chain Captain, den du in der Hand drehst: das Album auf der Seite, die Queue nach links gekippt und der mitlaufende Songtext nach rechts gekippt.',
+    alt: 'Der Chain Captain mit dem Bleachers-Cover vor einem Laptop, auf dem derselbe Song läuft',
+  },
   'proj-cadmouse': {
     title: '3D-CAD-Maus',
     blurb: 'Ein M5Stack Capsule als kabellose 3D-Maus für Onshape: Klick auf die Taste, dreh es in der Hand, und das Modell auf dem Bildschirm dreht sich mit.',

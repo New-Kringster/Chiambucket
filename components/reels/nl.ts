@@ -21,6 +21,7 @@ const nl: ReelCopy = {
     'proj-beadreader': ['Een privélezer voor een paar vrienden', 'Onthoudt waar je was', 'Zie live wie er leest', 'Inhoudsfilter per lezer'],
     'proj-pantry': ['Scan de streepjescode', 'Kies de houdbaarheid', 'Zie wat eerst op moet'],
     'proj-ruler': ['Rol het wiel overal langs', 'Het meet terwijl het rolt', 'De lengte staat op het scherm'],
+    'proj-spotify': ['Draai hem voor een ander scherm', 'De wachtrij als je naar links kantelt', 'Songtekst in de maat van het nummer'],
     'proj-cadmouse': ['Een draadloze 3D-muis voor Onshape', 'Draai en het model draait mee', 'Zoom in op de details'],
     'proj-balancer': ['Loslaten en hij blijft staan', 'Het wiel vangt elke val op', 'Live afgesteld via wifi'],
     'proj-lumen': ['Praat gewoon zoals je praat', 'Whisper en DeepSeek ontleden het', 'De kamer reageert'],

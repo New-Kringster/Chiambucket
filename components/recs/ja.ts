@@ -37,6 +37,11 @@ const ja: RecsCopy = {
     blurb: 'M5Stack AtomS3R と Unit Scroll で作ったデジタル定規です。10 cm で一度校正したら、ホイールを押し込んで物に沿って転がすだけで、画面に長さが出ます。',
     alt: 'Unit Scroll をつないだ AtomS3R、スクロール定規',
   },
+  'proj-spotify': {
+    title: 'Captain Spotify',
+    blurb: 'M5Stack Chain Captain で作った、手の中で回して使う小さな Spotify プレーヤーです。横にするとアルバム、左に傾けるとキュー、右に傾けると同期した歌詞が出ます。',
+    alt: 'Bleachers のジャケットを表示している Chain Captain と、その前で同じ曲を流しているノートパソコン',
+  },
   'proj-cadmouse': {
     title: '3D CAD マウス',
     blurb: 'M5Stack Capsule を Onshape 用のワイヤレス 3D マウスにしました。ボタンをクリックして手の中で回すと、画面のモデルも一緒に回ります。',

@@ -3,7 +3,8 @@ import type { ReactNode } from 'react';
 /* Key links surfaced at the top of an article hero (GitHub, demo, video, CAD, downloads).
    Server component, no client JS. First link renders as the primary (filled) pill. */
 export type LinkType = 'github' | 'video' | 'demo' | 'cad' | 'download';
-export type ArtLink = { type: LinkType; label: string; url: string };
+/** img: an app's own icon in place of the type's icon (M5Burner, for one) */
+export type ArtLink = { type: LinkType; label: string; url: string; img?: string };
 
 const ICONS: Record<LinkType, ReactNode> = {
   github: (
@@ -42,7 +43,7 @@ export default function ArticleLinks({ links }: { links: ArtLink[] }) {
     <div className="art-links">
       {links.map((l, i) => (
         <a key={l.url} className={`art-link${i === 0 ? ' primary' : ''}`} href={l.url} target="_blank" rel="noopener">
-          {ICONS[l.type]}
+          {l.img ? <img src={l.img} alt="" width={18} height={18} className="art-link-img" /> : ICONS[l.type]}
           <span>{l.label}</span>
         </a>
       ))}

@@ -37,6 +37,11 @@ const fr: RecsCopy = {
     blurb: 'Une règle numérique faite d’un M5Stack AtomS3R et d’une Unit Scroll : appuie sur la molette, fais-la rouler le long d’un objet et l’écran affiche sa longueur, après un étalonnage sur 10 cm.',
     alt: 'La Scroll Ruler, un AtomS3R avec une Unit Scroll branchée',
   },
+  'proj-spotify': {
+    title: 'Captain Spotify',
+    blurb: 'Un minuscule lecteur Spotify sur un M5Stack Chain Captain que tu tournes dans ta main : l’album sur le côté, la file en penchant à gauche et les paroles synchronisées en penchant à droite.',
+    alt: 'Le Chain Captain qui affiche la pochette de Bleachers devant un ordinateur portable qui joue le même morceau',
+  },
   'proj-cadmouse': {
     title: '3D CAD Mouse',
     blurb: 'Un M5Stack Capsule en souris 3D sans fil pour Onshape : clique sur son bouton, tourne-le dans ta main et le modèle à l’écran tourne avec.',

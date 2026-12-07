@@ -32,6 +32,7 @@ export const REEL_SRC: Partial<Record<string, string>> = {
   'proj-beadreader': '/videos/reels/beadreader',
   'proj-pantry': '/videos/reels/pantry',
   'proj-ruler': '/videos/reels/ruler',
+  'proj-spotify': '/videos/reels/captainspotify',
   'proj-cadmouse': '/videos/reels/cad-mouse',
   'proj-balancer': '/videos/reels/self-balancing-core',
   'proj-lumen': '/videos/reels/lumen',

@@ -21,6 +21,7 @@ const es: ReelCopy = {
     'proj-beadreader': ['Un lector privado para amigos', 'Recuerda tu página', 'Mira quién lee en directo', 'Filtro de contenido por lector'],
     'proj-pantry': ['Escanea el código de barras', 'Elige cuándo caduca', 'Mira qué comer primero'],
     'proj-ruler': ['Rueda sobre lo que sea', 'Mide mientras rueda', 'La longitud sale en pantalla'],
+    'proj-spotify': ['Gíralo para cambiar la pantalla', 'La cola al inclinarlo a la izquierda', 'Letras al compás de la canción'],
     'proj-cadmouse': ['Ratón 3D inalámbrico para Onshape', 'Lo giras y el modelo gira', 'Acércate a los detalles'],
     'proj-balancer': ['Lo sueltas y se mantiene en pie', 'La rueda frena cada vaivén', 'Se ajusta en vivo por Wi-Fi'],
     'proj-lumen': ['Habla con palabras normales', 'Whisper y DeepSeek lo interpretan', 'La habitación responde'],

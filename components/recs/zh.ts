@@ -37,6 +37,11 @@ const zh: RecsCopy = {
     blurb: '用 M5Stack AtomS3R 和 Unit Scroll 做的电子尺：先用 10 厘米校准一次，然后按下滚轮沿着东西滚过去，屏幕就会显示它有多长。',
     alt: '滚轮尺：插着 Unit Scroll 的 AtomS3R',
   },
+  'proj-spotify': {
+    title: 'Captain Spotify',
+    blurb: 'M5Stack Chain Captain 上的迷你 Spotify 播放器，在手里转一转就能换界面：侧放是专辑，向左倾是队列，向右倾是同步歌词。',
+    alt: 'Chain Captain 显示着 Bleachers 的封面，前面的笔记本正在播放同一首歌',
+  },
   'proj-cadmouse': {
     title: '3D CAD 鼠标',
     blurb: '把 M5Stack Capsule 变成 Onshape 用的无线 3D 鼠标：点一下按钮，在手里转动它，屏幕上的模型就跟着转。',

@@ -1,0 +1,103 @@
+/* ───────────── Captain Spotify (/captainspotify) ─────────────
+   The shared art-* article with pantry.css for the feature rows (main carries
+   .art .pt .cs). Here: the device's screen recordings (.cs-screen), the pose
+   widget with the Chain Captain drawn in CSS (.csd-*, PoseDial.tsx) and the
+   setup screenshots. The key colours are the Captain's own buttons. */
+.cs {
+  --cs-body: #bdbab3; --cs-body-lo: #9d9a93; --cs-screw: #5d5b57;
+  --cs-home: #d94a3e; --cs-prev: #e8bf2f; --cs-ok: #33a85a; --cs-next: #2f86d0;
+  --cs-green: 30, 215, 96; /* the queue's now-playing green, used for the pose picker */
+}
+
+/* ── The device's own screen, square, as on the Captain ── */
+.cs-screen { margin: 0 auto; max-width: 300px; aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: #000; border: 10px solid #1b1b1c; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 26px 50px -30px rgba(0, 0, 0, 0.9); }
+.cs-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cs-feat { align-items: center; }
+
+/* ── The two clips filmed beside the laptop ── */
+.cs-live { margin: 0 0 6px; }
+.cs-live video { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.08); background: #05070c; }
+.cs-live figcaption { text-align: center; }
+.cs-after { border-top: none !important; padding-top: 0 !important; }
+
+/* ── The pose widget ── */
+/* the site sets a display face on *, so the widget's text inherits its own */
+.csd * { font-family: inherit; }
+.csd { font-family: 'dmsans'; margin: 22px 0 6px; display: grid; justify-items: center; gap: 18px; user-select: none; -webkit-user-select: none; }
+.csd-stage { position: relative; width: min(100%, 340px); aspect-ratio: 1; display: grid; place-items: center; }
+.csd-body {
+  position: relative; width: 100%; aspect-ratio: 1.38; border-radius: 12% / 16.5%;
+  background: linear-gradient(160deg, #cfccc5 0%, var(--cs-body) 45%, var(--cs-body-lo) 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 -3px 6px rgba(0, 0, 0, 0.18), 0 30px 40px -26px rgba(0, 0, 0, 0.85), 0 8px 14px -8px rgba(0, 0, 0, 0.5);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.csd-screw { position: absolute; width: 6.5%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #8a8884 0%, var(--cs-screw) 60%, #3e3c39 100%); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.12); }
+.csd-screw:nth-of-type(1) { left: 3.5%; top: 4.8%; }
+.csd-screw:nth-of-type(2) { right: 3.5%; top: 4.8%; }
+.csd-screw:nth-of-type(3) { left: 3.5%; bottom: 4.8%; }
+.csd-screw:nth-of-type(4) { right: 3.5%; bottom: 4.8%; }
+.csd-key { position: absolute; width: 8.5%; height: 21%; border-radius: 26% / 14%; background: linear-gradient(180deg, #a19e98, #8a8782); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.2), 0 2px 3px rgba(0, 0, 0, 0.3); }
+/* each key's coloured label sits on the outer edge beside it, as on the Captain */
+.csd-key::after { content: ''; position: absolute; top: 12%; width: 62%; height: 76%; border-radius: 3px; }
+.csd-key.is-home, .csd-key.is-prev { left: 13.5%; }
+.csd-key.is-ok, .csd-key.is-next { right: 13.5%; }
+.csd-key.is-home, .csd-key.is-ok { top: 25%; }
+.csd-key.is-prev, .csd-key.is-next { top: 55%; }
+.csd-key.is-home::after, .csd-key.is-prev::after { right: calc(100% + 14%); }
+.csd-key.is-ok::after, .csd-key.is-next::after { left: calc(100% + 14%); }
+.csd-key.is-home::after { background: var(--cs-home); }
+.csd-key.is-prev::after { background: var(--cs-prev); }
+.csd-key.is-ok::after { background: var(--cs-ok); }
+.csd-key.is-next::after { background: var(--cs-next); }
+.csd-glass { position: absolute; left: 50%; top: 50%; width: 47%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 5%; overflow: hidden; background: #000; box-shadow: 0 0 0 5px #1b1b1c, 0 0 0 6px rgba(0, 0, 0, 0.35); }
+.csd-view { position: absolute; inset: 0; }
+.csd-view video, .csd-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.25s ease; }
+.csd-view .is-on { opacity: 1; }
+
+.csd-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, 520px); }
+.csd-picks button {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 12px; min-width: 0; text-align: left; cursor: pointer;
+  font-family: 'dmsans'; color: rgba(232, 232, 232, 0.78); border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.035);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.csd-picks button:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.2); transform: translateY(-2px); }
+.csd-picks button:active { transform: translateY(0) scale(0.98); }
+.csd-picks button:focus-visible { outline: 2px solid rgba(var(--cs-green), 0.9); outline-offset: 2px; }
+.csd-picks button.is-on { border-color: rgba(var(--cs-green), 0.6); background: rgba(var(--cs-green), 0.1); color: #f2f2f2; }
+.csd-arrow { flex: none; width: 26px; height: 19px; border-radius: 4px; border: 2px solid currentColor; position: relative; opacity: 0.8; transition: transform 0.3s ease; }
+.csd-arrow::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 1px; background: currentColor; opacity: 0.7; }
+.csd-picks button.is-on .csd-arrow { color: rgb(var(--cs-green)); opacity: 1; }
+.csd-pick-text { display: grid; min-width: 0; line-height: 1.2; }
+.csd .csd-pick-text b { font-family: 'oswaldreg'; font-weight: 400; font-size: 1.1rem; color: #f0f0f0; }
+.csd-pick-text span { font-size: 0.78rem; color: rgba(232, 232, 232, 0.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* every pose's note sits in the same cell, so the height is the longest one's */
+.cs .csd-note { display: grid; margin: 0; max-width: 46ch; text-align: center; font-size: 0.92rem; color: rgba(232, 232, 232, 0.62); }
+.csd-note > span { grid-area: 1 / 1; opacity: 0; transition: opacity 0.3s ease; }
+.csd-note > span.is-on { opacity: 1; }
+
+/* ── Setup ── */
+.cs .cs-steps { gap: 26px; }
+.cs .cs-steps > li > h3 { margin: 0 0 0.3rem; }
+.cs .cs-steps > li::before { top: 0.18em; }
+.cs .cs-sub { gap: 6px; margin: 0.5rem 0 0.8rem; }
+.cs .cs-sub > li { font-size: 0.98rem; }
+.cs-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: center; margin: 14px 0 6px; max-width: 620px; }
+.cs-pair figure { margin: 0; }
+.cs-pair img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08); }
+.cs-pair .is-device img { max-width: 260px; margin: 0 auto; border-radius: 18px; border: 8px solid #1b1b1c; }
+.cs-pair .is-phone img { max-width: 220px; margin: 0 auto; }
+.cs-pair .is-photo img { max-width: 260px; margin: 0 auto; }
+.cs .cs-shot img { max-height: 60vh; }
+.cs .cs-closing img { width: 100%; max-width: 760px; max-height: none; margin-left: 0; }
+
+@media (max-width: 760px) {
+  .csd-picks { grid-template-columns: minmax(0, 1fr); width: min(100%, 320px); }
+  .csd-stage { width: min(100%, 280px); }
+}
+@media (max-width: 480px) {
+  .cs-pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .csd-body, .csd-arrow, .csd-view video, .csd-view img, .csd-note > span, .csd-picks button { transition: none; }
+}

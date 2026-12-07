@@ -140,6 +140,7 @@ const ja: HomeCopy = {
     'proj-beadreader': { title: 'BeadReader', blurb: '数人の友だちのためのプライベートな電子書籍リーダーです。ひとつのアクセスコードでサインインして、お互いが読んでいる様子をライブで見られます。' },
     'proj-pantry': { title: '賞味期限トラッカー', blurb: '冷蔵庫の扉に貼る賞味期限トラッカーです。バーコードを読み取って賞味期限を選ぶと、先に食べるべきものを画面が教えてくれます。' },
     'proj-ruler': { title: 'スクロール定規', blurb: 'AtomS3R と Unit Scroll で作ったデジタル定規で、ホイールを転がしたものの長さを測れます。' },
+    'proj-spotify': { title: 'Captain Spotify', blurb: 'Chain Captain で作った小さな Spotify プレーヤーで、持ち方に合わせてアルバム、キュー、同期した歌詞を表示します。' },
     'proj-cadmouse': { title: '3D CAD マウス', blurb: 'Onshape 用のワイヤレス 3D マウスとして使える M5Stack Capsule です。手の中で回すと、モデルも一緒に回ります。' },
     'proj-balancer': { title: 'セルフバランス Core', blurb: '角ひとつで、なぜか自分でバランスをとる CoreS3 です。背中の Roller485 がリアクションホイールとして回ります。' },
     'proj-lora': { title: 'LoRA Messenger', blurb: '僕のいちばん最初の PCB に載った 2 台の ESP32 ハンディ端末で、LoRa でテキストを、ESP-NOW で荒めの双方向音声を送ります。' },

@@ -158,6 +158,7 @@ const en = {
     'proj-beadreader': { title: 'BeadReader', blurb: 'A private book reader for a few friends, who sign in with one access code and can see each other reading live.' },
     'proj-pantry': { title: 'Pantry Expiry Tracker', blurb: 'An expiry tracker for the fridge door, where you scan a barcode, pick the expiry date and the screen shows what to eat first.' },
     'proj-ruler': { title: 'Scroll Ruler', blurb: 'A digital ruler built from an AtomS3R and a Unit Scroll that measures whatever you roll its wheel along.' },
+    'proj-spotify': { title: 'Captain Spotify', blurb: 'A tiny Spotify player on a Chain Captain that shows the album, the queue or the synced lyrics depending on how you hold it.' },
     'proj-cadmouse': { title: '3D CAD Mouse', blurb: 'An M5Stack Capsule that works as a wireless 3D mouse for Onshape, so the model turns as you turn it in your hand.' },
     'proj-balancer': { title: 'Self-Balancing Core', blurb: 'A CoreS3 that somehow balances on one corner, with the Roller485 on its back spinning as a reaction wheel.' },
     'proj-lora': { title: 'LoRA Messenger', blurb: 'Two ESP32 handhelds on my very first PCB that send text over LoRa and rough two-way voice over ESP-NOW.' },

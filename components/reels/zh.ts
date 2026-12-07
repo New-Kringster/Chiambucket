@@ -21,6 +21,7 @@ const zh: ReelCopy = {
     'proj-beadreader': ['给几个朋友的私人阅读器', '它记得你读到哪一页', '实时看谁在读', '每位读者各自的内容限制'],
     'proj-pantry': ['扫条形码', '选到期日期', '看该先吃什么'],
     'proj-ruler': ['滚轮沿着任何东西滚', '边滚边测量', '长度显示在屏幕上'],
+    'proj-spotify': ['转一转就换界面', '向左倾是队列', '歌词跟着歌走'],
     'proj-cadmouse': ['Onshape 的无线 3D 鼠标', '你转它，模型就转', '放大看细节'],
     'proj-balancer': ['松手它也不倒', '飞轮接住每一次倾倒', '通过 Wi-Fi 实时调参'],
     'proj-lumen': ['用平常的话说', 'Whisper 和 DeepSeek 来解析', '房间随之响应'],

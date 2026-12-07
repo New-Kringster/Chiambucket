@@ -20,6 +20,7 @@ const en = {
     'proj-beadreader': ['A private reader for a few friends', 'It remembers your page', 'See who is reading live', 'A content gate set per reader'],
     'proj-pantry': ['Scan the barcode', 'Pick when it expires', 'See what to eat first'],
     'proj-ruler': ['Roll the wheel along anything', 'It measures as it rolls', 'The length shows on screen'],
+    'proj-spotify': ['Turn it to change the screen', 'The queue when tipped left', 'Lyrics in time with the song'],
     'proj-cadmouse': ['A wireless 3D mouse for Onshape', 'Turn it and the model turns', 'Zoom in on the details'],
     'proj-balancer': ['Let go and it stays up', 'The wheel catches every tip', 'Tuned live over Wi-Fi'],
     'proj-lumen': ['Speak in plain words', 'Whisper and DeepSeek parse it', 'The room responds'],

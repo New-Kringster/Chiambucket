@@ -36,6 +36,11 @@ const en = {
     blurb: 'A digital ruler from an M5Stack AtomS3R and a Unit Scroll: press the wheel down, roll it along something and the screen shows how long it is, after a 10 cm calibration.',
     alt: 'The Scroll Ruler, an AtomS3R with a Unit Scroll plugged in',
   },
+  'proj-spotify': {
+    title: 'Captain Spotify',
+    blurb: 'A tiny Spotify player on an M5Stack Chain Captain that you turn in your hand: the album on its side, the queue tipped left and the synced lyrics tipped right.',
+    alt: 'The Chain Captain showing the Bleachers cover in front of a laptop playing the same song',
+  },
   'proj-cadmouse': {
     title: '3D CAD Mouse',
     blurb: 'An M5Stack Capsule as a wireless 3D mouse for Onshape: click its button and turn it in your hand, and the model on the screen turns with it.',
