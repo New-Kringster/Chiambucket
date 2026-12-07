@@ -21,6 +21,8 @@ const I = '/images/captainspotify/';
 const V = '/videos/captainspotify/';
 const REPO = 'https://github.com/New-Kringster/CaptainSpotify';
 const FLASHDECK = 'https://flashdeck.shebang.pro/captain-spotify';
+/* the song in every clip on this page, as Spotify's own player */
+const SONG = 'https://open.spotify.com/embed/track/0UOG0zUn7t8m8QcxfzR7AH?utm_source=generator';
 const BURNER = 'https://burner.m5stack.com/developers/2125797281419276290';
 /* the chapter rail: section id, and whether it is a sub-chapter */
 const RAIL = [['intro'], ['turn'], ['album', 1], ['queue', 1], ['lyrics', 1], ['need'], ['setup'], ['limits']] as const;
@@ -108,12 +110,16 @@ export default async function CaptainSpotifyArticle({ lang }: { lang: Lang }) {
             <h2>{c.intro.h}</h2>
             <p>{c.intro.p1}</p>
             <p>{c.intro.p2}</p>
+            <p className="cs-song">{c.intro.song}</p>
+            <iframe className="cs-spotify" src={SONG} title={c.intro.songTitle} loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowFullScreen data-no-zoom />
           </section>
 
           <section id="turn" className="art-section" data-reveal>
             <h2>{c.turn.h}</h2>
             <p>{c.turn.p}</p>
             <PoseDial t={c.dial} />
+            <p className="pt-note">{c.dial.credit}</p>
           </section>
 
           <Feature id="album" title={c.album.h} media={<Screen name="album" alt={c.album.alt} />}>

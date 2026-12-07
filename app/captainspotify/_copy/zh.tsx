@@ -31,6 +31,9 @@ const zh: CaptainSpotifyCopy = {
     h: '这是什么',
     p1: '我想在桌上放个小东西，不用打开应用，就能看到 Spotify 正在播什么。Chain Captain 是一个手掌大小的控制器，有一块方形屏幕和四个按钮，里面还有运动传感器，所以它知道你是怎么拿着它的。Captain Spotify 就用上了这一点：转一转设备就能换显示的内容，按钮则控制音乐。',
     p2: '它自己通过 Wi-Fi 和 Spotify 通信，所以设置好之后，不需要电脑，也不需要在哪里开着应用。不管你在手机、笔记本还是音箱上播放，它都会跟着走。',
+    /** Braven's own line above the Spotify player, then the player's title */
+    song: '绝对神曲！',
+    songTitle: 'Spotify 上 Bleachers 的 Merry Christmas, Please Don’t Call',
   },
   turn: {
     h: '三种拿法',
@@ -39,6 +42,7 @@ const zh: CaptainSpotifyCopy = {
   /** the pose widget (PoseDial): one entry per pose, left to right */
   dial: {
     label: '三种姿势的 Chain Captain',
+    credit: '这个小部件里的 Chain Captain 是 M5Stack 文档里的官方产品图。',
     poses: [
       { name: '向左倾', view: '队列', note: '接下来要播的歌在正在播的这首上面，你听过的在它下面。' },
       { name: '侧放', view: '专辑', note: '封面上有一张转动的唱片，下面是歌名和歌手，还有一条细细的进度条。' },

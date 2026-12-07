@@ -31,6 +31,9 @@ const ja: CaptainSpotifyCopy = {
     h: '概要',
     p1: 'アプリを開かなくても Spotify の再生中の曲がわかる、小さなものを机に置きたいと思いました。Chain Captain は手のひらサイズのコントローラーで、四角い画面とボタンが 4 つあり、中にはモーションセンサーも入っているので、どちら向きに持っているかがわかります。Captain Spotify はそれを使っています。本体を回すと表示が変わり、ボタンで音楽を操作できます。',
     p2: 'Wi-Fi で Spotify と直接やり取りするので、セットアップしたあとはパソコンも、どこかで動かしておくアプリも要りません。スマホでもノートパソコンでもスピーカーでも、再生しているものにそのままついてきます。',
+    /** Braven's own line above the Spotify player, then the player's title */
+    song: '最高すぎる一曲！',
+    songTitle: 'Spotify の Bleachers「Merry Christmas, Please Don’t Call」',
   },
   turn: {
     h: '3つの持ち方',
@@ -39,6 +42,7 @@ const ja: CaptainSpotifyCopy = {
   /** the pose widget (PoseDial): one entry per pose, left to right */
   dial: {
     label: '3つのポーズの Chain Captain',
+    credit: 'このウィジェットの Chain Captain は、M5Stack のドキュメントにある公式の製品画像です。',
     poses: [
       { name: '左に傾ける', view: 'キュー', note: 'これから流れる曲が今の曲の上に、聴いた曲が下に並びます。' },
       { name: '横にする', view: 'アルバム', note: 'ジャケットと回るレコード、曲名とアーティスト名、細い進行バーが出ます。' },

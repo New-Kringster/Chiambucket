@@ -31,6 +31,9 @@ const de: CaptainSpotifyCopy = {
     h: 'Was es ist',
     p1: 'Ich wollte etwas Kleines auf meinem Schreibtisch, das zeigt, was Spotify gerade spielt, ohne dass ich die App öffnen muss. Der Chain Captain ist ein handtellergroßer Controller mit quadratischem Bildschirm und vier Tasten, und er hat einen Bewegungssensor eingebaut, sodass er weiß, wie du ihn hältst. Captain Spotify nutzt das: Du drehst das Gerät, um zu ändern, was es zeigt, und mit den Tasten steuerst du die Musik.',
     p2: 'Er spricht von selbst über WLAN mit Spotify, also braucht er nach der Einrichtung weder einen Computer noch eine laufende App. Er folgt allem, was du abspielst, egal ob auf dem Handy, dem Laptop oder einem Lautsprecher.',
+    /** Braven's own line above the Spotify player, then the player's title */
+    song: 'Ein absolut legendärer Song!',
+    songTitle: 'Merry Christmas, Please Don’t Call von Bleachers auf Spotify',
   },
   turn: {
     h: 'Drei Arten, ihn zu halten',
@@ -39,6 +42,7 @@ const de: CaptainSpotifyCopy = {
   /** the pose widget (PoseDial): one entry per pose, left to right */
   dial: {
     label: 'Der Chain Captain in drei Haltungen',
+    credit: 'Der Chain Captain in diesem Widget ist das offizielle Produktbild von M5Stack aus der Dokumentation.',
     poses: [
       { name: 'Nach links', view: 'Queue', note: 'Die kommenden Songs stehen über dem, der gerade läuft, und die schon gespielten darunter.' },
       { name: 'Liegend', view: 'Album', note: 'Das Cover mit einer sich drehenden Schallplatte, Titel und Interpret und ein dünner Fortschrittsbalken.' },

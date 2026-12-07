@@ -31,6 +31,9 @@ const fr: CaptainSpotifyCopy = {
     h: 'C’est quoi',
     p1: 'Je voulais un petit objet sur mon bureau qui montre ce que Spotify joue sans que j’aie à ouvrir l’appli. Le Chain Captain est une télécommande qui tient dans la paume, avec un écran carré et quatre boutons, et il a un capteur de mouvement à l’intérieur, donc il sait dans quel sens tu le tiens. Captain Spotify s’en sert : tu tournes l’appareil pour changer ce qu’il affiche, et les boutons commandent la musique.',
     p2: 'Il parle à Spotify tout seul en Wi-Fi, donc une fois réglé il n’a besoin ni d’un ordinateur ni d’une appli qui tourne quelque part. Il suit ce que tu écoutes, que ce soit sur ton téléphone, ton ordinateur ou une enceinte.',
+    /** Braven's own line above the Spotify player, then the player's title */
+    song: 'Un morceau absolument culte\u202f!',
+    songTitle: 'Merry Christmas, Please Don’t Call de Bleachers sur Spotify',
   },
   turn: {
     h: 'Trois façons de le tenir',
@@ -39,6 +42,7 @@ const fr: CaptainSpotifyCopy = {
   /** the pose widget (PoseDial): one entry per pose, left to right */
   dial: {
     label: 'Le Chain Captain dans trois positions',
+    credit: 'Le Chain Captain de ce widget est la photo produit officielle de M5Stack, tirée de sa documentation.',
     poses: [
       { name: 'Penché à gauche', view: 'File', note: 'Les morceaux à venir sont au-dessus de celui qui joue, et ceux que tu as écoutés en dessous.' },
       { name: 'Sur le côté', view: 'Album', note: 'La pochette avec un disque qui tourne, le titre et l’artiste, et une fine barre de progression.' },

@@ -1,6 +1,7 @@
 'use client';
 /*
-  PoseDial: the Chain Captain drawn in CSS, turned to one of its three poses.
+  PoseDial: the Chain Captain (M5Stack's own straight-on product picture, cut out,
+  display blacked out) turned to one of its three poses.
   The body turns first and the screen goes with it; once it has settled, the
   screen swaps to that pose's view and turns upright, the way the real device
   redraws after it notices the new position. The views are the device's own
@@ -70,9 +71,7 @@ export default function PoseDial({ t }: { t: T }) {
     <div ref={root} className={`csd${still ? ' is-still' : ''}`} data-no-zoom>
       <div className="csd-stage" role="img" aria-label={`${t.label}: ${t.poses[pose]!.name}, ${t.poses[pose]!.view}`}>
         <div className="csd-body" style={{ transform: `rotate(${ANGLE[pose]}deg)` }}>
-          <i className="csd-screw" /><i className="csd-screw" /><i className="csd-screw" /><i className="csd-screw" />
-          <span className="csd-key is-home" /><span className="csd-key is-prev" />
-          <span className="csd-key is-ok" /><span className="csd-key is-next" />
+          <img className="csd-frame" src="/images/captainspotify/chain-captain-front.webp" alt="" width={950} height={672} draggable={false} />
           <div className="csd-glass">
             <div className="csd-view" style={{ transform: `rotate(${-ANGLE[shown]!}deg)` }}>
               {VIEWS.map((v, i) => (
