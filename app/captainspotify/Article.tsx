@@ -6,7 +6,7 @@ import ArticleLinks from '../../components/ArticleLinks';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
 import FlashdeckEmbed from '../../components/FlashdeckEmbed';
 import LazyVideo from '../../components/LazyVideo';
-import PoseDial from './PoseDial';
+import CaptainTry from './CaptainTry';
 import { loadCaptainSpotifyCopy } from './_copy';
 import { HTML_LANG, localize, type Lang } from '@/lib/i18n';
 import '../pantry/pantry.css';
@@ -23,7 +23,7 @@ const REPO = 'https://github.com/New-Kringster/CaptainSpotify';
 const FLASHDECK = 'https://flashdeck.shebang.pro/captain-spotify';
 /* the song in every clip on this page, as Spotify's own player */
 const SONG = 'https://open.spotify.com/embed/track/0UOG0zUn7t8m8QcxfzR7AH?utm_source=generator';
-const BURNER = 'https://burner.m5stack.com/developers/2125797281419276290';
+const BURNER = 'https://burner.m5stack.com/ZD57G5';
 /* the chapter rail: section id, and whether it is a sub-chapter */
 const RAIL = [['intro'], ['turn'], ['album', 1], ['queue', 1], ['lyrics', 1], ['need'], ['setup'], ['limits']] as const;
 
@@ -118,7 +118,7 @@ export default async function CaptainSpotifyArticle({ lang }: { lang: Lang }) {
           <section id="turn" className="art-section" data-reveal>
             <h2>{c.turn.h}</h2>
             <p>{c.turn.p}</p>
-            <PoseDial t={c.dial} />
+            <CaptainTry lang={lang} title={c.dial.title} />
             <p className="pt-note">{c.dial.credit}</p>
           </section>
 

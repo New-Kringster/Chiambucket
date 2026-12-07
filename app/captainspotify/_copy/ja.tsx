@@ -24,7 +24,7 @@ const ja: CaptainSpotifyCopy = {
   chapters: '章',
   /** the chapter rail, by section id */
   rail: {
-    intro: '概要', turn: '3つの持ち方', album: 'アルバム', queue: 'キュー', lyrics: '歌詞',
+    intro: '概要', turn: '試してみる', album: 'アルバム', queue: 'キュー', lyrics: '歌詞',
     need: '必要なもの', setup: 'セットアップ', limits: '制限',
   },
   intro: {
@@ -36,18 +36,12 @@ const ja: CaptainSpotifyCopy = {
     songTitle: 'Spotify の Bleachers「Merry Christmas, Please Don’t Call」',
   },
   turn: {
-    h: '3つの持ち方',
-    p: '持ち方ごとに Captain の画面が変わり、新しい向きに置くとすぐに絵が立て直されます。下からポーズを選んで回してみてください。',
+    h: '試してみる',
+    p: '下のボタンで Captain を回して、本物と同じように画像の PREV、OK、NEXT を押してみてください。画面は、Merry Christmas, Please Don’t Call を再生中の私の Captain と同じように、押すたびに反応します。',
   },
-  /** the pose widget (PoseDial): one entry per pose, left to right */
   dial: {
-    label: '3つのポーズの Chain Captain',
+    title: 'Captain Spotify を試す：Chain Captain を回してボタンを押す',
     credit: 'このウィジェットの Chain Captain は、M5Stack のドキュメントにある公式の製品画像です。',
-    poses: [
-      { name: '左に傾ける', view: 'キュー', note: 'これから流れる曲が今の曲の上に、聴いた曲が下に並びます。' },
-      { name: '横にする', view: 'アルバム', note: 'ジャケットと回るレコード、曲名とアーティスト名、細い進行バーが出ます。' },
-      { name: '右に傾ける', view: '歌詞', note: '曲に合わせて歌詞が進みます。背景はジャケットの色です。' },
-    ],
   },
   album: {
     h: '横にする：アルバム',
@@ -86,7 +80,7 @@ const ja: CaptainSpotifyCopy = {
     embed: 'Captain Spotify のファームを入れる',
     install: {
       h: 'ファームを入れる',
-      p: <>Chain Captain を USB-C ケーブルでパソコンにつなぎ、Chrome か Edge で下のカードの <b>Connect WebSerial</b> を押すと、<a href="https://flashdeck.shebang.pro/captain-spotify" target="_blank" rel="noopener">Flashdeck</a> からブラウザだけでファームを書き込めます。<a href="https://burner.m5stack.com/developers/2125797281419276290" target="_blank" rel="noopener">M5Burner</a> で入れることもできますし、自分でビルドしたい人向けにソースコードも <a href="https://github.com/New-Kringster/CaptainSpotify" target="_blank" rel="noopener">GitHub</a> にあります。</>,
+      p: <>Chain Captain を USB-C ケーブルでパソコンにつなぎ、Chrome か Edge で下のカードの <b>Connect WebSerial</b> を押すと、<a href="https://flashdeck.shebang.pro/captain-spotify" target="_blank" rel="noopener">Flashdeck</a> からブラウザだけでファームを書き込めます。<a href="https://burner.m5stack.com/ZD57G5" target="_blank" rel="noopener">M5Burner</a> で入れることもできますし、自分でビルドしたい人向けにソースコードも <a href="https://github.com/New-Kringster/CaptainSpotify" target="_blank" rel="noopener">GitHub</a> にあります。</>,
     },
     wifi: {
       h: 'Wi-Fi につなぐ',

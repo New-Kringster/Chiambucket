@@ -1,11 +1,8 @@
 /* ───────────── Captain Spotify (/captainspotify) ─────────────
    The shared art-* article with pantry.css for the feature rows (main carries
-   .art .pt .cs). Here: the device's screen recordings (.cs-screen), the pose
-   widget on M5Stack's picture of the Chain Captain (.csd-*, PoseDial.tsx), the
-   song embed and the setup screenshots. */
-.cs {
-  --cs-green: 30, 215, 96; /* the queue's now-playing green, used for the pose picker */
-}
+   .art .pt .cs). Here: the device's screen recordings (.cs-screen), the
+   "Try it" Captain framed from the CDN (.cs-try, CaptainTry.tsx), the song
+   embed and the setup screenshots. */
 
 /* ── The device's own screen, square, as on the Captain ── */
 .cs-screen { margin: 0 auto; max-width: 300px; aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: #000; border: 10px solid #1b1b1c; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 26px 50px -30px rgba(0, 0, 0, 0.9); }
@@ -18,43 +15,8 @@
 .cs-live figcaption { text-align: center; }
 .cs-after { border-top: none !important; padding-top: 0 !important; }
 
-/* ── The pose widget ── */
-/* the site sets a display face on *, so the widget's text inherits its own */
-.csd * { font-family: inherit; }
-.csd { font-family: 'dmsans'; margin: 22px 0 6px; display: grid; justify-items: center; gap: 18px; user-select: none; -webkit-user-select: none; }
-.csd-stage { position: relative; width: min(100%, 340px); aspect-ratio: 1; display: grid; place-items: center; }
-.csd-body { position: relative; width: 100%; aspect-ratio: 950 / 672; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-/* M5Stack's picture of the Captain; the display window is 234-715 x 92-571 of its 950 x 672 */
-.csd-frame { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; filter: drop-shadow(0 22px 26px rgba(2, 6, 16, 0.55)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35)); }
-.csd-glass { position: absolute; left: 24.63%; top: 13.69%; width: 50.63%; aspect-ratio: 1; overflow: hidden; background: #000; }
-.csd-view { position: absolute; inset: 0; }
-.csd-view video, .csd-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.25s ease; }
-.csd-view .is-on { opacity: 1; }
-/* the article's own clip style (.art-section video: margin, border, radius, and a sensory-mode
-   variant) would push the recordings down inside the screens and leave a black strip on top */
-.cs .art-section .cs-screen video, .cs .art-section .csd-view video { margin: 0; border: 0; border-radius: 0; }
-
-.csd-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, 520px); }
-.csd-picks button {
-  display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 12px; min-width: 0; text-align: left; cursor: pointer;
-  font-family: 'dmsans'; color: rgba(232, 232, 232, 0.78); border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.035);
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.csd-picks button:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.2); transform: translateY(-2px); }
-.csd-picks button:active { transform: translateY(0) scale(0.98); }
-.csd-picks button:focus-visible { outline: 2px solid rgba(var(--cs-green), 0.9); outline-offset: 2px; }
-.csd-picks button.is-on { border-color: rgba(var(--cs-green), 0.6); background: rgba(var(--cs-green), 0.1); color: #f2f2f2; }
-.csd-arrow { flex: none; width: 26px; height: 19px; border-radius: 4px; border: 2px solid currentColor; position: relative; opacity: 0.8; transition: transform 0.3s ease; }
-.csd-arrow::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 1px; background: currentColor; opacity: 0.7; }
-.csd-picks button.is-on .csd-arrow { color: rgb(var(--cs-green)); opacity: 1; }
-.csd-pick-text { display: grid; min-width: 0; line-height: 1.2; }
-.csd .csd-pick-text b { font-family: 'oswaldreg'; font-weight: 400; font-size: 1.1rem; color: #f0f0f0; }
-.csd-pick-text span { font-size: 0.78rem; color: rgba(232, 232, 232, 0.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-/* every pose's note sits in the same cell, so the height is the longest one's */
-.cs .csd-note { display: grid; margin: 0; max-width: 46ch; text-align: center; font-size: 0.92rem; color: rgba(232, 232, 232, 0.62); }
-.csd-note > span { grid-area: 1 / 1; opacity: 0; transition: opacity 0.3s ease; }
-.csd-note > span.is-on { opacity: 1; }
+/* ── Try it: the Captain to turn and press, framed from the CDN (CaptainTry.tsx) ── */
+.cs-try { display: block; width: 100%; height: 470px; margin: 22px 0 6px; border: 0; background: transparent; color-scheme: dark; }
 
 /* ── Setup ── */
 .cs .cs-steps { gap: 26px; }
@@ -71,15 +33,11 @@
 .cs .cs-shot img { max-height: 60vh; }
 .cs .cs-closing img { width: 100%; max-width: 760px; max-height: none; margin-left: 0; }
 
-@media (max-width: 760px) {
-  .csd-picks { grid-template-columns: minmax(0, 1fr); width: min(100%, 320px); }
-  .csd-stage { width: min(100%, 280px); }
+@media (max-width: 600px) {
+  .cs-try { height: 520px; }
 }
 @media (max-width: 480px) {
   .cs-pair { grid-template-columns: minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .csd-body, .csd-arrow, .csd-view video, .csd-view img, .csd-note > span, .csd-picks button { transition: none; }
 }
 
 /* ── The song from the demos, as Spotify's own player ── */

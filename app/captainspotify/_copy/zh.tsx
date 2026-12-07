@@ -24,7 +24,7 @@ const zh: CaptainSpotifyCopy = {
   chapters: '章节',
   /** the chapter rail, by section id */
   rail: {
-    intro: '这是什么', turn: '三种拿法', album: '专辑', queue: '队列', lyrics: '歌词',
+    intro: '这是什么', turn: '试一试', album: '专辑', queue: '队列', lyrics: '歌词',
     need: '需要什么', setup: '设置', limits: '一些限制',
   },
   intro: {
@@ -36,18 +36,12 @@ const zh: CaptainSpotifyCopy = {
     songTitle: 'Spotify 上 Bleachers 的 Merry Christmas, Please Don’t Call',
   },
   turn: {
-    h: '三种拿法',
-    p: '每种拿法，Captain 都会显示不同的界面，你一把它放在新的位置上，画面就会转正。在下面选一个姿势来转转看。',
+    h: '试一试',
+    p: '用下面的按钮转动 Captain，再像用真机一样按图上的 PREV、OK 和 NEXT。屏幕会像我的 Captain 播放 Merry Christmas, Please Don’t Call 时那样回应每一次按键。',
   },
-  /** the pose widget (PoseDial): one entry per pose, left to right */
   dial: {
-    label: '三种姿势的 Chain Captain',
+    title: '试试 Captain Spotify：转动 Chain Captain，按它的按键',
     credit: '这个小部件里的 Chain Captain 是 M5Stack 文档里的官方产品图。',
-    poses: [
-      { name: '向左倾', view: '队列', note: '接下来要播的歌在正在播的这首上面，你听过的在它下面。' },
-      { name: '侧放', view: '专辑', note: '封面上有一张转动的唱片，下面是歌名和歌手，还有一条细细的进度条。' },
-      { name: '向右倾', view: '歌词', note: '歌词跟着音乐的节奏走，背景是封面的颜色。' },
-    ],
   },
   album: {
     h: '侧放：专辑',
@@ -86,7 +80,7 @@ const zh: CaptainSpotifyCopy = {
     embed: '安装 Captain Spotify 固件',
     install: {
       h: '安装固件',
-      p: <>用 USB-C 线把 Chain Captain 接到电脑上，在 Chrome 或 Edge 里按下面卡片上的 <b>Connect WebSerial</b>，就能直接在浏览器里从 <a href="https://flashdeck.shebang.pro/captain-spotify" target="_blank" rel="noopener">Flashdeck</a> 安装固件。你也可以用 <a href="https://burner.m5stack.com/developers/2125797281419276290" target="_blank" rel="noopener">M5Burner</a> 安装，如果想自己编译，源代码在 <a href="https://github.com/New-Kringster/CaptainSpotify" target="_blank" rel="noopener">GitHub</a> 上。</>,
+      p: <>用 USB-C 线把 Chain Captain 接到电脑上，在 Chrome 或 Edge 里按下面卡片上的 <b>Connect WebSerial</b>，就能直接在浏览器里从 <a href="https://flashdeck.shebang.pro/captain-spotify" target="_blank" rel="noopener">Flashdeck</a> 安装固件。你也可以用 <a href="https://burner.m5stack.com/ZD57G5" target="_blank" rel="noopener">M5Burner</a> 安装，如果想自己编译，源代码在 <a href="https://github.com/New-Kringster/CaptainSpotify" target="_blank" rel="noopener">GitHub</a> 上。</>,
     },
     wifi: {
       h: '连上你的 Wi-Fi',

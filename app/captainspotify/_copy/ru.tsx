@@ -24,7 +24,7 @@ const ru: CaptainSpotifyCopy = {
   chapters: 'Главы',
   /** the chapter rail, by section id */
   rail: {
-    intro: 'Что это', turn: 'Три положения', album: 'Альбом', queue: 'Очередь', lyrics: 'Тексты',
+    intro: 'Что это', turn: 'Попробуйте', album: 'Альбом', queue: 'Очередь', lyrics: 'Тексты',
     need: 'Что нужно', setup: 'Настройка', limits: 'Ограничения',
   },
   intro: {
@@ -36,18 +36,12 @@ const ru: CaptainSpotifyCopy = {
     songTitle: 'Merry Christmas, Please Don’t Call от Bleachers в Spotify',
   },
   turn: {
-    h: 'Три положения',
-    p: 'В каждом положении Captain показывает свой экран, а картинка разворачивается и остаётся ровной, как только вы поставили его в новое положение. Выберите положение ниже, чтобы повернуть его.',
+    h: 'Попробуйте',
+    p: 'Поворачивайте Captain кнопками под ним и нажимайте PREV, OK и NEXT на картинке так же, как на настоящем. Экран отвечает на каждое нажатие так же, как мой Captain, пока играет Merry Christmas, Please Don’t Call.',
   },
-  /** the pose widget (PoseDial): one entry per pose, left to right */
   dial: {
-    label: 'Chain Captain в трёх положениях',
+    title: 'Попробуйте Captain Spotify: поверните Chain Captain и нажмите его кнопки',
     credit: 'Chain Captain в этом виджете взят с официального изображения M5Stack из документации.',
-    poses: [
-      { name: 'Влево', view: 'Очередь', note: 'Песни, которые зазвучат дальше, стоят над текущей, а те, что вы уже слушали, под ней.' },
-      { name: 'На боку', view: 'Альбом', note: 'Обложка с крутящейся пластинкой, название и исполнитель и тонкая полоска прогресса.' },
-      { name: 'Вправо', view: 'Тексты', note: 'Слова песни в такт музыке, на фоне цвета обложки.' },
-    ],
   },
   album: {
     h: 'На боку: альбом',
@@ -86,7 +80,7 @@ const ru: CaptainSpotifyCopy = {
     embed: 'Установить прошивку Captain Spotify',
     install: {
       h: 'Установите прошивку',
-      p: <>Подключите Chain Captain к компьютеру кабелем USB-C и нажмите <b>Connect WebSerial</b> на карточке ниже в Chrome или Edge: прошивка из <a href="https://flashdeck.shebang.pro/captain-spotify" target="_blank" rel="noopener">Flashdeck</a> ставится прямо из браузера. Можно поставить и через <a href="https://burner.m5stack.com/developers/2125797281419276290" target="_blank" rel="noopener">M5Burner</a>, а если хочется собрать самому, исходный код лежит на <a href="https://github.com/New-Kringster/CaptainSpotify" target="_blank" rel="noopener">GitHub</a>.</>,
+      p: <>Подключите Chain Captain к компьютеру кабелем USB-C и нажмите <b>Connect WebSerial</b> на карточке ниже в Chrome или Edge: прошивка из <a href="https://flashdeck.shebang.pro/captain-spotify" target="_blank" rel="noopener">Flashdeck</a> ставится прямо из браузера. Можно поставить и через <a href="https://burner.m5stack.com/ZD57G5" target="_blank" rel="noopener">M5Burner</a>, а если хочется собрать самому, исходный код лежит на <a href="https://github.com/New-Kringster/CaptainSpotify" target="_blank" rel="noopener">GitHub</a>.</>,
     },
     wifi: {
       h: 'Подключите его к Wi-Fi',

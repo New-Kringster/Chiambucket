@@ -25,7 +25,7 @@ const en = {
   chapters: 'Chapters',
   /** the chapter rail, by section id */
   rail: {
-    intro: 'What it is', turn: 'Three ways to hold it', album: 'The album', queue: 'The queue', lyrics: 'The lyrics',
+    intro: 'What it is', turn: 'Try it', album: 'The album', queue: 'The queue', lyrics: 'The lyrics',
     need: 'What you need', setup: 'Setting it up', limits: 'A few limits',
   },
   intro: {
@@ -37,18 +37,13 @@ const en = {
     songTitle: 'Merry Christmas, Please Don’t Call by Bleachers on Spotify',
   },
   turn: {
-    h: 'Three ways to hold it',
-    p: 'Each way you hold the Captain gives it a different screen, and the picture turns to stay upright as soon as you put it down in the new position. Pick a pose below to turn it.',
+    h: 'Try it',
+    p: 'Turn the Captain with the buttons under it and press PREV, OK and NEXT on the picture the way you would on the real one. The screen answers each press the way my Captain does while it plays Merry Christmas, Please Don’t Call.',
   },
-  /** the pose widget (PoseDial): one entry per pose, left to right */
+  /** the try-it frame (cdn.chiambucket.com/captain-spotify/try): its title, then the picture's credit */
   dial: {
-    label: 'The Chain Captain in three poses',
+    title: 'Try Captain Spotify: turn the Chain Captain and press its buttons',
     credit: 'The Chain Captain in this widget is M5Stack’s own product picture, from its documentation.',
-    poses: [
-      { name: 'Tipped left', view: 'Queue', note: 'The songs coming up sit above the one playing now, and the ones you played sit below it.' },
-      { name: 'On its side', view: 'Album', note: 'The cover with a spinning record, the title and artist, and a thin progress bar.' },
-      { name: 'Tipped right', view: 'Lyrics', note: 'The words of the song in time with the music, on the colour of the cover.' },
-    ],
   },
   album: {
     h: 'On its side: the album',
@@ -87,7 +82,7 @@ const en = {
     embed: 'Install the Captain Spotify firmware',
     install: {
       h: 'Install the firmware',
-      p: <>Plug the Chain Captain into your computer with a USB-C cable and press <b>Connect WebSerial</b> on the card below in Chrome or Edge, which installs the firmware from <a href="https://flashdeck.shebang.pro/captain-spotify" target="_blank" rel="noopener">Flashdeck</a> straight from the browser. You can also install it with <a href="https://burner.m5stack.com/developers/2125797281419276290" target="_blank" rel="noopener">M5Burner</a>, and the source code is on <a href="https://github.com/New-Kringster/CaptainSpotify" target="_blank" rel="noopener">GitHub</a> if you’d rather build it yourself.</>,
+      p: <>Plug the Chain Captain into your computer with a USB-C cable and press <b>Connect WebSerial</b> on the card below in Chrome or Edge, which installs the firmware from <a href="https://flashdeck.shebang.pro/captain-spotify" target="_blank" rel="noopener">Flashdeck</a> straight from the browser. You can also install it with <a href="https://burner.m5stack.com/ZD57G5" target="_blank" rel="noopener">M5Burner</a>, and the source code is on <a href="https://github.com/New-Kringster/CaptainSpotify" target="_blank" rel="noopener">GitHub</a> if you’d rather build it yourself.</>,
     },
     wifi: {
       h: 'Connect it to your Wi-Fi',
