@@ -7,6 +7,8 @@
 /* ── The device's own screen, square, as on the Captain ── */
 .cs-screen { margin: 0 auto; max-width: 300px; aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: #000; border: 10px solid #1b1b1c; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 26px 50px -30px rgba(0, 0, 0, 0.9); }
 .cs-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* the article's own video rule (.art-section video) would give it a margin and a border inside the frame */
+.cs .art-section .cs-screen video { margin: 0; border: 0; border-radius: 0; }
 .cs-feat { align-items: center; }
 
 /* ── The two clips filmed beside the laptop ── */
