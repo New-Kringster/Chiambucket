@@ -30,6 +30,9 @@
 .csd-view { position: absolute; inset: 0; }
 .csd-view video, .csd-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.25s ease; }
 .csd-view .is-on { opacity: 1; }
+/* the article's own clip style (.art-section video: margin, border, radius, and a sensory-mode
+   variant) would push the recordings down inside the screens and leave a black strip on top */
+.cs .art-section .cs-screen video, .cs .art-section .csd-view video { margin: 0; border: 0; border-radius: 0; }
 
 .csd-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, 520px); }
 .csd-picks button {
