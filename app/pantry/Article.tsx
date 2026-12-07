@@ -4,6 +4,7 @@ import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import AiMark from '../../components/AiMark';
 import ArticleLinks from '../../components/ArticleLinks';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
+import FlashdeckEmbed from '../../components/FlashdeckEmbed';
 import LazyVideo from '../../components/LazyVideo';
 import { Screen } from './Core';
 import DemoVideo from './DemoVideo';
@@ -19,7 +20,7 @@ const BackArrow = () => (
 );
 const I = '/images/pantry/';
 const REPO = 'https://github.com/New-Kringster/Pantry_tracker_code';
-const FLASHDECK = 'https://flashdeck.shebang.pro/';
+const FLASHDECK = 'https://flashdeck.shebang.pro/pantry';
 const V = '/videos/pantry/';
 /* the chapter rail: section id, and whether it is a sub-chapter */
 const RAIL = [['demo'], ['try'], ['features'], ['scan', 1], ['first', 1], ['again', 1], ['swipe', 1], ['pantries', 1], ['control', 1], ['web', 1], ['ha', 1], ['how'], ['hardware'], ['setup']] as const;
@@ -204,7 +205,10 @@ export default async function PantryArticle({ lang }: { lang: Lang }) {
                 <p>{s.steps[0]}</p>
                 <figure className="art-fig"><img src={I + 'diagram-hardware-setup.webp'} alt={s.hardwareAlt} loading="lazy" /></figure>
               </li>
-              <li><p>{s.steps[1]}</p></li>
+              <li>
+                <p>{s.steps[1]}</p>
+                <FlashdeckEmbed slug="pantry" title={s.embed} />
+              </li>
               <li><p>{s.steps[2]}</p></li>
               <li>
                 <p>{s.steps[3]}</p>

@@ -91,9 +91,11 @@ const fr: ScrollRulerCopy = {
   },
   setup: {
     h: 'En monter une',
+    /** the title of the Flashdeck install card in the flashing step */
+    embed: 'Installer le firmware Scroll Wheel Ruler',
     steps: [
       <>Empile l’AtomS3R sur l’Atomic Battery Base et branche l’Unit Scroll sur le port Grove de l’AtomS3R.</>,
-      <>Ouvre <a href="https://flashdeck.shebang.pro/" target="_blank" rel="noopener">Flashdeck</a> dans Chrome ou Edge, choisis <b>Scroll Wheel Ruler</b>, branche l’AtomS3R en USB-C et appuie sur <b>Install</b>, ce qui flashe le firmware directement depuis le navigateur.</>,
+      <>Branche l’AtomS3R à ton ordinateur en USB-C et appuie sur <b>Connect WebSerial</b> dans la carte ci-dessous, dans Chrome ou Edge, pour flasher le firmware de <a href="https://flashdeck.shebang.pro/scroll-wheel-ruler" target="_blank" rel="noopener">Flashdeck</a> directement depuis le navigateur.</>,
       <>Elle démarre sur l’écran de calibration, alors enfonce la molette et fais-la rouler exactement 10 cm le long d’une règle, puis relâche-la et touche l’écran pour enregistrer.</>,
     ],
     repo: <>Le <a href="https://github.com/New-Kringster/AtomS3R_ScrollWheelRuler" target="_blank" rel="noopener">dépôt GitHub</a> contient le code du firmware, ses tests unitaires et une image du firmware à télécharger pour la flasher plutôt avec esptool.</>,

@@ -81,6 +81,8 @@ const zh: LidarCopy = {
   },
   setup: {
     h: '自己做一个',
+    /** the title of the Flashdeck install card in the flashing step */
+    embed: '安装 Stack-chan LiDAR 固件',
     parts: [
       <><a href="https://docs.m5stack.com/en/StackChan" target="_blank" rel="noopener">Stack-chan</a>，M5Stack 的小机器人，它的头是一台装在两个舵机上的 CoreS3。它的 ESP32-S3 负责跑扫描、网页服务器和摄像头。</>,
       <>四个 <a href="https://docs.m5stack.com/en/unit/Unit-ToF4M" target="_blank" rel="noopener">Unit ToF4M</a>，也就是 VL53L1X 飞行时间（ToF）距离传感器，在头顶排成一个正方形。</>,
@@ -90,7 +92,7 @@ const zh: LidarCopy = {
     photoCaption: '装好传感器的真 Stack-chan',
     steps: [
       <>把 PaHub 插到 Stack-chan 的 Port A，四个 Unit ToF4M 插到它的 0 到 3 通道，然后把传感器朝前装在头顶上。</>,
-      <>用 Chrome 或 Edge 打开 <a href="https://flashdeck.shebang.pro/" target="_blank" rel="noopener">Flashdeck</a>，选择 <b>Stack-chan LiDAR</b>，用 USB-C 接上 Stack-chan，然后点 Install。</>,
+      <>用 USB-C 把 Stack-chan 接到电脑上，然后在 Chrome 或 Edge 里点下面卡片上的 <b>Connect WebSerial</b>，浏览器就会直接从 <a href="https://flashdeck.shebang.pro/stack-chan-lidar" target="_blank" rel="noopener">Flashdeck</a> 把固件烧录进去。</>,
       <>连上它开出来的 <b>StackChan-LiDAR</b> Wi-Fi 网络，打开 <b>http://192.168.4.1/</b>，点一下 Stack-chan 的脸，它也会显示这个地址。然后选一片区域和细节等级，开始扫描。</>,
     ],
     note: '本页的 Stack-chan 是用 M5Stack 自己的 3D 模型做的（M5_Hardware，MIT 许可证）。',

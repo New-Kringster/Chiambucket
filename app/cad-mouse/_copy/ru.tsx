@@ -109,9 +109,11 @@ const ru: CadMouseCopy = {
   },
   setup: {
     h: 'Как настроить',
+    /** the title of the Flashdeck install card in the flashing step */
+    embed: 'Установка прошивки 3D CAD Mouse',
     steps: [
       <>Установите на компьютер бесплатный драйвер 3Dconnexion, 3DxWare. В нём есть часть, которая позволяет Onshape в браузере слушать 3D-мышь.</>,
-      <>Прошейте Capsule v1.1 через M5Burner. Прошивки там пока нет, так что этот шаг скоро.</>,
+      <>Подключите Capsule v1.1 к компьютеру по USB-C и нажмите <b>Connect WebSerial</b> на карточке ниже в Chrome или Edge, и прошивка с <a href="https://flashdeck.shebang.pro/3d-cad-mouse" target="_blank" rel="noopener">Flashdeck</a> запишется прямо из браузера.</>,
       <>Откройте настройки Bluetooth на компьютере и подключите <b>Capsule CAD Mouse</b>. При подключении она пискнет.</>,
       <>Откройте модель в Onshape, нажмите кнопку и поворачивайте Capsule.</>,
     ],

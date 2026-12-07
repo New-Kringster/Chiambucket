@@ -109,9 +109,11 @@ const zh: CadMouseCopy = {
   },
   setup: {
     h: '自己搭一个',
+    /** the title of the Flashdeck install card in the flashing step */
+    embed: '安装 3D CAD Mouse 固件',
     steps: [
       <>在电脑上安装 3Dconnexion 的免费驱动 3DxWare。它里面有让浏览器里的 Onshape 接收 3D 鼠标信号的组件。</>,
-      <>用 M5Burner 把固件烧录到一个 Capsule v1.1 上。它还没有上架 M5Burner，所以这一步即将推出。</>,
+      <>用 USB-C 把 Capsule v1.1 接到电脑上，然后在 Chrome 或 Edge 里点下面卡片上的 <b>Connect WebSerial</b>，浏览器就会直接从 <a href="https://flashdeck.shebang.pro/3d-cad-mouse" target="_blank" rel="noopener">Flashdeck</a> 把固件烧录进去。</>,
       <>打开电脑的蓝牙设置，配对 <b>Capsule CAD Mouse</b>。连上的时候它会叫一声。</>,
       <>在 Onshape 里打开一个模型，点一下按钮，然后转动 Capsule。</>,
     ],

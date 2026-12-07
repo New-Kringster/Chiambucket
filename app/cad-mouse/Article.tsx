@@ -3,6 +3,7 @@
 import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import AiMark from '../../components/AiMark';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
+import FlashdeckEmbed from '../../components/FlashdeckEmbed';
 import DemoVideo from '../pantry/DemoVideo';
 import CadSim from './CadSim';
 import { loadCadMouseCopy } from './_copy';
@@ -145,7 +146,7 @@ export default async function CadMouseArticle({ lang }: { lang: Lang }) {
           <section id="setup" className="art-section" data-reveal>
             <h2>{c.setup.h}</h2>
             <ol className="pt-steps">
-              {c.setup.steps.map((s, i) => <li key={i}><p>{s}</p></li>)}
+              {c.setup.steps.map((s, i) => <li key={i}><p>{s}</p>{i === 1 && <FlashdeckEmbed slug="3d-cad-mouse" title={c.setup.embed} />}</li>)}
             </ol>
             <p className="pt-note">{c.setup.note}</p>
           </section>

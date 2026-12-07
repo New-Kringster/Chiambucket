@@ -90,9 +90,11 @@ const ja: ScrollRulerCopy = {
   },
   setup: {
     h: 'セットアップ',
+    /** the title of the Flashdeck install card in the flashing step */
+    embed: 'Scroll Wheel Ruler のファームウェアをインストール',
     steps: [
       <>AtomS3R を Atomic Battery Base に重ね、Unit Scroll を AtomS3R の Grove ポートに差します。</>,
-      <>Chrome か Edge で <a href="https://flashdeck.shebang.pro/" target="_blank" rel="noopener">Flashdeck</a> を開き、<b>Scroll Wheel Ruler</b> を選んで、AtomS3R を USB-C でつないで <b>Install</b> を押します。これでブラウザーから直接ファームウェアが書き込まれます。</>,
+      <>AtomS3R を USB-C でパソコンにつなぎ、Chrome か Edge で下のカードの <b>Connect WebSerial</b> を押します。これで <a href="https://flashdeck.shebang.pro/scroll-wheel-ruler" target="_blank" rel="noopener">Flashdeck</a> からブラウザーで直接ファームウェアが書き込まれます。</>,
       <>校正の画面から始まるので、ホイールを押して定規に沿ってちょうど 10 cm 転がし、離して画面をタップして保存します。</>,
     ],
     repo: <><a href="https://github.com/New-Kringster/AtomS3R_ScrollWheelRuler" target="_blank" rel="noopener">GitHub リポジトリ</a>には、ファームウェアのコードとユニットテスト、それに esptool で書き込みたい人向けのファームウェアイメージのダウンロードがあります。</>,

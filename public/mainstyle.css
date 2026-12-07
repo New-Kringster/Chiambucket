@@ -3200,3 +3200,14 @@ html.sensory-active .hp-pf-card.is-soon:hover {
 .ap-note-x:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 @keyframes apNoteIn { from { opacity: 0; transform: translate(-50%, 16px); } }
 @media (prefers-reduced-motion: reduce) { .ap-note { animation: none; } }
+
+/* ── Flashdeck install card (components/FlashdeckEmbed.tsx) ──
+   Framed inside an article's flashing step. It keeps the card's own 2:1 shape
+   until the card posts its height, then the component sets the height. On
+   phones the card stacks, so the reserve is a fixed height close to its own. */
+.fd-embed {
+  display: block; width: 100%; max-width: 620px; aspect-ratio: 2 / 1; min-height: 160px;
+  margin: 14px 0 4px; border: 0; border-radius: 16px; background: transparent;
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(var(--sa-accent), 0.08);
+}
+@media (max-width: 480px) { .fd-embed { aspect-ratio: auto; height: 250px; } }

@@ -81,6 +81,8 @@ const ja: LidarCopy = {
   },
   setup: {
     h: '作り方',
+    /** the title of the Flashdeck install card in the flashing step */
+    embed: 'Stack-chan LiDAR のファームウェアをインストール',
     parts: [
       <><a href="https://docs.m5stack.com/en/StackChan" target="_blank" rel="noopener">Stack-chan</a> は M5Stack の小さなロボットで、2 つのサーボの上に CoreS3 の頭が載っています。スキャン、Web サーバー、カメラは、その ESP32-S3 が動かします。</>,
       <><a href="https://docs.m5stack.com/en/unit/Unit-ToF4M" target="_blank" rel="noopener">Unit ToF4M</a> を 4 つ。VL53L1X の ToF 距離センサーで、頭の上に四角く並べて取り付けます。</>,
@@ -90,7 +92,7 @@ const ja: LidarCopy = {
     photoCaption: 'センサーを載せた本物の Stack-chan',
     steps: [
       <>Stack-chan の Port A に PaHub を挿し、そのチャンネル 0〜3 に 4 つの Unit ToF4M をつないでから、センサーを頭の上に前向きに取り付けます。</>,
-      <>Chrome か Edge で <a href="https://flashdeck.shebang.pro/" target="_blank" rel="noopener">Flashdeck</a> を開き、<b>Stack-chan LiDAR</b> を選んで、Stack-chan を USB-C でつなぎ、Install を押します。</>,
+      <>Stack-chan を USB-C でパソコンにつなぎ、Chrome か Edge で下のカードの <b>Connect WebSerial</b> を押します。これで <a href="https://flashdeck.shebang.pro/stack-chan-lidar" target="_blank" rel="noopener">Flashdeck</a> からブラウザーで直接ファームウェアが書き込まれます。</>,
       <>Stack-chan が立ち上げる <b>StackChan-LiDAR</b> の Wi-Fi に接続して <b>http://192.168.4.1/</b> を開きます。このアドレスは Stack-chan の顔をタップしても表示されます。あとは範囲と細かさを選んで、スキャンを始めましょう。</>,
     ],
     note: 'このページの Stack-chan は、M5Stack 公式の 3D モデル（M5_Hardware、MIT ライセンス）から作っています。',

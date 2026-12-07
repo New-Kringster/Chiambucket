@@ -90,9 +90,11 @@ const nl: ScrollRulerCopy = {
   },
   setup: {
     h: 'Zelf instellen',
+    /** the title of the Flashdeck install card in the flashing step */
+    embed: 'De firmware van Scroll Wheel Ruler installeren',
     steps: [
       <>Zet de AtomS3R op de Atomic Battery Base en sluit de Unit Scroll aan op de Grove-poort van de AtomS3R.</>,
-      <>Open <a href="https://flashdeck.shebang.pro/" target="_blank" rel="noopener">Flashdeck</a> in Chrome of Edge, kies <b>Scroll Wheel Ruler</b>, sluit de AtomS3R aan via USB-C en druk op <b>Install</b>, en de firmware wordt meteen vanuit de browser geflasht.</>,
+      <>Sluit de AtomS3R met USB-C aan op je computer en druk in Chrome of Edge op <b>Connect WebSerial</b> op de kaart hieronder. De browser flasht dan de firmware rechtstreeks vanaf <a href="https://flashdeck.shebang.pro/scroll-wheel-ruler" target="_blank" rel="noopener">Flashdeck</a>.</>,
       <>Hij begint op het kalibratiescherm, dus druk het wieltje in en rol het precies 10 cm langs een liniaal, laat het dan los en tik op het scherm om op te slaan.</>,
     ],
     repo: <>De <a href="https://github.com/New-Kringster/AtomS3R_ScrollWheelRuler" target="_blank" rel="noopener">GitHub-repository</a> heeft de code van de firmware, de unittests en een download van de firmware-image, als je liever met esptool flasht.</>,

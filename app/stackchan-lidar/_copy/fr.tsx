@@ -82,6 +82,8 @@ const fr: LidarCopy = {
   },
   setup: {
     h: 'En faire un',
+    /** the title of the Flashdeck install card in the flashing step */
+    embed: 'Installer le firmware Stack-chan LiDAR',
     parts: [
       <><a href="https://docs.m5stack.com/en/StackChan" target="_blank" rel="noopener">Stack-chan</a>, le petit robot de M5Stack, qui a une CoreS3 pour tête, posée sur deux servos. Son ESP32-S3 fait tourner le scan, le serveur web et la caméra.</>,
       <>Quatre <a href="https://docs.m5stack.com/en/unit/Unit-ToF4M" target="_blank" rel="noopener">Unit ToF4M</a>, des capteurs de distance à temps de vol VL53L1X, montés en carré sur le dessus de la tête.</>,
@@ -91,7 +93,7 @@ const fr: LidarCopy = {
     photoCaption: 'Le vrai Stack-chan avec ses capteurs',
     steps: [
       <>Branche un PaHub sur le Port A de Stack-chan et les quatre Unit ToF4M sur ses canaux 0 à 3, puis monte les capteurs sur le dessus de la tête, tournés vers l’avant.</>,
-      <>Ouvre <a href="https://flashdeck.shebang.pro/" target="_blank" rel="noopener">Flashdeck</a> dans Chrome ou Edge, choisis <b>Stack-chan LiDAR</b>, branche Stack-chan en USB-C et appuie sur Install.</>,
+      <>Branche Stack-chan à ton ordinateur en USB-C et appuie sur <b>Connect WebSerial</b> dans la carte ci-dessous, dans Chrome ou Edge, pour flasher le firmware de <a href="https://flashdeck.shebang.pro/stack-chan-lidar" target="_blank" rel="noopener">Flashdeck</a> directement depuis le navigateur.</>,
       <>Connecte-toi au réseau Wi-Fi <b>StackChan-LiDAR</b> qu’il crée et ouvre <b>http://192.168.4.1/</b>, que Stack-chan affiche aussi quand tu touches son visage. Ensuite, choisis une zone et un niveau de détail, et lance un scan.</>,
     ],
     note: 'Le Stack-chan de cette page est construit à partir des modèles 3D de M5Stack lui-même (M5_Hardware, licence MIT).',

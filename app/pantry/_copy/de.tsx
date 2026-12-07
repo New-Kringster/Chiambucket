@@ -137,10 +137,12 @@ const de: PantryCopy = {
   },
   setup: {
     h: 'Nachbauen',
+    /** the title of the Flashdeck install card in the flashing step */
+    embed: 'Firmware für Pantry installieren',
     p: 'Alles, was du brauchst, kannst du kostenlos herunterladen: Die Firmware flashst du aus dem Browser, und der Server kommt als Docker-Paket mit seinen Images, sodass beim Installieren nichts von Docker Hub geladen werden muss.',
     steps: [
       <>Schieb am QRCode-Modul den Schnittstellen-Schalter auf UART und stell Nummer 2 in den beiden DIP-Blöcken TX und RX auf an, dann steck die drei Teile aufeinander.</>,
-      <>Öffne <a href="https://flashdeck.shebang.pro/" target="_blank" rel="noopener">Flashdeck</a> in Chrome oder Edge, wähl <b>Pantry</b>, schließ den CoreS3 SE per USB-C an und drück <b>Install</b>. Das flasht die Firmware direkt aus dem Browser.</>,
+      <>Schließ den CoreS3 SE per USB-C an deinen Computer an und drück in Chrome oder Edge auf der Karte unten auf <b>Connect WebSerial</b>. Das flasht die Firmware von <a href="https://flashdeck.shebang.pro/pantry" target="_blank" rel="noopener">Flashdeck</a> direkt aus dem Browser.</>,
       <>Lade den Server für den Computer herunter, auf dem er laufen soll, entweder das <a href="https://github.com/New-Kringster/Pantry_tracker_code/releases/latest/download/pantry-server-docker-amd64.tar.gz">Paket für Intel- und AMD-Computer</a> oder das <a href="https://github.com/New-Kringster/Pantry_tracker_code/releases/latest/download/pantry-server-docker-arm64.tar.gz">Paket für Macs mit Apple Silicon und einen Raspberry Pi</a>. Entpack es, setz <code>TZ</code> in <code>docker-compose.yml</code> auf deine Zeitzone und führ <code>./install.sh</code> in diesem Ordner aus.</>,
       <>Schalt den Tracker ein, scann den QR-Code auf seinem Bildschirm mit dem Handy und gib dein WLAN und die Serveradresse ein, zum Beispiel <code>http://192.168.1.20:8080</code>.</>,
       <>Tipp auf <b>SCAN NOW</b> und scann diesen Code einmal. Das stellt die Scan-Engine von USB auf seriell um.</>,

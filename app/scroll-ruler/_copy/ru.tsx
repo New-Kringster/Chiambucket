@@ -90,9 +90,11 @@ const ru: ScrollRulerCopy = {
   },
   setup: {
     h: 'Как настроить',
+    /** the title of the Flashdeck install card in the flashing step */
+    embed: 'Установка прошивки Scroll Wheel Ruler',
     steps: [
       <>Поставьте AtomS3R на Atomic Battery Base и подключите Unit Scroll к порту Grove на AtomS3R.</>,
-      <>Откройте <a href="https://flashdeck.shebang.pro/" target="_blank" rel="noopener">Flashdeck</a> в Chrome или Edge, выберите <b>Scroll Wheel Ruler</b>, подключите AtomS3R по USB-C и нажмите <b>Install</b>, и прошивка запишется прямо из браузера.</>,
+      <>Подключите AtomS3R к компьютеру по USB-C и нажмите <b>Connect WebSerial</b> на карточке ниже в Chrome или Edge, и прошивка с <a href="https://flashdeck.shebang.pro/scroll-wheel-ruler" target="_blank" rel="noopener">Flashdeck</a> запишется прямо из браузера.</>,
       <>Линейка запускается на экране калибровки, так что прижмите колёсико и прокатите его ровно 10 см вдоль линейки, потом отпустите и нажмите на экран, чтобы сохранить.</>,
     ],
     repo: <>В <a href="https://github.com/New-Kringster/AtomS3R_ScrollWheelRuler" target="_blank" rel="noopener">репозитории на GitHub</a> есть код прошивки, её юнит-тесты и готовый образ прошивки, если хотите прошить через esptool.</>,

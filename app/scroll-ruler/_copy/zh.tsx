@@ -90,9 +90,11 @@ const zh: ScrollRulerCopy = {
   },
   setup: {
     h: '自己搭一个',
+    /** the title of the Flashdeck install card in the flashing step */
+    embed: '安装 Scroll Wheel Ruler 固件',
     steps: [
       <>把 AtomS3R 叠在 Atomic Battery Base 上，再把 Unit Scroll 插进 AtomS3R 的 Grove 接口。</>,
-      <>用 Chrome 或 Edge 打开 <a href="https://flashdeck.shebang.pro/" target="_blank" rel="noopener">Flashdeck</a>，选择 <b>Scroll Wheel Ruler</b>，用 USB-C 接上 AtomS3R，按 <b>Install</b>，固件就会直接从浏览器烧录进去。</>,
+      <>用 USB-C 把 AtomS3R 接到电脑上，然后在 Chrome 或 Edge 里点下面卡片上的 <b>Connect WebSerial</b>，浏览器就会直接从 <a href="https://flashdeck.shebang.pro/scroll-wheel-ruler" target="_blank" rel="noopener">Flashdeck</a> 把固件烧录进去。</>,
       <>它一开机就是校准界面，所以按着滚轮沿着一把尺子刚好滚 10 厘米，然后松开，再点一下屏幕保存。</>,
     ],
     repo: <><a href="https://github.com/New-Kringster/AtomS3R_ScrollWheelRuler" target="_blank" rel="noopener">GitHub 仓库</a>里有固件的代码、单元测试，还有一个固件镜像可以下载，方便你改用 esptool 烧录。</>,

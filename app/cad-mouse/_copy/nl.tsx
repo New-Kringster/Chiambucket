@@ -109,9 +109,11 @@ const nl: CadMouseCopy = {
   },
   setup: {
     h: 'Zelf instellen',
+    /** the title of the Flashdeck install card in the flashing step */
+    embed: 'De firmware van 3D CAD Mouse installeren',
     steps: [
       <>Installeer de gratis driver van 3Dconnexion, 3DxWare, op je computer. Daar zit het deel in waarmee Onshape in de browser naar een 3D-muis kan luisteren.</>,
-      <>Flash de firmware met M5Burner op een Capsule v1.1. Hij staat nog niet op M5Burner, dus deze stap volgt binnenkort.</>,
+      <>Sluit de Capsule v1.1 met USB-C aan op je computer en druk in Chrome of Edge op <b>Connect WebSerial</b> op de kaart hieronder. De browser flasht dan de firmware rechtstreeks vanaf <a href="https://flashdeck.shebang.pro/3d-cad-mouse" target="_blank" rel="noopener">Flashdeck</a>.</>,
       <>Open de Bluetooth-instellingen van je computer en koppel <b>Capsule CAD Mouse</b>. Hij piept als hij verbinding maakt.</>,
       <>Open een model in Onshape, klik op de knop en draai de Capsule.</>,
     ],

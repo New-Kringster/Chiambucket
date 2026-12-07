@@ -5,6 +5,7 @@ import { lidarSans } from '../fonts';
 import AiMark from '../../components/AiMark';
 import ArticleLinks from '../../components/ArticleLinks';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
+import FlashdeckEmbed from '../../components/FlashdeckEmbed';
 import LidarStory, { type Chapter } from './LidarStory';
 import LidarVideo from './LidarVideo';
 import PlyPlayground from './PlyPlayground';
@@ -17,7 +18,7 @@ const sans = lidarSans;
 export const URL = 'https://www.chiambucket.com/stackchan-lidar';
 
 const I = '/images/stackchan-lidar/';
-const FLASHDECK = 'https://flashdeck.shebang.pro/';
+const FLASHDECK = 'https://flashdeck.shebang.pro/stack-chan-lidar';
 
 /* The chapters in order; their names are copy.chapters. */
 const CHAPTERS = ['top', 'sweep', 'colour', 'demo', 'play', 'setup'] as const;
@@ -137,7 +138,7 @@ export default async function LidarArticle({ lang }: { lang: Lang }) {
             </figure>
           </div>
           <ol className="ls-steps">
-            {c.setup.steps.map((s, i) => <li key={i}>{s}</li>)}
+            {c.setup.steps.map((s, i) => <li key={i}>{s}{i === 1 && <FlashdeckEmbed slug="stack-chan-lidar" title={c.setup.embed} />}</li>)}
           </ol>
           <p className="ls-note">{c.setup.note}</p>
         </section>

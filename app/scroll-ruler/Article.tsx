@@ -4,6 +4,7 @@ import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import AiMark from '../../components/AiMark';
 import ArticleLinks from '../../components/ArticleLinks';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
+import FlashdeckEmbed from '../../components/FlashdeckEmbed';
 import DemoVideo from '../pantry/DemoVideo';
 import { Atom, Screen } from './Atom';
 import RulerSim from './RulerSim';
@@ -20,7 +21,7 @@ const BackArrow = () => (
 const I = '/images/scroll-ruler/';
 const V = '/videos/scroll-ruler/';
 const REPO = 'https://github.com/New-Kringster/AtomS3R_ScrollWheelRuler';
-const FLASHDECK = 'https://flashdeck.shebang.pro/';
+const FLASHDECK = 'https://flashdeck.shebang.pro/scroll-wheel-ruler';
 const PER10 = 49; // steps the device counted for 10 cm in the demo
 /* the chapter rail: section id, and whether it is a sub-chapter */
 const RAIL = [['demo'], ['try'], ['use'], ['measure', 1], ['calibrate', 1], ['steps', 1], ['how'], ['hardware'], ['setup']] as const;
@@ -157,7 +158,7 @@ export default async function ScrollRulerArticle({ lang }: { lang: Lang }) {
           <section id="setup" className="art-section" data-reveal>
             <h2>{c.setup.h}</h2>
             <ol className="pt-steps">
-              {c.setup.steps.map((s, i) => <li key={i}><p>{s}</p></li>)}
+              {c.setup.steps.map((s, i) => <li key={i}><p>{s}</p>{i === 1 && <FlashdeckEmbed slug="scroll-wheel-ruler" title={c.setup.embed} />}</li>)}
             </ol>
             <p>{c.setup.repo}</p>
             <p className="pt-note">{c.setup.note}</p>
