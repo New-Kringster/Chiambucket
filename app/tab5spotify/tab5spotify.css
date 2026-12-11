@@ -1,0 +1,43 @@
+/* ───────────── Tab5 Spotify (/tab5spotify) ─────────────
+   The shared art-* article with pantry.css for the feature rows (main carries
+   .art .pt .t5). Here: the Tab5's own 1280 x 720 screens and screen
+   recordings in a frame like the device (.t5-frame: black glass in a pale
+   body), the lyric styles, and the setup screenshots. */
+
+/* ── The Tab5: black glass with a thin pale body around it, as on the real one ── */
+.t5-frame {
+  margin: 1.1rem auto 0.4rem; padding: clamp(6px, 1vw, 11px); background: #050506; border-radius: clamp(12px, 1.6vw, 18px);
+  box-shadow: 0 0 0 2px #d4d5d1, 0 0 0 3px rgba(0, 0, 0, 0.35), 0 30px 60px -36px rgba(0, 0, 0, 0.95);
+}
+.t5-frame img, .t5-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; }
+.t5-frame img { cursor: zoom-in; }
+/* the article's own image and video rules would give them a margin and a border inside the frame */
+.t5 .art-section .t5-frame video, .t5 .art-fig .t5-frame video { margin: 0; border: 0; border-radius: 3px; }
+.t5-frame.is-mid { max-width: 560px; }
+.t5-frame.is-player { max-width: 780px; }
+.t5 .pt-feat-media > .t5-frame { margin: 0; }
+.t5-feat { align-items: center; }
+
+/* ── The seven lyric styles at once, the widest thing on the page ── */
+.t5-styles { margin: 1.4rem 0 0.6rem; }
+.t5-styles figcaption { text-align: center; }
+.t5-after { border-top: none !important; padding-top: 0 !important; }
+
+/* ── Setup ── */
+.t5 .t5-steps { gap: 26px; }
+.t5 .t5-steps > li > h3 { margin: 0 0 0.3rem; }
+.t5 .t5-steps > li::before { top: 0.18em; }
+.t5 .t5-sub { gap: 6px; margin: 0.5rem 0 0.8rem; }
+.t5 .t5-sub > li { font-size: 0.98rem; }
+.t5-pair { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 18px; align-items: center; margin: 14px 0 6px; max-width: 680px; }
+.t5-pair figure { margin: 0; }
+.t5-pair .t5-shot img { display: block; width: auto; max-width: 100%; height: auto; max-height: 440px; margin: 0 auto; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08); }
+.t5-pair .is-phone img { max-width: 220px; }
+.t5 .t5-shot img { max-height: 60vh; cursor: zoom-in; }
+/* phone screenshots at the size they were on the phone */
+.t5 .art-fig.t5-shot.is-phone img { max-width: min(360px, 100%); }
+
+@media (max-width: 480px) {
+  .t5-pair { grid-template-columns: minmax(0, 1fr); }
+  .t5-pair .t5-shot img { max-width: 260px; }
+}

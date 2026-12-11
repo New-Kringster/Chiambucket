@@ -42,6 +42,11 @@ const fr: RecsCopy = {
     blurb: 'Un minuscule lecteur Spotify sur un M5Stack Chain Captain que tu tournes dans ta main : l’album sur le côté, la file en penchant à gauche et les paroles synchronisées en penchant à droite.',
     alt: 'Le Chain Captain qui affiche la pochette de Bleachers devant un ordinateur portable qui joue le même morceau',
   },
+  'proj-tab5spotify': {
+    title: 'Tab5 Spotify',
+    blurb: 'Un écran « en cours de lecture » pour Spotify sur un M5Stack Tab5, avec la pochette de l’album, des boutons pour la musique et des paroles qui s’allument mot après mot dans sept styles.',
+    alt: 'Le Tab5 sur un support blanc avec un seul mot des paroles qui remplit son écran, à côté d’une grille des sept styles de paroles',
+  },
   'proj-cadmouse': {
     title: '3D CAD Mouse',
     blurb: 'Un M5Stack Capsule en souris 3D sans fil pour Onshape : clique sur son bouton, tourne-le dans ta main et le modèle à l’écran tourne avec.',

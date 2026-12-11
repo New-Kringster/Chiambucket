@@ -147,6 +147,7 @@ const fr: HomeCopy = {
     'proj-pantry': { title: 'Pantry Expiry Tracker', blurb: 'Un suivi des dates de péremption pour la porte du frigo, où tu scannes un code-barres, tu choisis la date de péremption et l’écran montre quoi manger en premier.' },
     'proj-ruler': { title: 'Scroll Ruler', blurb: 'Une règle numérique construite avec un AtomS3R et un Unit Scroll, qui mesure tout ce le long de quoi tu fais rouler sa molette.' },
     'proj-spotify': { title: 'Captain Spotify', blurb: 'Un minuscule lecteur Spotify sur un Chain Captain qui montre l’album, la file ou les paroles synchronisées selon la façon dont tu le tiens.' },
+    'proj-tab5spotify': { title: 'Tab5 Spotify', blurb: 'Un écran « en cours de lecture » pour Spotify sur un Tab5, avec des paroles qui s’allument mot après mot dans sept styles, des lignes simples aux grosses lettres façon affiche.' },
     'proj-cadmouse': { title: '3D CAD Mouse', blurb: 'Une M5Stack Capsule qui sert de souris 3D sans fil pour Onshape, si bien que le modèle tourne quand tu la tournes dans ta main.' },
     'proj-balancer': { title: 'Self-Balancing Core', blurb: 'Une CoreS3 qui tient on ne sait comment en équilibre sur un coin, avec le Roller485 dans son dos qui tourne comme roue de réaction.' },
     'proj-lora': { title: 'LoRA Messenger', blurb: 'Deux appareils portables ESP32 sur mon tout premier PCB, qui envoient du texte en LoRa et une voix bidirectionnelle un peu brute en ESP-NOW.' },

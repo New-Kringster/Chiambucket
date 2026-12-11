@@ -42,6 +42,11 @@ const nl: RecsCopy = {
     blurb: 'Een kleine Spotify-speler op een M5Stack Chain Captain die je in je hand draait: het album op zijn kant, de wachtrij naar links gekanteld en de meelopende songteksten naar rechts gekanteld.',
     alt: 'De Chain Captain met de Bleachers-cover voor een laptop die hetzelfde nummer afspeelt',
   },
+  'proj-tab5spotify': {
+    title: 'Tab5 Spotify',
+    blurb: 'Een Now Playing-scherm voor Spotify op een M5Stack Tab5, met de albumcover, knoppen voor de muziek en songteksten die woord voor woord oplichten in zeven stijlen.',
+    alt: 'De Tab5 op een witte standaard met één woord van een songtekst dat het scherm vult, naast een raster met de zeven tekststijlen',
+  },
   'proj-cadmouse': {
     title: '3D CAD-muis',
     blurb: 'Een M5Stack Capsule als draadloze 3D-muis voor Onshape: klik op de knop, draai hem in je hand en het model op het scherm draait mee.',

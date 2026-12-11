@@ -42,6 +42,11 @@ const zh: RecsCopy = {
     blurb: 'M5Stack Chain Captain 上的迷你 Spotify 播放器，在手里转一转就能换界面：侧放是专辑，向左倾是队列，向右倾是同步歌词。',
     alt: 'Chain Captain 显示着 Bleachers 的封面，前面的笔记本正在播放同一首歌',
   },
+  'proj-tab5spotify': {
+    title: 'Tab5 Spotify',
+    blurb: 'M5Stack Tab5 上的 Spotify 正在播放屏幕，有专辑封面、控制音乐的按钮，还有七种样式、逐字亮起的歌词。',
+    alt: '白色支架上的 Tab5，屏幕被歌词里的一个单词占满，旁边是七种歌词样式的拼图',
+  },
   'proj-cadmouse': {
     title: '3D CAD 鼠标',
     blurb: '把 M5Stack Capsule 变成 Onshape 用的无线 3D 鼠标：点一下按钮，在手里转动它，屏幕上的模型就跟着转。',

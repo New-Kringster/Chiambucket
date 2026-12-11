@@ -142,6 +142,7 @@ const de: HomeCopy = {
     'proj-pantry': { title: 'Haltbarkeits-Tracker', blurb: 'Ein Tracker fürs Ablaufdatum an der Kühlschranktür: Du scannst einen Barcode, wählst das Ablaufdatum, und der Bildschirm zeigt, was du zuerst essen solltest.' },
     'proj-ruler': { title: 'Scroll-Lineal', blurb: 'Ein digitales Lineal, gebaut aus einem AtomS3R und einer Unit Scroll, das alles misst, woran du sein Rad entlangrollst.' },
     'proj-spotify': { title: 'Captain Spotify', blurb: 'Ein kleiner Spotify-Player auf einem Chain Captain, der je nach Haltung das Album, die Queue oder den mitlaufenden Songtext zeigt.' },
+    'proj-tab5spotify': { title: 'Tab5 Spotify', blurb: 'Ein Now-Playing-Bildschirm für Spotify auf einem Tab5, mit Songtexten, die in sieben Stilen Wort für Wort aufleuchten, von schlichten Zeilen bis zu großer Plakatschrift.' },
     'proj-cadmouse': { title: '3D-CAD-Maus', blurb: 'Eine M5Stack Capsule als kabellose 3D-Maus für Onshape, sodass sich das Modell dreht, wenn du sie in der Hand drehst.' },
     'proj-balancer': { title: 'Selbstbalancierender Core', blurb: 'Ein CoreS3, der irgendwie auf einer Ecke balanciert, mit dem Roller485 auf seinem Rücken, der sich als Reaktionsrad dreht.' },
     'proj-lora': { title: 'LoRA Messenger', blurb: 'Zwei ESP32-Handgeräte auf meiner allerersten Platine, die Text über LoRa und holprige Zwei-Wege-Sprache über ESP-NOW schicken.' },

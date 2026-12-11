@@ -42,6 +42,11 @@ const ja: RecsCopy = {
     blurb: 'M5Stack Chain Captain で作った、手の中で回して使う小さな Spotify プレーヤーです。横にするとアルバム、左に傾けるとキュー、右に傾けると同期した歌詞が出ます。',
     alt: 'Bleachers のジャケットを表示している Chain Captain と、その前で同じ曲を流しているノートパソコン',
   },
+  'proj-tab5spotify': {
+    title: 'Tab5 Spotify',
+    blurb: 'M5Stack Tab5 で作った Spotify の Now Playing 画面です。アルバムのジャケットと音楽を操作するボタンが出て、歌詞は 7 つのスタイルで 1 語ずつ光ります。',
+    alt: '白いスタンドに立てた Tab5。画面いっぱいに歌詞の 1 語が出ていて、隣に 7 つの歌詞スタイルが並んでいます',
+  },
   'proj-cadmouse': {
     title: '3D CAD マウス',
     blurb: 'M5Stack Capsule を Onshape 用のワイヤレス 3D マウスにしました。ボタンをクリックして手の中で回すと、画面のモデルも一緒に回ります。',

@@ -41,6 +41,11 @@ const en = {
     blurb: 'A tiny Spotify player on an M5Stack Chain Captain that you turn in your hand: the album on its side, the queue tipped left and the synced lyrics tipped right.',
     alt: 'The Chain Captain showing the Bleachers cover in front of a laptop playing the same song',
   },
+  'proj-tab5spotify': {
+    title: 'Tab5 Spotify',
+    blurb: 'A Now Playing screen for Spotify on an M5Stack Tab5, with the album cover, buttons for the music and lyrics that light up word by word in seven styles.',
+    alt: 'The Tab5 on a white stand with one word of a lyric filling its screen, next to a grid of the seven lyric styles',
+  },
   'proj-cadmouse': {
     title: '3D CAD Mouse',
     blurb: 'An M5Stack Capsule as a wireless 3D mouse for Onshape: click its button and turn it in your hand, and the model on the screen turns with it.',

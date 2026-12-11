@@ -29,7 +29,7 @@ export const OG_LOCALE: Record<Lang, string> = { en: 'en_GB', zh: 'zh_CN', ja: '
 /** The English paths that have a translation in every other language. */
 export const LOCALIZED = [
   '/', '/contact', '/photography', '/homelab', '/archive', '/credits', '/ai-use',
-  '/waterslop', '/project-june', '/pip', '/stackchan-lidar', '/beadreader', '/pantry', '/scroll-ruler', '/captainspotify', '/cad-mouse', '/self-balancing-core', '/brolocator', '/lumen', '/csdp', '/pandus', '/elecf', '/comingsoon',
+  '/waterslop', '/project-june', '/pip', '/stackchan-lidar', '/beadreader', '/pantry', '/scroll-ruler', '/captainspotify', '/tab5spotify', '/cad-mouse', '/self-balancing-core', '/brolocator', '/lumen', '/csdp', '/pandus', '/elecf', '/comingsoon',
 ];
 
 export const LANG_COOKIE = 'lang';

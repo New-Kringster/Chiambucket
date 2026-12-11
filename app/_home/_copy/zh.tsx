@@ -141,6 +141,7 @@ const zh: HomeCopy = {
     'proj-pantry': { title: '食品保质期追踪器', blurb: '一个贴在冰箱门上的保质期追踪器，扫一下条形码，选好到期日期，屏幕就会告诉你该先吃什么。' },
     'proj-ruler': { title: '滚轮尺', blurb: '用 AtomS3R 和 Unit Scroll 搭的数字尺子，滚轮沿着什么滚，它就量什么。' },
     'proj-spotify': { title: 'Captain Spotify', blurb: 'Chain Captain 上的迷你 Spotify 播放器，看你怎么拿它，就显示专辑、队列或同步歌词。' },
+    'proj-tab5spotify': { title: 'Tab5 Spotify', blurb: 'Tab5 上的 Spotify 正在播放屏幕，歌词会逐字亮起，有七种样式，从普通的歌词行到海报一样的大字。' },
     'proj-cadmouse': { title: '3D CAD 鼠标', blurb: '一个当作 Onshape 无线 3D 鼠标用的 M5Stack Capsule，你在手里转它，模型就跟着转。' },
     'proj-balancer': { title: '自平衡 Core', blurb: '一台不知怎么就能立在一个角上的 CoreS3，背上的 Roller485 转起来就是它的反作用轮。' },
     'proj-lora': { title: 'LoRA Messenger', blurb: '两台 ESP32 手持设备，用的是我最早的一块 PCB，通过 LoRa 发文字，通过 ESP-NOW 进行粗糙的双向语音。' },

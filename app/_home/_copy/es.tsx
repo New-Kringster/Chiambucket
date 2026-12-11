@@ -142,6 +142,7 @@ const es: HomeCopy = {
     'proj-pantry': { title: 'Control de caducidad', blurb: 'Un control de caducidad para la puerta de la nevera: escaneas un código de barras, eliges la fecha de caducidad y la pantalla te dice qué comer primero.' },
     'proj-ruler': { title: 'Regla Scroll', blurb: 'Una regla digital construida con un AtomS3R y una Unit Scroll que mide todo aquello sobre lo que haces rodar su rueda.' },
     'proj-spotify': { title: 'Captain Spotify', blurb: 'Un diminuto reproductor de Spotify en un Chain Captain que muestra el álbum, la cola o las letras sincronizadas según cómo lo sujetes.' },
+    'proj-tab5spotify': { title: 'Tab5 Spotify', blurb: 'Una pantalla de reproducción para Spotify en un Tab5, con letras que se iluminan palabra por palabra en siete estilos, desde líneas sencillas hasta letras enormes como de póster.' },
     'proj-cadmouse': { title: 'Ratón CAD 3D', blurb: 'Una M5Stack Capsule que funciona como ratón 3D inalámbrico para Onshape, así que el modelo gira cuando la giras en la mano.' },
     'proj-balancer': { title: 'Core autoequilibrado', blurb: 'Un CoreS3 que, no se sabe cómo, se mantiene en equilibrio sobre una esquina, con la Roller485 de su espalda girando como rueda de reacción.' },
     'proj-lora': { title: 'LoRA Messenger', blurb: 'Dos dispositivos de mano con ESP32 en mi primerísima PCB que envían texto por LoRa y voz bidireccional, algo tosca, por ESP-NOW.' },
