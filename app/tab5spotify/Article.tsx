@@ -74,7 +74,7 @@ export default async function Tab5SpotifyArticle({ lang }: { lang: Lang }) {
       <ArticleScrollSpy />
 
       <header className="art-hero">
-        <div className="art-hero-bg"><img src={I + 'photo-stand.webp'} alt={c.hero.alt} /></div>
+        <div className="art-hero-bg"><img src="/images/covers/tab5spotify.webp" alt={c.hero.alt} /></div>
         <div className="art-hero-scrim"></div>
         <div className="art-hero-inner hp-section">
           <a className="art-back" href={localize('/#projects', lang)}><BackArrow /> {c.hero.back}</a>

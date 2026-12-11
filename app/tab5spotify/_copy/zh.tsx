@@ -13,7 +13,7 @@ const zh: Tab5SpotifyCopy = {
     about: ['M5Stack Tab5', 'ESP32-P4', 'Spotify Web API', '同步歌词', 'LRCLIB'],
   },
   hero: {
-    alt: '白色支架上的 Tab5，屏幕被歌词里的一个单词占满',
+    alt: '白色支架上的 Tab5，屏幕被歌词里的一个单词占满，前面是七种歌词样式的拼图',
     back: '返回项目',
     tag: '实习项目',
     title: <>Tab5 <em>Spotify</em></>,

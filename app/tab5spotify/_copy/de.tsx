@@ -13,7 +13,7 @@ const de: Tab5SpotifyCopy = {
     about: ['M5Stack Tab5', 'ESP32-P4', 'Spotify Web API', 'synced lyrics', 'LRCLIB'],
   },
   hero: {
-    alt: 'Das Tab5 auf einem weißen Ständer, mit einem einzelnen Wort eines Songtexts, das den Bildschirm füllt',
+    alt: 'Das Tab5 auf einem weißen Ständer, mit einem einzelnen Wort eines Songtexts, das den Bildschirm füllt, und davor ein Raster mit den sieben Stilen',
     back: 'Zurück zu den Projekten',
     tag: 'Praktikumsprojekt',
     title: <>Tab5 <em>Spotify</em></>,
