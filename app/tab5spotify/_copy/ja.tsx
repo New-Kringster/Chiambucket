@@ -13,7 +13,7 @@ const ja: Tab5SpotifyCopy = {
     about: ['M5Stack Tab5', 'ESP32-P4', 'Spotify Web API', '同期歌詞', 'LRCLIB'],
   },
   hero: {
-    alt: '白いスタンドに立てた Tab5。画面いっぱいに歌詞の 1 語が表示され、手前には 7 つの歌詞スタイルを並べた画像があります',
+    alt: 'タイトル「Tab5 Spotify」と 7 つの歌詞スタイルを並べた画像。その横に白いスタンドに立てた Tab5 があり、画面いっぱいに歌詞の 1 語が表示されています',
     back: '作品一覧へ戻る',
     tag: 'インターン作品',
     title: <>Tab5 <em>Spotify</em></>,

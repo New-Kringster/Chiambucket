@@ -14,7 +14,7 @@ const en = {
     about: ['M5Stack Tab5', 'ESP32-P4', 'Spotify Web API', 'synced lyrics', 'LRCLIB'],
   },
   hero: {
-    alt: 'The Tab5 on a white stand with one word of a lyric filling its screen, and in front of it a grid of the seven lyric styles',
+    alt: 'The title Tab5 Spotify and a grid of the seven lyric styles, next to the Tab5 on a white stand with one word of a lyric filling its screen',
     back: 'Back to projects',
     tag: 'Internship project',
     title: <>Tab5 <em>Spotify</em></>,

@@ -13,7 +13,7 @@ const nl: Tab5SpotifyCopy = {
     about: ['M5Stack Tab5', 'ESP32-P4', 'Spotify Web API', 'synced lyrics', 'LRCLIB'],
   },
   hero: {
-    alt: 'De Tab5 op een witte standaard, met één woord van een songtekst dat het hele scherm vult, en ervoor een raster met de zeven stijlen',
+    alt: 'De titel Tab5 Spotify en een raster met de zeven stijlen, naast de Tab5 op een witte standaard met één woord van een songtekst dat het hele scherm vult',
     back: 'Terug naar projecten',
     tag: 'Stageproject',
     title: <>Tab5 <em>Spotify</em></>,
