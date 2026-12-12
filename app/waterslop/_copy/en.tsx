@@ -271,13 +271,27 @@ const en = {
     },
   },
 
+  /** the try-it row after the film: DrumNet in the visitor's browser, framed from
+      cdn.chiambucket.com/drumnet, whose own words are English only */
+  tryIt: {
+    page: 'Try DrumNet',
+    eyebrow: 'Try it', title: 'Read a meter yourself',
+    body: (
+      <>
+        <p>This is the same DrumNet V10 that runs on the ESP32-S3, together with WindowNet, so you can try it on your own water meter or on one of three samples. It finds the digit window, cuts out each drum and reads it with the three readers from the film, and you can watch each step as it happens.</p>
+        <p className="ws-note">DrumNet was trained mostly on nine meter designs, so it reads those best and is less sure of a meter it has never seen, and when it cannot tell where the drums are, it asks you to drag a frame across them.</p>
+      </>
+    ),
+    frameTitle: 'DrumNet reading a meter photo in your browser',
+  },
+
   configking: {
     title: 'ConfigKing',
     skipToSim: 'Skip to the simulator',
     intro: {
       eyebrow: 'Setup and configuration', title: 'The same reading, on the setup tool',
       /** the body around the Skip to the simulator button */
-      before: <p>That reading, 0092.07, and the frame it came from are what ConfigKing shows when it asks a reader to Read. ConfigKing is the firmware I wrote for an M5Stack Cardputer, and it finds readers nearby over BLE and ESP-NOW, sets up new ones step by step and reconfigures the rest.</p>,
+      before: <p>The film’s reading, 0092.07, and the frame it came from are what ConfigKing shows when it asks a reader to Read. ConfigKing is the firmware I wrote for an M5Stack Cardputer, and it finds readers nearby over BLE and ESP-NOW, sets up new ones step by step and reconfigures the rest.</p>,
       after: <p className="ws-note">DrumNet and the firmware are flashed onto Prototype V2 with the LoRa device address set at the same time, and because the readers are mostly asleep, you press the boot button to wake one up so it can be found. The screen here is a working copy of the real firmware&rsquo;s screens, drawn from its source code on a photo of the Cardputer.</p>,
     },
     /** what the chip beside a pressed key says it does */

@@ -258,12 +258,24 @@ const de: WaterslopCopy = {
     },
   },
 
+  tryIt: {
+    page: 'DrumNet ausprobieren',
+    eyebrow: 'Ausprobieren', title: 'Lies selbst einen Zähler ab',
+    body: (
+      <>
+        <p>Das ist dasselbe DrumNet V10, das auf dem ESP32-S3 läuft, zusammen mit WindowNet, sodass du es an deinem eigenen Wasserzähler oder an einem der drei Beispiele ausprobieren kannst. Es findet das Ziffernfenster, schneidet jede Rolle aus und liest sie mit den drei Lesern aus dem Film, und du kannst jeden Schritt mitverfolgen.</p>
+        <p className="ws-note">DrumNet wurde vor allem mit neun Zählermodellen trainiert, liest diese also am besten und ist bei einem Zähler, den es nie gesehen hat, unsicherer. Wenn es nicht erkennt, wo die Rollen sind, bittet es dich, einen Rahmen darüber zu ziehen.</p>
+      </>
+    ),
+    frameTitle: 'DrumNet liest ein Zählerfoto in deinem Browser',
+  },
+
   configking: {
     title: 'ConfigKing',
     skipToSim: 'Zum Simulator',
     intro: {
       eyebrow: 'Einrichtung und Konfiguration', title: 'Derselbe Zählerstand im Setup-Tool',
-      before: <p>Dieser Zählerstand, 0092.07, und das Bild, aus dem er stammt, sind genau das, was ConfigKing anzeigt, wenn es einen Leser mit Read ablesen lässt. ConfigKing ist die Firmware, die ich für einen M5Stack Cardputer geschrieben habe. Es findet Leser in der Nähe über BLE und ESP-NOW, richtet neue Schritt für Schritt ein und konfiguriert die übrigen neu.</p>,
+      before: <p>Der Zählerstand aus dem Film, 0092.07, und das Bild, aus dem er stammt, sind genau das, was ConfigKing anzeigt, wenn es einen Leser mit Read ablesen lässt. ConfigKing ist die Firmware, die ich für einen M5Stack Cardputer geschrieben habe. Es findet Leser in der Nähe über BLE und ESP-NOW, richtet neue Schritt für Schritt ein und konfiguriert die übrigen neu.</p>,
       after: <p className="ws-note">DrumNet und die Firmware werden auf Prototyp V2 geflasht, und dabei wird gleich die LoRa-Geräteadresse gesetzt. Weil die Leser die meiste Zeit schlafen, drückst du den Boot-Knopf, um einen aufzuwecken, damit er gefunden werden kann. Der Bildschirm hier ist eine funktionierende Kopie der Bildschirme der echten Firmware, aus ihrem Quellcode auf ein Foto des Cardputers gezeichnet.</p>,
     },
     press: { connect: 'koppeln', save: 'sichern', next: 'weiter', finish: 'fertig', continue: 'weiter' },

@@ -4,6 +4,7 @@ import WaterslopChapter, { WaterslopChapterStyle } from './WaterslopChapter';
 import { Cover, Page, type Frame } from './Story';
 import { words } from './words';
 import DrumNetStory from './DrumNetWalk';
+import DrumNetTry from './DrumNetTry';
 import FirmwareChapter from './ReadCycle';
 import CameraChapter from './FocusLab';
 import ConfigKingChapter from './ConfigKingStory';
@@ -217,12 +218,14 @@ export default async function WaterslopArticle({ lang }: { lang: Lang }) {
 
       {/* One flow, no covers between: the 3D board and enclosure, which ends by
           pointing the reader at the meter and taking a photo; DrumNet reading that
-          photo; then ConfigKing showing the same reading on the setup tool. */}
+          photo, then a row where visitors read their own meter with it; then
+          ConfigKing showing the film's reading on the setup tool. */}
       <section id="v2" className="ws-pcb" aria-label={c.pcb.aria}>
         <WaterslopChapter labels={{ dash: fill(c.ui.chapterDash, { n: NUM.v2 }), colon: fill(c.pcb.chapterColon, { n: NUM.v2 }), name: c.pcb.name }} />
         <WaterslopChapterStyle />
       </section>
       <DrumNetStory chapter={NUM.drumnet} t={c.film} />
+      <Page id="drumnet-try" title={c.tryIt.page} rows={[{ id: 'dn-try', cls: 'dn-try', ...words(c.tryIt), visual: <DrumNetTry title={c.tryIt.frameTitle} /> }]} />
       <ConfigKingChapter chapter={NUM.configking} t={c.configking} />
 
       <Cover id="metersim" chapter={NUM.metersim} title={cv.metersim.title} lines={cv.metersim.lines} contents={toc(cv.metersim.contents, ['#ms-rig', '#ms-control', '#ms-designs', '#ms-halfroll', '#ms-effects', '#ms-eval'])}

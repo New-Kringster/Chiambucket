@@ -258,12 +258,24 @@ const es: WaterslopCopy = {
     },
   },
 
+  tryIt: {
+    page: 'Prueba DrumNet',
+    eyebrow: 'Pruébalo', title: 'Lee un contador tú mismo',
+    body: (
+      <>
+        <p>Es el mismo DrumNet V10 que funciona en el ESP32-S3, junto con WindowNet, así que puedes probarlo con tu propio contador de agua o con una de las tres muestras. Encuentra la ventana de los dígitos, recorta cada tambor y lo lee con los tres lectores de la película, y puedes ver cada paso mientras ocurre.</p>
+        <p className="ws-note">DrumNet aprendió sobre todo con nueve modelos de contador, así que esos son los que mejor lee, y está menos seguro con un contador que nunca ha visto. Cuando no sabe dónde están los tambores, te pide que arrastres un recuadro sobre ellos.</p>
+      </>
+    ),
+    frameTitle: 'DrumNet leyendo la foto de un contador en tu navegador',
+  },
+
   configking: {
     title: 'ConfigKing',
     skipToSim: 'Ir al simulador',
     intro: {
       eyebrow: 'Instalación y configuración', title: 'La misma lectura, en el configurador',
-      before: <p>Esa lectura, 0092.07, y el cuadro del que salió son lo que muestra ConfigKing cuando le pide una lectura a un lector con Read. ConfigKing es el firmware que escribí para un M5Stack Cardputer, y encuentra lectores cercanos por BLE y ESP-NOW, configura los nuevos paso a paso y reconfigura los demás.</p>,
+      before: <p>La lectura de la película, 0092.07, y el cuadro del que salió son lo que muestra ConfigKing cuando le pide una lectura a un lector con Read. ConfigKing es el firmware que escribí para un M5Stack Cardputer, y encuentra lectores cercanos por BLE y ESP-NOW, configura los nuevos paso a paso y reconfigura los demás.</p>,
       after: <p className="ws-note">DrumNet y el firmware se graban en el Prototipo V2 a la vez que se fija la dirección de dispositivo LoRa, y como los lectores pasan casi todo el tiempo dormidos, pulsas el botón BOOT para despertar uno y que se pueda encontrar. La pantalla de aquí es una copia funcional de las pantallas del firmware real, dibujada a partir de su código fuente sobre una foto del Cardputer.</p>,
     },
     press: { connect: 'conectar', save: 'guardar', next: 'avanzar', finish: 'terminar', continue: 'continuar' },

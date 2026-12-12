@@ -256,12 +256,24 @@ const ja: WaterslopCopy = {
     },
   },
 
+  tryIt: {
+    page: 'DrumNet を試す',
+    eyebrow: 'やってみよう', title: '自分でメーターを読む',
+    body: (
+      <>
+        <p>これは ESP32-S3 で動いているのと同じ DrumNet V10 と WindowNet なので、自分の水道メーターでも、3 つのサンプルのどれかでも試せます。数字の窓を見つけ、ドラムを 1 つずつ切り出し、フィルムに出てきた 3 つのリーダーで読むまでを、一歩ずつ見ることができます。</p>
+        <p className="ws-note">DrumNet は主に 9 種類のメーターで学習しているので、それらがいちばん得意で、見たことのないメーターにはあまり自信が持てません。ドラムの場所がわからないときは、ドラムを囲むように枠をドラッグしてもらいます。</p>
+      </>
+    ),
+    frameTitle: 'ブラウザの中でメーターの写真を読む DrumNet',
+  },
+
   configking: {
     title: 'ConfigKing',
     skipToSim: 'シミュレーターへ',
     intro: {
       eyebrow: 'セットアップと設定', title: '同じ読み取りを、セットアップツールで',
-      before: <p>その読み取り値 0092.07 と、それが出てきたフレームは、ConfigKing がリーダーに Read を頼んだときに表示するものです。ConfigKing は僕が M5Stack Cardputer 用に書いたファームウェアで、BLE と ESP-NOW で近くのリーダーを見つけ、新しいリーダーは一歩ずつセットアップし、ほかのリーダーは設定し直します。</p>,
+      before: <p>フィルムの読み取り値 0092.07 と、それが出てきたフレームは、ConfigKing がリーダーに Read を頼んだときに表示するものです。ConfigKing は僕が M5Stack Cardputer 用に書いたファームウェアで、BLE と ESP-NOW で近くのリーダーを見つけ、新しいリーダーは一歩ずつセットアップし、ほかのリーダーは設定し直します。</p>,
       after: <p className="ws-note">DrumNet とファームウェアは、LoRa のデバイスアドレスを設定するのと同時に試作機 V2 に書き込みます。リーダーはほとんど寝ているので、見つけてもらうにはブートボタンを押して起こします。ここの画面は本物のファームウェアの画面をそのまま動くように再現したもので、ソースコードをもとに Cardputer の写真の上に描いています。</p>,
     },
     press: { connect: '接続', save: '保存', next: '次へ', finish: '完了', continue: '続ける' },

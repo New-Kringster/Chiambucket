@@ -52,6 +52,10 @@
 .ws-row.wide.copy-first { display: flex; flex-direction: column-reverse; }
 .ws-row.wide.copy-first .ws-copy { margin-bottom: 4svh; }
 .ws-row.wide.copy-first .ws-visual { margin-bottom: 0; }
+/* the DrumNet try-it row (DrumNetTry.tsx): the framed page is a card up to 620 px
+   wide on a transparent ground, and the frame takes the column's full width */
+.ws-row.dn-try .ws-pic { display: block; width: 100%; }
+.ws-dn-try { display: block; width: 100%; height: 760px; border: 0; background: transparent; color-scheme: dark; }
 
 /* ── Story frames: stacked in the pinned stage, only the active one visible ── */
 .ws-frame { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.42s ease, visibility 0s linear 0.42s; }

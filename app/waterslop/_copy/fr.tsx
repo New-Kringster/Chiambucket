@@ -258,12 +258,24 @@ const fr: WaterslopCopy = {
     },
   },
 
+  tryIt: {
+    page: 'Essayer DrumNet',
+    eyebrow: 'Essaie', title: 'Lis un compteur toi-même',
+    body: (
+      <>
+        <p>C’est le même DrumNet V10 qui tourne sur l’ESP32-S3, avec WindowNet, donc tu peux l’essayer sur ton propre compteur d’eau ou sur l’un des trois exemples. Il trouve la fenêtre des chiffres, découpe chaque tambour et le lit avec les trois lecteurs du film, et tu vois chaque étape se dérouler.</p>
+        <p className="ws-note">DrumNet a surtout appris sur neuf modèles de compteurs, donc c’est eux qu’il lit le mieux, et il est moins sûr de lui face à un compteur qu’il n’a jamais vu. Quand il ne sait pas où sont les tambours, il te demande de tracer un cadre dessus.</p>
+      </>
+    ),
+    frameTitle: 'DrumNet qui lit une photo de compteur dans ton navigateur',
+  },
+
   configking: {
     title: 'ConfigKing',
     skipToSim: 'Aller au simulateur',
     intro: {
       eyebrow: 'Installation et configuration', title: 'Le même relevé, sur l’outil de configuration',
-      before: <p>Ce relevé, 0092.07, et l’image dont il vient, c’est ce qu’affiche ConfigKing quand il demande Read à un lecteur. ConfigKing est le firmware que j’ai écrit pour un M5Stack Cardputer : il trouve les lecteurs à proximité en BLE et en ESP-NOW, configure les nouveaux étape par étape et reconfigure les autres.</p>,
+      before: <p>Le relevé du film, 0092.07, et l’image dont il vient, c’est ce qu’affiche ConfigKing quand il demande Read à un lecteur. ConfigKing est le firmware que j’ai écrit pour un M5Stack Cardputer : il trouve les lecteurs à proximité en BLE et en ESP-NOW, configure les nouveaux étape par étape et reconfigure les autres.</p>,
       after: <p className="ws-note">DrumNet et le firmware sont flashés sur le Prototype V2, avec l’adresse LoRa de l’appareil réglée en même temps, et comme les lecteurs dorment la plupart du temps, il faut appuyer sur le bouton boot pour en réveiller un et qu’on puisse le trouver. L’écran ici est une copie fonctionnelle des écrans du vrai firmware, dessinée à partir de son code source sur une photo du Cardputer.</p>,
     },
     press: { connect: 'connecter', save: 'sauver', next: 'suivant', finish: 'terminer', continue: 'continuer' },

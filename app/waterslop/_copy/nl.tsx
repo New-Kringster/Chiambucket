@@ -258,12 +258,24 @@ const nl: WaterslopCopy = {
     },
   },
 
+  tryIt: {
+    page: 'Probeer DrumNet',
+    eyebrow: 'Probeer het', title: 'Lees zelf een meter af',
+    body: (
+      <>
+        <p>Dit is dezelfde DrumNet V10 die op de ESP32-S3 draait, samen met WindowNet, dus je kunt het proberen op je eigen watermeter of op een van de drie voorbeelden. Het vindt het cijfervenster, knipt elke rol uit en leest die met de drie lezers uit de film, en je ziet elke stap gebeuren.</p>
+        <p className="ws-note">DrumNet is vooral getraind op negen soorten meters, dus die leest het het best en bij een meter die het nooit heeft gezien is het minder zeker. Als het niet weet waar de rollen zitten, vraagt het je er een kader overheen te slepen.</p>
+      </>
+    ),
+    frameTitle: 'DrumNet dat een meterfoto leest in je browser',
+  },
+
   configking: {
     title: 'ConfigKing',
     skipToSim: 'Naar de simulator',
     intro: {
       eyebrow: 'Installatie en configuratie', title: 'Dezelfde meting, op de installatietool',
-      before: <p>Die meting, 0092.07, en het beeld waar ze uit kwam, zijn wat ConfigKing laat zien als het een lezer om een Read vraagt. ConfigKing is de firmware die ik voor een M5Stack Cardputer schreef. Het vindt lezers in de buurt via BLE en ESP-NOW, zet nieuwe stap voor stap op en configureert de rest opnieuw.</p>,
+      before: <p>De meting uit de film, 0092.07, en het beeld waar ze uit kwam, zijn wat ConfigKing laat zien als het een lezer om een Read vraagt. ConfigKing is de firmware die ik voor een M5Stack Cardputer schreef. Het vindt lezers in de buurt via BLE en ESP-NOW, zet nieuwe stap voor stap op en configureert de rest opnieuw.</p>,
       after: <p className="ws-note">DrumNet en de firmware worden op Prototype V2 geflasht, en meteen wordt ook het LoRa-apparaatadres ingesteld. Omdat de lezers bijna altijd slapen, druk je op de bootknop om er een wakker te maken, zodat hij gevonden kan worden. Het scherm hier is een werkende kopie van de schermen van de echte firmware, getekend vanuit de broncode op een foto van de Cardputer.</p>,
     },
     press: { connect: 'verbinden', save: 'opslaan', next: 'volgende', finish: 'klaar', continue: 'verder' },

@@ -256,12 +256,24 @@ const zh: WaterslopCopy = {
     },
   },
 
+  tryIt: {
+    page: '试用 DrumNet',
+    eyebrow: '试试看', title: '自己读一块水表',
+    body: (
+      <>
+        <p>这就是在 ESP32-S3 上运行的那个 DrumNet V10，连同 WindowNet 一起，你可以拿自己的水表来试，也可以用三个示例中的一个。它会找到数字窗口，把每个字轮切出来，再用影片里的三个读取器来读，每一步你都能看着它发生。</p>
+        <p className="ws-note">DrumNet 主要是用九种水表训练的，所以读这几种最准，遇到没见过的水表就没那么有把握；如果它分不清字轮在哪里，会请你拖一个框把它们框起来。</p>
+      </>
+    ),
+    frameTitle: 'DrumNet 在你的浏览器里读水表照片',
+  },
+
   configking: {
     title: 'ConfigKing',
     skipToSim: '跳到模拟器',
     intro: {
       eyebrow: '设置与配置', title: '同一个读数，出现在设置工具上',
-      before: <p>ConfigKing 让读数器执行 Read 时，显示的就是这个读数 0092.07，还有它来自的那一帧画面。ConfigKing 是我为 M5Stack Cardputer 写的固件，它通过 BLE 和 ESP-NOW 找到附近的读数器，一步步设置新的读数器，也能重新配置已有的。</p>,
+      before: <p>ConfigKing 让读数器执行 Read 时，显示的就是影片里的那个读数 0092.07，还有它来自的那一帧画面。ConfigKing 是我为 M5Stack Cardputer 写的固件，它通过 BLE 和 ESP-NOW 找到附近的读数器，一步步设置新的读数器，也能重新配置已有的。</p>,
       after: <p className="ws-note">DrumNet 和固件会一起烧录进 Prototype V2，同时设好 LoRa 设备地址。因为读数器大部分时间都在睡眠，你要按一下 boot 按钮把它唤醒，它才能被找到。这里的屏幕是真实固件界面的可用复刻，是根据它的源代码画在一张 Cardputer 照片上的。</p>,
     },
     press: { connect: '连接', save: '保存', next: '下一步', finish: '完成', continue: '继续' },
