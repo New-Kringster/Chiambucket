@@ -234,11 +234,11 @@ const nl: HomelabCopy = {
 
   tubs: {
     title: 'Shebang Tubs',
-    lead: 'Ik heb Tubs gebouwd om een app samen met de database en bestanden naar een andere server te verplaatsen.',
+    lead: 'Laat je niet meer tegenhouden. Bouw snel en zet je app nog sneller online. Het mooiste? Je host hem zelf en hij blijft van jou.',
     status: 'Shebang Tubs is nog in ontwikkeling. Binnenkort is er een eerste preview beschikbaar.',
     body: [
-      'Elke app staat in een map die ik een tub noem. Ik kan de app vanuit GitHub uitrollen, het verkeer op het dashboard volgen en een snapshot terugzetten als een update misgaat.',
-      'Ik werk aan drie sjablonen voor de opdrachtregel. Het eerste maakt een statische site, het tweede slaat ingevulde formulieren op en het derde zet een app met Postgres op.',
+      'Tubs is een PaaS die je zelf kunt hosten voor je agents. Het platform is ontworpen om je verzoek van begin tot eind met één prompt uit te voeren. Van je idee naar een link die je met iedereen kunt delen, op je eigen domein en gehost op je eigen machines. Jij geeft één prompt en de agent regelt de rest, inclusief authenticatie en infrastructuur. Ondersteuning voor meerdere nodes is ingebouwd.',
+      'Geef je je agents liever niet de controle? Dan is dit project waarschijnlijk niets voor jou. Ben je nieuwsgierig, probeer het dan eens en steun het project door bij te dragen ❤️',
     ],
     source: 'Bekijk op GitHub',
     feed: 'Voer de vissen rond Tubbie',

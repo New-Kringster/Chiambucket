@@ -248,11 +248,11 @@ const en = {
 
   tubs: {
     title: 'Shebang Tubs',
-    lead: 'I built Tubs so I could move an app to another server and take its database and files with it.',
+    lead: 'Stop getting blocked, Build fast and ship even faster.  Best of all? Host it, own it.',
     status: 'Shebang Tubs is still in development. An early preview will be available soon.',
     body: [
-      'Each app lives in a folder called a tub. I can deploy it from GitHub, watch traffic in the dashboard and restore a snapshot if an update goes wrong.',
-      'I’m working on three starters for the command line. One creates a static site, one saves form submissions and one sets up an app with Postgres.',
+      'Tubs is a PaaS service you can host yourself for your agents. Optimized to complete you request in just 1 prompt End-to-End(e2e). From your idea to a link you can share to anyone on your own domain and hosted on your machines. All from 1 prompt, the agent handles the rest, including auth and infra. And first party support for multi node setups.',
+      'If you are uncomfortable with giving your agents control, this project will be a hard pass for you. But if you are interested, please give it a try, support the project by contributing ❤️',
     ],
     source: 'View on GitHub',
     feed: 'Feed the fish around Tubbie',
