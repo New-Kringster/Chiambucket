@@ -40,6 +40,14 @@ test('homelab tour', async t => {
         'Hand your agent an idea, and it returns with a link ready to share with the world.');
       assert.match(await page.locator('.hx-tubs-p').last().textContent(), /support the project by contributing ❤️$/);
       assert.match(await page.locator('.hx-tubs-status').textContent(), /still in development. An early preview will be available soon/);
+      const source = page.locator('#tubs').getByRole('link', { name: 'View on GitHub' });
+      assert.ok(await source.isDisabled());
+      assert.equal(await source.getAttribute('href'), null);
+      assert.equal(await source.evaluate(el => el.tabIndex), -1);
+      assert.equal(await source.evaluate(el => getComputedStyle(el).color), 'rgb(133, 133, 133)');
+      const before = page.url();
+      await source.click({ force: true });
+      assert.equal(page.url(), before);
       const sea = page.locator('.hx-sea');
       await sea.scrollIntoViewIfNeeded();
       await page.waitForFunction(() => document.querySelector('.hx-sea canvas').width > 300);
