@@ -4,11 +4,10 @@ import type { HomelabCopy } from './en';
 const fr: HomelabCopy = {
   meta: {
     title: 'Homelab | Braven Chiam',
-    description:
-      'Mon cloud maison est géré par des agents IA sur braven-agents, un serveur qui pilote les autres machines, le réseau UniFi et des plateformes externes comme Cloudflare. Cette page montre comment tout se relie, les machines, les services et leur état en direct.',
+    description: 'Je garde mes photos et mes sauvegardes sur un serveur dans ma chambre. Pour entraîner un réseau de neurones à lire des compteurs d’eau, j’ai utilisé un PC portable de jeu.',
   },
   jsonLd: {
-    headline: 'Un cloud maison géré par des agents IA',
+    headline: 'Homelab | Braven Chiam',
     about: ['Auto-hébergement', 'Agents IA', 'Automatisation de l’infrastructure', 'Docker', 'Unraid', 'UniFi', 'Cloudflare'],
   },
 
@@ -16,15 +15,13 @@ const fr: HomelabCopy = {
   close: 'Fermer',
 
   hero: {
-    tag: 'Infrastructure',
-    title: 'HomeLab, agents d’abord',
-    sub: 'Ici, chaque machine, chaque réseau et chaque service est géré par des agents IA sur un seul serveur.',
-    scroll: 'Défiler',
+    title: 'Homelab',
+    sub: 'Je garde mes photos et mes sauvegardes sur un serveur dans ma chambre. Pour entraîner un réseau de neurones à lire des compteurs d’eau, j’ai utilisé un PC portable de jeu.',
   },
 
   core: {
-    title: 'Tout passe par braven-agents',
-    lead: 'braven-agents détient les clés de tous les autres systèmes, et les agents qui tournent dessus atteignent chacun via sa propre API ou en SSH, donc la plupart des changements se font à partir d’un prompt, sans que je touche à rien.',
+    title: 'Plan du système',
+    lead: 'Mes agents de programmation tournent sur braven-agents. Ils utilisent SSH et des API pour gérer les conteneurs, vérifier les disques et configurer mon réseau.',
     hint: 'Choisis un système pour voir ce que les agents y font.',
     mapLabel: 'Comment braven-agents se connecte à tous les autres systèmes',
     coreTag: 'Le cœur',
@@ -60,11 +57,8 @@ const fr: HomelabCopy = {
   },
 
   prompt: {
-    tag: 'Un prompt',
-    title: 'D’un prompt à une appli qui tourne',
-    lead: 'Quand je demande quelque chose de nouveau, les agents passent tout seuls par chaque système concerné.',
-    stepOf: 'Étape {n} sur {total}',
-    done: 'En ligne sur notes.chiambucket.com',
+    title: 'Déployer une appli de notes',
+    lead: 'Voici comment je mets une appli Docker en ligne avec un agent, du premier test à la création de l’enregistrement DNS.',
     requestLabel: 'La demande',
     request: 'Mets ma nouvelle appli de notes en ligne sur notes.chiambucket.com.',
     steps: [
@@ -75,22 +69,22 @@ const fr: HomelabCopy = {
       { at: 'UniFi', t: 'Si l’appli a besoin d’un port ou d’une règle de pare-feu, il l’ajoute sur le routeur.' },
       { at: 'braven-agents', t: 'Il ouvre l’adresse pour vérifier que l’appli répond, puis m’envoie le lien.' },
     ],
-    ownTitle: 'Sans rien demander',
-    own: 'Un bilan de santé tourne chaque jour et répare tout seul ce qu’il peut, donc il redémarre les conteneurs, les services et les machines virtuelles qui se sont arrêtés et remonte les disques qui ont décroché.',
-    waitTitle: 'Ce qui m’attend encore',
-    wait: 'Supprimer des données, toucher à l’array de stockage et redémarrer les machines demandent toujours mon accord, et les outils demandent avant toute action destructrice.',
+    ownTitle: 'Contrôle quotidien',
+    own: 'Le contrôle quotidien peut redémarrer les conteneurs et machines virtuelles arrêtés ou remonter un disque.',
+    waitTitle: 'Mon accord',
+    wait: 'Je valide les demandes de suppression de données, de modification de la grappe de disques ou de redémarrage des machines.',
   },
 
   machines: {
-    tag: 'Matériel',
+    tag: 'La baie',
     title: 'Les machines',
     photoAlt: 'Photo de {name}',
-    lead: 'Cinq machines tournent, et une sixième est encore en projet.',
+    lead: 'Les caractéristiques correspondent au montage en photo. Je prévois une sixième machine pour Proxmox.',
     planned: 'Prévu',
     items: {
       agents: {
         name: 'braven-agents', role: 'Le cœur',
-        blurb: 'C’est la machine la plus puissante ici, et elle tourne sous Ubuntu en bare metal pour que les agents l’aient entièrement pour eux.',
+        blurb: 'J’utilise cet environnement Ubuntu pour Claude Code, Codex et les tâches planifiées. C’est là que je commence la plupart de mes interventions.',
         specs: [
           { k: 'OS', v: 'Ubuntu' },
           { k: 'CPU', v: 'Ryzen 9 5950X, 16 cœurs' },
@@ -156,7 +150,7 @@ const fr: HomelabCopy = {
 
   stack: {
     tag: 'Logiciel',
-    title: 'Ce qu’il héberge',
+    title: 'Services auto-hébergés',
     lead: 'NewMain fait tourner ces services pour moi et mes projets. Choisis-en un pour voir ce qu’il fait.',
     filterLabel: 'Filtrer les services',
     categories: {
@@ -238,13 +232,12 @@ const fr: HomelabCopy = {
   },
 
   tubs: {
-    tag: 'Ce que je construis',
     title: 'Shebang Tubs',
     status: 'Tout début, en dev',
-    lead: 'Shebang Tubs est un projet et un framework que je construis pour que n’importe qui puisse créer et auto-héberger ses propres applis avec des agents.',
+    lead: 'Je développe Shebang Tubs pour déplacer facilement une appli auto-hébergée d’une machine à une autre.',
     body: [
-      'Chaque appli est un tub, un dossier avec un simple fichier Compose et sa propre base de données, ses fichiers et ses secrets, pour qu’un agent puisse la construire, la lancer et la déplacer vers une autre machine en un seul zip, données comprises.',
-      'Un tableau de bord déploie, démarre et arrête les tubs, et en publier un lui donne une adresse web via Cloudflare Tunnel, sans redirection de port ni reverse proxy. Les agents reçoivent une clé API, donc ils peuvent tout faire eux-mêmes.',
+      'Chaque appli a son dossier avec son fichier Compose, sa base de données, ses fichiers et ses secrets. Je peux l’exporter en ZIP et la lancer sur un autre hôte Docker.',
+      'Je démarre et arrête les applis dans le tableau de bord. Cloudflare Tunnel fournit une adresse web à chaque appli publiée. Les agents accèdent aux mêmes commandes via une API.',
     ],
     diagram: {
       label: 'Ce que contient un tub et où il va',
@@ -257,8 +250,9 @@ const fr: HomelabCopy = {
   },
 
   cta: {
-    title: 'Où tout ça mène',
-    sub: 'Le but est un cloud perso qui prend soin de lui-même et peut construire et faire tourner n’importe quoi à partir d’un seul prompt. La plupart des pièces sont déjà en place, et la prochaine est le nouveau serveur Proxmox.',
+    drum: 'Découvrir DrumNet',
+    title: 'Lire les compteurs d’eau',
+    sub: 'J’ai entraîné DrumNet sur la RTX 3080 de mon Razer Blade 15. Suis le parcours d’une photo dans le modèle pour voir comment il lit chaque chiffre.',
     projects: 'Voir mes projets',
     contact: 'Me contacter',
   },

@@ -1,0 +1,37 @@
+// With Playwright and Chromium installed, run against a local Next server:
+// node --test scripts/check-homelab.cjs  (set BASE_URL for a different port)
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+
+test('homelab tour', async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  t.after(() => browser.close());
+  for (const width of [390, 1440]) {
+    await t.test(`${width}px`, async () => {
+      const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: 'reduce' });
+      await page.route('**/api/homelab-status', route =>
+        route.fulfill({ json: { services: { 'photos.chiambucket.com': 'up' } } }));
+      await page.goto(new URL('/homelab', process.env.BASE_URL || 'http://localhost:3000').href);
+
+      for (const part of await page.locator('.hx-part').all()) {
+        await part.click();
+        assert.equal(await page.locator('.hx-machine h3').textContent(), await part.textContent());
+      }
+      await page.locator('.hx-sys').first().click();
+      assert.match(await page.locator('.hx-net-card').innerText(), /NewMain/);
+
+      const services = page.locator('.hx-tile');
+      const total = await services.count();
+      await page.getByRole('button', { name: 'Files', exact: true }).click();
+      assert.ok(await services.count() < total);
+      await services.filter({ hasText: 'Lychee' }).click();
+      await page.locator('.hx-modal .hx-up').waitFor();
+      await page.keyboard.press('Escape');
+      await page.locator('.hx-modal').waitFor({ state: 'hidden' });
+      await page.getByRole('button', { name: 'All', exact: true }).click();
+      assert.equal(await services.count(), total);
+      await page.close();
+    });
+  }
+});

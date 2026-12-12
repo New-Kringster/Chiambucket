@@ -12,11 +12,10 @@ const byId = <T,>() => <K extends string>(o: Record<K, T>) => o;
 const en = {
   meta: {
     title: 'Homelab | Braven Chiam',
-    description:
-      'My home cloud is run by AI agents on braven-agents, a server that controls the other machines, the UniFi network and outside platforms like Cloudflare. This page covers how it all connects, the machines, the services and their live status.',
+    description: 'I keep my photos and backups on a server in my room. When I needed to train a neural network to read water meters, I put a gaming laptop to work.',
   },
   jsonLd: {
-    headline: 'A home cloud run by AI agents',
+    headline: 'Homelab | Braven Chiam',
     about: ['Self-hosting', 'AI agents', 'Infrastructure automation', 'Docker', 'Unraid', 'UniFi', 'Cloudflare'],
   },
 
@@ -25,17 +24,14 @@ const en = {
   close: 'Close',
 
   hero: {
-    tag: 'Infrastructure',
-    title: 'Agentic first HomeLab',
-    /** the line under the title, after the gold trace */
-    sub: 'Every machine, network and service here is run by AI agents on one server.',
-    scroll: 'Scroll',
+    title: 'Homelab',
+    sub: 'I keep my photos and backups on a server in my room. When I needed to train a neural network to read water meters, I put a gaming laptop to work.',
   },
 
   /* the control map: braven-agents in the middle, every system it reaches around it */
   core: {
-    title: 'Everything goes through braven-agents',
-    lead: 'braven-agents holds the keys to every other system, and the agents on it reach each one through its own API or over SSH, so most changes happen from a prompt without me touching anything.',
+    title: 'System map',
+    lead: 'I run coding agents on braven-agents. They use SSH and APIs to manage containers, check disks and configure my network.',
     hint: 'Select a system to see what the agents do there.',
     mapLabel: 'How braven-agents connects to every other system',
     coreTag: 'The core',
@@ -72,12 +68,8 @@ const en = {
 
   /* one request followed through every system it touches */
   prompt: {
-    tag: 'One prompt',
-    title: 'From one prompt to a running app',
-    lead: 'When I ask for something new, the agents work through every system it touches by themselves.',
-    /** {n} and {total} are step numbers */
-    stepOf: 'Step {n} of {total}',
-    done: 'Live at notes.chiambucket.com',
+    title: 'Deploying a notes app',
+    lead: 'Here’s an example of how I use an agent to put a Docker app online, from the first test to the DNS record.',
     requestLabel: 'The request',
     request: 'Put my new notes app online at notes.chiambucket.com.',
     steps: [
@@ -88,23 +80,23 @@ const en = {
       { at: 'UniFi', t: 'If the app needs a port or a firewall rule, it adds that on the router.' },
       { at: 'braven-agents', t: 'It opens the address to check that the app answers, then sends me the link.' },
     ],
-    ownTitle: 'Without being asked',
-    own: 'A health check runs every day and fixes what it can on its own, so it restarts containers, services and virtual machines that have stopped and remounts drives that have dropped.',
-    waitTitle: 'What still waits for me',
-    wait: 'Deleting data, working on the storage array and rebooting machines still need my approval, and the tools ask before anything destructive.',
+    ownTitle: 'Daily checks',
+    own: 'A daily check can restart stopped containers and virtual machines or remount a drive.',
+    waitTitle: 'My approval',
+    wait: 'I review requests to delete data, change the storage array or reboot a machine.',
   },
 
   machines: {
-    tag: 'Hardware',
+    tag: 'The rack',
     title: 'The machines',
     /** alt text for each machine's photo */
     photoAlt: 'The {name}',
-    lead: 'Five machines are running, and a sixth is still being planned.',
+    lead: 'These are the specs for the build pictured here. I’m planning a sixth machine for Proxmox.',
     planned: 'Planned',
     items: byId<MachineText>()({
       agents: {
         name: 'braven-agents', role: 'The core',
-        blurb: 'This is the most powerful machine here, and it runs Ubuntu on bare metal so the agents have all of it to themselves.',
+        blurb: 'I use this Ubuntu environment to run Claude Code, Codex and scheduled jobs. It’s where I start most of my work on the lab.',
         specs: [
           { k: 'OS', v: 'Ubuntu' },
           { k: 'CPU', v: 'Ryzen 9 5950X, 16 cores' },
@@ -170,7 +162,7 @@ const en = {
 
   stack: {
     tag: 'Software',
-    title: 'What it hosts',
+    title: 'Self-hosted services',
     lead: 'NewMain runs these services for me and my projects. Select one to see what it does.',
     filterLabel: 'Filter services',
     /** filter buttons; every key but `all` is a service category in data.ts */
@@ -254,13 +246,12 @@ const en = {
   }),
 
   tubs: {
-    tag: 'What I am building',
     title: 'Shebang Tubs',
     status: 'Early, in development',
-    lead: 'Shebang Tubs is a project and framework I am building so that anyone can build and self-host their own apps with agents.',
+    lead: 'I’m building Shebang Tubs to make it easier to move a self-hosted app between machines.',
     body: [
-      'Each app is a tub, one folder with a plain Compose file and its own database, files and secrets, so an agent can build it, run it and move it to another machine as one zip with its data intact.',
-      'A dashboard deploys, starts and stops the tubs, and publishing one gives it a web address through Cloudflare Tunnel with no port forward or reverse proxy. Agents get an API key, so they can do all of this themselves.',
+      'Each app lives in a folder with its Compose file, database, files and secrets. I can export the whole folder as a zip and run it on another Docker host.',
+      'I use the dashboard to start and stop apps. Cloudflare Tunnel gives each published app a web address. Agents can use the same controls through an API.',
     ],
     /** the small diagram of one tub */
     diagram: {
@@ -274,8 +265,9 @@ const en = {
   },
 
   cta: {
-    title: 'Where this is going',
-    sub: 'The goal is a personal cloud that looks after itself and can build and run anything from a single prompt. Most of the pieces are in place now, and the next one is the new Proxmox server.',
+    drum: 'Explore DrumNet',
+    title: 'Reading water meters',
+    sub: 'I trained DrumNet on the RTX 3080 in my Razer Blade 15. You can follow a photo through the model and see how it reads each digit.',
     projects: 'See my projects',
     contact: 'Contact me',
   },

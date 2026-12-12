@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import './homelab.css';
-import { SERVICES, type Service } from './data';
+import { CATEGORIES, MACHINES, SERVICES, type Category, type MachineId, type Service } from './data';
 import Constellation from './Constellation';
 import Run from './Run';
 import Fleet from './Fleet';
@@ -12,23 +12,6 @@ import type { HomelabCopy } from './_copy/en';
 import { HomelabCopyProvider } from './_copy/context';
 import { localize } from '@/lib/i18n';
 import { useLang } from '@/lib/useLang';
-
-/*
-  The HomeLab page, told like the homepage's chapters: black stages, the
-  homepage's Figtree and gold, one light source per scene, and the moments
-  that matter played by the scroll. In order:
-
-  - Constellation.tsx: the title under a beam over braven-agents' chassis,
-    which becomes the network of everything it controls.
-  - Run.tsx: one request followed through every system it touches.
-  - Without being asked / what waits for me: two statements.
-  - Fleet.tsx: the machines, a slide each, scrolled sideways.
-  - What it hosts: a wall of the self-hosted services (a dialog each).
-  - Shebang Tubs, then where all this is going.
-
-  Shared scroll engine in stage.ts; styles in homelab.css (namespace hx-).
-*/
-
 
 /* ── live status of the public services, shown in their dialogs ── */
 type StatusMap = Record<string, 'up' | 'down'>;
@@ -65,12 +48,35 @@ export default function HomelabClient({ copy }: { copy: HomelabCopy }) {
 function HomelabBody({ c }: { c: HomelabCopy }) {
   const lang = useLang();
   const status = useStatus();
+  const [machine, setMachine] = useState<MachineId | null>(null);
+  const [filter, setFilter] = useState<Category | 'all'>('all');
+  const categories = ['all', ...CATEGORIES] as const;
   const [openService, setOpenService] = useState<Service | null>(null);
 
   return (
     <main className={`hx ${sans.variable}`}>
-      <Constellation />
+      <header className="hx-hero hx-wrap">
+        <div className="hx-intro">
+          <h1>{c.hero.title}</h1>
+          <p>{c.hero.sub}</p>
+          <div className="hx-jumps">
+            <a href="#machines" onClick={() => setMachine(null)}>{c.machines.title}</a>
+            <a href="#map">{c.core.title}</a>
+            <a href="#stack">{c.stack.tag}</a>
+          </div>
+        </div>
+        <div className="hx-exploded">
+          {MACHINES.filter(m => m.id === 'agents' || m.id === 'newmain' || m.id === 'caca').map(m => (
+            <a key={m.id} className={`hx-part hx-part-${m.id}`} href="#machines" onClick={() => setMachine(m.id)}>
+              <img src={m.photo} alt="" />
+              <span>{c.machines.items[m.id].name}</span>
+            </a>
+          ))}
+        </div>
+      </header>
 
+      <Fleet selected={machine} onSelect={setMachine} />
+      <Constellation />
       <Run />
 
       {/* ════════════ What happens without me, and what waits for me ════════════ */}
@@ -87,16 +93,20 @@ function HomelabBody({ c }: { c: HomelabCopy }) {
         </div>
       </section>
 
-      <Fleet />
-
       {/* ════════════ The services: a wall of them ════════════ */}
       <section className="hx-band" id="stack">
         <div className="hx-wrap">
-          <span className="hx-tag"><i /> {c.stack.tag}</span>
           <h2 className="hx-h2">{c.stack.title}</h2>
           <p className="hx-sub"><span className="hx-trace" aria-hidden="true" />{c.stack.lead}</p>
+          <div className="hx-options" role="group" aria-label={c.stack.filterLabel}>
+            {categories.map(key => (
+              <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>
+                {c.stack.categories[key]}
+              </button>
+            ))}
+          </div>
           <div className="hx-wall">
-            {SERVICES.map((s) => (
+            {SERVICES.filter(s => filter === 'all' || s.category === filter).map((s) => (
               <button key={s.id} type="button" className="hx-tile" onClick={() => setOpenService(s)}>
                 <span className="hx-tile-ico"><img src={s.icon} alt="" style={s.iconRound ? { borderRadius: '22%' } : undefined} /></span>
                 <span className="hx-tile-name">{s.name}</span>
@@ -112,7 +122,6 @@ function HomelabBody({ c }: { c: HomelabCopy }) {
         <div className="hx-wrap">
           <div className="hx-tubs">
             <div className="hx-tubs-text">
-              <span className="hx-tag"><i /> {c.tubs.tag}</span>
               <h2 className="hx-h2">{c.tubs.title}</h2>
               <p className="hx-tubs-lead">{c.tubs.lead}</p>
               {c.tubs.body.map((p, i) => <p key={i} className="hx-tubs-p">{p}</p>)}
@@ -134,14 +143,15 @@ function HomelabBody({ c }: { c: HomelabCopy }) {
         </div>
       </section>
 
-      {/* ════════════ Where it is going ════════════ */}
+      {/* ════════════ DrumNet ════════════ */}
       <section className="hx-end">
         <div className="hx-end-beam" aria-hidden="true" />
         <div className="hx-wrap">
           <h2 className="hx-end-title">{c.cta.title}</h2>
           <p className="hx-end-sub">{c.cta.sub}</p>
           <div className="hx-actions">
-            <a className="hx-btn" href={localize('/#projects', lang)}><IcGrid /> {c.cta.projects}</a>
+            <a className="hx-btn" href={localize('/waterslop#drumnet', lang)}>{c.cta.drum}</a>
+            <a className="hx-btn ghost" href={localize('/#projects', lang)}><IcGrid /> {c.cta.projects}</a>
             <a className="hx-btn ghost" href={localize('/contact', lang)}><IcMail /> {c.cta.contact}</a>
           </div>
         </div>

@@ -3,11 +3,10 @@ import type { HomelabCopy } from './en';
 const zh: HomelabCopy = {
   meta: {
     title: 'Homelab | Braven Chiam',
-    description:
-      '我的家庭云由 AI 智能体运行，它们跑在 braven-agents 上，这台服务器掌控着其他机器、UniFi 网络，以及 Cloudflare 这样的外部平台。这一页介绍这一切是怎么连在一起的，还有机器、服务和它们的实时状态。',
+    description: '我的照片和备份都存在房间里的一台服务器上。后来要训练一个能读水表的神经网络，我就把游戏本也用上了。',
   },
   jsonLd: {
-    headline: '一个由 AI 智能体运行的家庭云',
+    headline: 'Homelab | Braven Chiam',
     about: ['自托管', 'AI 智能体', '基础设施自动化', 'Docker', 'Unraid', 'UniFi', 'Cloudflare'],
   },
 
@@ -15,15 +14,13 @@ const zh: HomelabCopy = {
   close: '关闭',
 
   hero: {
-    tag: '基础设施',
-    title: '智能体优先的 HomeLab',
-    sub: '这里的每台机器、每个网络和每个服务，都由一台服务器上的 AI 智能体来运行。',
-    scroll: '向下滚动',
+    title: 'Homelab',
+    sub: '我的照片和备份都存在房间里的一台服务器上。后来要训练一个能读水表的神经网络，我就把游戏本也用上了。',
   },
 
   core: {
-    title: '一切都经过 braven-agents',
-    lead: 'braven-agents 握着通往其他每个系统的钥匙，上面的智能体通过各系统自己的 API 或 SSH 访问它们，所以大部分改动只要一条 prompt 就能完成，我什么都不用碰。',
+    title: '系统架构图',
+    lead: '我在 braven-agents 上运行编程智能体。它们通过 SSH 和 API 管理容器、检查硬盘和配置网络。',
     hint: '选一个系统，看看智能体在那里做什么。',
     mapLabel: 'braven-agents 如何连接其他每个系统',
     coreTag: '核心',
@@ -59,11 +56,8 @@ const zh: HomelabCopy = {
   },
 
   prompt: {
-    tag: '一条 prompt',
-    title: '从一条 prompt 到一个跑起来的应用',
-    lead: '我要一个新东西时，智能体会自己把它涉及的每个系统都处理一遍。',
-    stepOf: '第 {n} 步，共 {total} 步',
-    done: '已上线：notes.chiambucket.com',
+    title: '部署笔记应用',
+    lead: '以笔记应用为例，从第一次测试到添加 DNS 记录，看看我怎么用智能体把 Docker 应用部署上线。',
     requestLabel: '请求',
     request: '把我新的笔记应用上线到 notes.chiambucket.com。',
     steps: [
@@ -74,22 +68,22 @@ const zh: HomelabCopy = {
       { at: 'UniFi', t: '如果应用需要端口或防火墙规则，它就在路由器上加上。' },
       { at: 'braven-agents', t: '它打开这个地址，确认应用有响应，然后把链接发给我。' },
     ],
-    ownTitle: '不用我开口',
-    own: '每天都会跑一次健康检查，能修的它自己就修了，比如重启停掉的容器、服务和虚拟机，重新挂载掉线的硬盘。',
-    waitTitle: '还要等我的事',
-    wait: '删除数据、动存储阵列和重启机器，仍然需要我批准，而且这些工具在做任何破坏性操作之前都会先问我。',
+    ownTitle: '日常检查',
+    own: '每天的检查可以重启已停止的容器和虚拟机，或重新挂载硬盘。',
+    waitTitle: '需要我批准',
+    wait: '删除数据、更改存储阵列或重启机器之前，我会先审核请求。',
   },
 
   machines: {
-    tag: '硬件',
+    tag: '机柜',
     title: '机器',
     photoAlt: '{name}',
-    lead: '五台机器正在运行，第六台还在计划中。',
+    lead: '这里列的是照片中这套设备的配置。我打算再加一台机器跑 Proxmox。',
     planned: '计划中',
     items: {
       agents: {
         name: 'braven-agents', role: '核心',
-        blurb: '这是这里性能最强的机器，它在裸机上运行 Ubuntu，这样整台机器都归智能体用。',
+        blurb: '我用这个 Ubuntu 环境运行 Claude Code、Codex 和定时任务。平时维护家里的服务器，我一般从这里开始。',
         specs: [
           { k: '系统', v: 'Ubuntu' },
           { k: 'CPU', v: 'Ryzen 9 5950X，16 核' },
@@ -155,7 +149,7 @@ const zh: HomelabCopy = {
 
   stack: {
     tag: '软件',
-    title: '托管的服务',
+    title: '自托管服务',
     lead: 'NewMain 为我和我的项目运行着这些服务。选一个，看看它是做什么的。',
     filterLabel: '筛选服务',
     categories: {
@@ -237,13 +231,12 @@ const zh: HomelabCopy = {
   },
 
   tubs: {
-    tag: '我在做的',
     title: 'Shebang Tubs',
     status: '早期，开发中',
-    lead: 'Shebang Tubs 是我正在做的一个项目和框架，让任何人都能用智能体搭建并自托管自己的应用。',
+    lead: '我在开发 Shebang Tubs，方便把自托管应用从一台机器迁移到另一台。',
     body: [
-      '每个应用就是一个 tub，也就是一个文件夹，里面有一份普通的 Compose 文件，还有它自己的数据库、文件和密钥，所以智能体可以构建它、运行它，再把它连同数据完整地打成一个 zip 搬到另一台机器上。',
-      '一个仪表盘负责部署、启动和停止这些 tub，发布一个 tub 时，它会通过 Cloudflare Tunnel 拿到一个网址，不需要端口转发，也不需要反向代理。智能体有自己的 API key，所以这些事它们都能自己做。',
+      '每个应用都有自己的文件夹，里面有 Compose 文件、数据库、文件和密钥。我可以把整个文件夹打包成 ZIP，在另一台装有 Docker 的机器上运行。',
+      '我通过控制面板启动和停止应用。Cloudflare Tunnel 为发布的应用提供网址，智能体也可以通过 API 执行同样的操作。',
     ],
     diagram: {
       label: '一个 tub 装着什么、去往哪里',
@@ -256,8 +249,9 @@ const zh: HomelabCopy = {
   },
 
   cta: {
-    title: '接下来的方向',
-    sub: '目标是一个能照顾好自己的个人云，只要一条 prompt 就能构建和运行任何东西。大部分拼图现在都已经到位，下一块是新的 Proxmox 服务器。',
+    drum: '查看 DrumNet',
+    title: '识别水表读数',
+    sub: '我用雷蛇灵刃 15 上的 RTX 3080 训练了 DrumNet。跟着一张照片走过整个模型，看看它是怎么逐位读出数字的。',
     projects: '查看我的项目',
     contact: '联系我',
   },

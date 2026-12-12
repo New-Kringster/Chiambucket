@@ -32,6 +32,7 @@ Opens at `http://localhost:3000`. Use `npx tsc --noEmit` to type-check without d
 |------|---------|
 | `app/layout.tsx` | Root layout — stylesheet links, loader, Nav/Footer, Analytics, sets per-page theme |
 | `app/page.tsx` → `app/_home/HomeStory.tsx` | Homepage — a scroll story in chapters: opening, Hello, the OCR Reader in 3D, Project June and BeadReader as full-screen cards, the project gallery, On the bench, What I do, HomeLab in ASCII, Photos, Contact at dusk |
+| `app/homelab/` | Interactive hardware tour, system map, example deployment and filterable services with public status checks |
 | `app/<route>/page.tsx` | File-based routes (`/photography`, `/contact`, `/credits`, `/ai-use`, `/homelab`, article pages) |
 | `app/[lang]/…` | The same pages in the other languages (`/ja`, `/ja/contact`, …) |
 | `proxy.ts` | Sends a first visit to the visitor's language |

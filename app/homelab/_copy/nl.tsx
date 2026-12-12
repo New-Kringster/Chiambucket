@@ -4,11 +4,10 @@ import type { HomelabCopy } from './en';
 const nl: HomelabCopy = {
   meta: {
     title: 'Homelab | Braven Chiam',
-    description:
-      'Mijn thuiscloud wordt gerund door AI-agents op braven-agents, een server die de andere machines, het UniFi-netwerk en externe platforms zoals Cloudflare bestuurt. Op deze pagina zie je hoe alles samenhangt, de machines, de diensten en hun live status.',
+    description: 'Mijn foto’s en back-ups staan op een server in mijn kamer. Om een neuraal netwerk te trainen dat watermeters afleest, gebruikte ik een gaminglaptop.',
   },
   jsonLd: {
-    headline: 'Een thuiscloud gerund door AI-agents',
+    headline: 'Homelab | Braven Chiam',
     about: ['Selfhosting', 'AI-agents', 'Infrastructuurautomatisering', 'Docker', 'Unraid', 'UniFi', 'Cloudflare'],
   },
 
@@ -16,15 +15,13 @@ const nl: HomelabCopy = {
   close: 'Sluiten',
 
   hero: {
-    tag: 'Infrastructuur',
-    title: 'Agent-first HomeLab',
-    sub: 'Elke machine, elk netwerk en elke dienst hier wordt gerund door AI-agents op één server.',
-    scroll: 'Scroll',
+    title: 'Homelab',
+    sub: 'Mijn foto’s en back-ups staan op een server in mijn kamer. Om een neuraal netwerk te trainen dat watermeters afleest, gebruikte ik een gaminglaptop.',
   },
 
   core: {
-    title: 'Alles loopt via braven-agents',
-    lead: 'braven-agents heeft de sleutels van elk ander systeem, en de agents erop bereiken elk systeem via zijn eigen API of via SSH, dus de meeste wijzigingen gebeuren vanuit een prompt zonder dat ik iets hoef aan te raken.',
+    title: 'Systeemoverzicht',
+    lead: 'Mijn programmeeragents draaien op braven-agents. Via SSH en API’s beheren ze containers, controleren ze schijven en stellen ze mijn netwerk in.',
     hint: 'Kies een systeem om te zien wat de agents daar doen.',
     mapLabel: 'Hoe braven-agents met elk ander systeem verbonden is',
     coreTag: 'De kern',
@@ -60,11 +57,8 @@ const nl: HomelabCopy = {
   },
 
   prompt: {
-    tag: 'Eén prompt',
-    title: 'Van één prompt naar een draaiende app',
-    lead: 'Als ik om iets nieuws vraag, werken de agents zelf elk systeem af waar het mee te maken heeft.',
-    stepOf: 'Stap {n} van {total}',
-    done: 'Live op notes.chiambucket.com',
+    title: 'Een notitie-app publiceren',
+    lead: 'Zo zet ik met een agent een Docker-app online, van de eerste test tot het DNS-record.',
     requestLabel: 'Het verzoek',
     request: 'Zet mijn nieuwe notities-app online op notes.chiambucket.com.',
     steps: [
@@ -75,22 +69,22 @@ const nl: HomelabCopy = {
       { at: 'UniFi', t: 'Als de app een poort of een firewallregel nodig heeft, voegt hij die toe op de router.' },
       { at: 'braven-agents', t: 'Hij opent het adres om te checken of de app antwoordt en stuurt me dan de link.' },
     ],
-    ownTitle: 'Uit zichzelf',
-    own: 'Elke dag draait er een health check die zelf oplost wat hij kan, dus hij herstart containers, diensten en virtuele machines die gestopt zijn en koppelt schijven opnieuw die zijn weggevallen.',
-    waitTitle: 'Wat nog op mij wacht',
-    wait: 'Voor data verwijderen, werken aan de opslagarray en machines herstarten is nog steeds mijn goedkeuring nodig, en de tools vragen het eerst voordat ze iets destructiefs doen.',
+    ownTitle: 'Dagelijkse controle',
+    own: 'De dagelijkse controle kan gestopte containers en virtuele machines herstarten of schijven opnieuw koppelen.',
+    waitTitle: 'Mijn toestemming',
+    wait: 'Ik beoordeel verzoeken om gegevens te wissen, de schijfarray te wijzigen of een machine te herstarten.',
   },
 
   machines: {
-    tag: 'Hardware',
+    tag: 'Het rack',
     title: 'De machines',
     photoAlt: 'De {name}',
-    lead: 'Er draaien vijf machines, en een zesde staat nog op de planning.',
+    lead: 'De specificaties horen bij de opstelling op de foto. Ik plan een zesde machine voor Proxmox.',
     planned: 'Gepland',
     items: {
       agents: {
         name: 'braven-agents', role: 'De kern',
-        blurb: 'Dit is de krachtigste machine hier, en hij draait Ubuntu direct op de hardware, zodat de agents hem helemaal voor zichzelf hebben.',
+        blurb: 'In deze Ubuntu-omgeving draaien Claude Code, Codex en geplande taken. Hier begin ik meestal als ik aan mijn homelab werk.',
         specs: [
           { k: 'OS', v: 'Ubuntu' },
           { k: 'CPU', v: 'Ryzen 9 5950X, 16 cores' },
@@ -156,7 +150,7 @@ const nl: HomelabCopy = {
 
   stack: {
     tag: 'Software',
-    title: 'Wat erop draait',
+    title: 'Zelfgehoste diensten',
     lead: 'NewMain draait deze diensten voor mij en mijn projecten. Kies er een om te zien wat hij doet.',
     filterLabel: 'Diensten filteren',
     categories: {
@@ -238,13 +232,12 @@ const nl: HomelabCopy = {
   },
 
   tubs: {
-    tag: 'Waar ik aan bouw',
     title: 'Shebang Tubs',
     status: 'Vroeg, in ontwikkeling',
-    lead: 'Shebang Tubs is een project en framework waar ik aan bouw, zodat iedereen met agents zijn eigen apps kan bouwen en zelf hosten.',
+    lead: 'Ik bouw Shebang Tubs om zelfgehoste apps makkelijker naar een andere machine te verplaatsen.',
     body: [
-      'Elke app is een tub, één map met een gewoon Compose-bestand en een eigen database, bestanden en secrets, zodat een agent hem kan bouwen, draaien en als één zip met al zijn data naar een andere machine kan verhuizen.',
-      'Een dashboard deployt, start en stopt de tubs, en publiceer je er een, dan krijgt hij via Cloudflare Tunnel een webadres, zonder port forward of reverse proxy. Agents krijgen een API-key, dus ze kunnen dit allemaal zelf doen.',
+      'Elke app staat in een map met het Compose-bestand, de database, bestanden en geheimen. Ik kan de hele map als zip exporteren en op een andere Docker-host draaien.',
+      'Via het dashboard start en stop ik apps. Cloudflare Tunnel geeft elke gepubliceerde app een webadres. Agents kunnen dezelfde functies via een API gebruiken.',
     ],
     diagram: {
       label: 'Wat een tub bevat en waar hij heen kan',
@@ -257,8 +250,9 @@ const nl: HomelabCopy = {
   },
 
   cta: {
-    title: 'Waar dit naartoe gaat',
-    sub: 'Het doel is een persoonlijke cloud die voor zichzelf zorgt en alles kan bouwen en draaien vanuit één prompt. De meeste stukjes zijn er nu, en het volgende is de nieuwe Proxmox-server.',
+    drum: 'Bekijk DrumNet',
+    title: 'Watermeters aflezen',
+    sub: 'Ik trainde DrumNet op de RTX 3080 in mijn Razer Blade 15. Volg een foto door het model en zie hoe het elk cijfer herkent.',
     projects: 'Mijn projecten',
     contact: 'Contact',
   },

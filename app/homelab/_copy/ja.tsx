@@ -3,11 +3,10 @@ import type { HomelabCopy } from './en';
 const ja: HomelabCopy = {
   meta: {
     title: 'HomeLab | Braven Chiam',
-    description:
-      '僕の家のクラウドは、braven-agents の上で動く AI エージェントが運用しています。braven-agents は、ほかのマシンや UniFi のネットワーク、Cloudflare のような外部のプラットフォームを操作するサーバーです。このページでは、全体のつながり方、マシン、サービス、そのライブの稼働状況を紹介します。',
+    description: '部屋のサーバーに写真とバックアップを保存しています。水道メーターの数字を読むニューラルネットワークの学習には、ゲーミングノートPCを使いました。',
   },
   jsonLd: {
-    headline: 'AI エージェントが動かす家のクラウド',
+    headline: 'Homelab | Braven Chiam',
     about: ['セルフホスティング', 'AI エージェント', 'インフラ自動化', 'Docker', 'Unraid', 'UniFi', 'Cloudflare'],
   },
 
@@ -15,15 +14,13 @@ const ja: HomelabCopy = {
   close: '閉じる',
 
   hero: {
-    tag: 'インフラ',
-    title: 'エージェントファーストの HomeLab',
-    sub: 'ここにあるマシン、ネットワーク、サービスは、すべてひとつのサーバー上の AI エージェントが動かしています。',
-    scroll: 'スクロール',
+    title: 'Homelab',
+    sub: '部屋のサーバーに写真とバックアップを保存しています。水道メーターの数字を読むニューラルネットワークの学習には、ゲーミングノートPCを使いました。',
   },
 
   core: {
-    title: 'すべては braven-agents を通る',
-    lead: 'braven-agents はほかのすべてのシステムの鍵を持っていて、その上のエージェントは、それぞれの API か SSH で各システムにアクセスします。だから、ほとんどの変更は僕が何も触らなくても、プロンプトひとつで済みます。',
+    title: 'システム構成図',
+    lead: 'braven-agents で動くコーディングエージェントは、SSH や API を通じてコンテナの管理、ディスクの点検、ネットワークの設定を行います。',
     hint: 'システムを選ぶと、エージェントがそこで何をしているかが見られます。',
     mapLabel: 'braven-agents がほかのすべてのシステムにつながる仕組み',
     coreTag: 'コア',
@@ -59,11 +56,8 @@ const ja: HomelabCopy = {
   },
 
   prompt: {
-    tag: 'プロンプトひとつ',
-    title: 'プロンプトひとつから、動くアプリまで',
-    lead: '新しいものを頼むと、エージェントはそれに関わるすべてのシステムを自分たちで進めていきます。',
-    stepOf: 'ステップ {n} / {total}',
-    done: 'notes.chiambucket.com で公開中',
+    title: 'メモアプリの公開',
+    lead: 'Docker アプリをエージェントと一緒に公開する例を、最初のテストから DNS レコードの登録まで紹介します。',
     requestLabel: 'リクエスト',
     request: '新しいメモアプリを notes.chiambucket.com で公開して。',
     steps: [
@@ -74,22 +68,22 @@ const ja: HomelabCopy = {
       { at: 'UniFi', t: 'アプリにポートやファイアウォールのルールが必要なら、ルーターに追加します。' },
       { at: 'braven-agents', t: 'アドレスを開いてアプリが応答するのを確かめてから、僕にリンクを送ってくれます。' },
     ],
-    ownTitle: '頼まなくても',
-    own: '毎日ヘルスチェックが走って、直せるものは自分で直します。止まったコンテナ、サービス、仮想マシンを再起動して、外れたドライブもマウントし直します。',
-    waitTitle: 'まだ僕を待つこと',
-    wait: 'データの削除、ストレージアレイの作業、マシンの再起動にはまだ僕の承認が必要で、ツールも破壊的な操作の前には確認してきます。',
+    ownTitle: '毎日の点検',
+    own: '毎日の点検で、停止したコンテナや仮想マシンの再起動、ドライブの再マウントができます。',
+    waitTitle: '私の承認',
+    wait: 'データの削除、ストレージアレイの変更、マシンの再起動は、事前に私が確認します。',
   },
 
   machines: {
-    tag: 'ハードウェア',
+    tag: 'ラック',
     title: 'マシン',
     photoAlt: '{name}',
-    lead: '5 台のマシンが動いていて、6 台目はまだ計画中です。',
+    lead: '仕様は撮影時の構成です。6 台目は Proxmox 用に計画しています。',
     planned: '計画中',
     items: {
       agents: {
         name: 'braven-agents', role: 'コア',
-        blurb: 'ここでいちばんパワフルなマシンです。ベアメタルで Ubuntu を動かしているので、エージェントがマシン全体を独り占めできます。',
+        blurb: 'この Ubuntu 環境では Claude Code や Codex を動かし、定期タスクも実行しています。自宅ラボの作業はたいていここから始めます。',
         specs: [
           { k: 'OS', v: 'Ubuntu' },
           { k: 'CPU', v: 'Ryzen 9 5950X、16 コア' },
@@ -155,7 +149,7 @@ const ja: HomelabCopy = {
 
   stack: {
     tag: 'ソフトウェア',
-    title: 'ホストしているもの',
+    title: '自宅で運用するサービス',
     lead: 'NewMain は僕と僕のプロジェクトのためにこれらのサービスを動かしています。選ぶと、それぞれが何をしているかが見られます。',
     filterLabel: 'サービスを絞り込む',
     categories: {
@@ -237,13 +231,12 @@ const ja: HomelabCopy = {
   },
 
   tubs: {
-    tag: '開発中のもの',
     title: 'Shebang Tubs',
     status: '開発初期',
-    lead: 'Shebang Tubs は、誰でもエージェントと一緒に自分のアプリを作ってセルフホストできるように、僕が作っているプロジェクト兼フレームワークです。',
+    lead: '自宅で運用するアプリを別のマシンに移しやすくするために、Shebang Tubs を開発しています。',
     body: [
-      'アプリひとつがひとつの tub です。素の Compose ファイルと、専用のデータベース、ファイル、シークレットが入ったひとつのフォルダなので、エージェントはそれをビルドして動かし、データごとひとつの zip にまとめて別のマシンへ移せます。',
-      'ダッシュボードで tub のデプロイ、起動、停止ができて、tub を公開すると Cloudflare Tunnel 経由で Web アドレスが付きます。ポート転送もリバースプロキシも要りません。エージェントには API キーを渡しているので、これを全部自分たちでこなせます。',
+      'アプリごとに Compose ファイル、データベース、ファイル、シークレットを 1 つのフォルダにまとめます。ZIP に書き出せば別の Docker ホストで実行できます。',
+      'ダッシュボードからアプリを起動、停止できます。公開すると Cloudflare Tunnel 経由で URL が発行されます。エージェントも API 経由で同じ操作ができます。',
     ],
     diagram: {
       label: 'tub の中身と行き先',
@@ -256,8 +249,9 @@ const ja: HomelabCopy = {
   },
 
   cta: {
-    title: 'これから目指すもの',
-    sub: '目指しているのは、自分の面倒を自分で見て、プロンプトひとつで何でも作って動かせる個人のクラウドです。ほとんどのピースはもうそろっていて、次は新しい Proxmox サーバーです。',
+    drum: 'DrumNet を見る',
+    title: '水道メーターを読む',
+    sub: 'Razer Blade 15 の RTX 3080 で DrumNet を学習させました。写真がモデルの中を進む様子を追いながら、数字を一桁ずつ読み取る仕組みを見てみてください。',
     projects: 'プロジェクトを見る',
     contact: '連絡する',
   },
