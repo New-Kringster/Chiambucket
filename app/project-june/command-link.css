@@ -1,3 +1,10 @@
+/* Keep the sensor illustrations and clips from moving the video chapter as they load. */
+.pj-article .art-section img[width] { width: 100%; }
+.pj-article #OnboardSys img { max-width: min(100%, calc(76vh * 3520 / 6960)); }
+.pj-article .pj-sensor-clip { aspect-ratio: 1360 / 480; }
+.pj-article #Ultras .pj-sensor-clip { aspect-ratio: 1372 / 476; }
+.pj-article .art-section { scroll-margin-top: 96px; }
+
 .pj-cl {
   --rule: #ffffff36;
   --selected: #b8d6ff;

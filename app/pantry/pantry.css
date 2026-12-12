@@ -10,6 +10,7 @@
   --pt-mono: 'ddt', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'PingFang SC', 'Noto Sans CJK SC', monospace;
   --pt-sans: 'Helvetica Neue', Arial, 'PingFang SC', sans-serif;
 }
+.pt #try { scroll-margin-top: 96px; }
 .pt-meta { font-family: 'inter'; font-size: 0.78rem; line-height: 1.5; color: rgba(232, 236, 248, 0.62); margin-top: 14px; }
 .pt-note { font-size: 0.9rem !important; color: rgba(232, 232, 232, 0.5) !important; }
 .pt .art-section b { color: rgba(240, 240, 240, 0.92); font-weight: 600; }

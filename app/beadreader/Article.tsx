@@ -33,7 +33,7 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
   };
 
   return (
-    <main className="art">
+    <main className="art br-article">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ArticleScrollSpy />
 
@@ -72,6 +72,11 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
       </header>
 
       <style>{`
+        .br-article .art-section { scroll-margin-top: 96px; }
+        .br-article #room img { width: min(100%, calc(76vh * 880 / 1440)); }
+        .br-article #library img { height: auto; max-height: none; width: min(100%, 360px); margin-inline: auto; }
+        .br-article #together img { width: 100%; }
+        .br-article #gate img { width: min(100%, calc(470px * 880 / 1396)); }
         .br-feature { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
         .br-feature .art-fig, .br-feature .art-fig img { margin: 0 auto; }
         .br-feature .art-fig img { max-height: 470px; }
@@ -117,7 +122,7 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
             <p>{c.room.p[0]}</p>
             <p>{c.room.p[1]}</p>
             <figure className="art-fig">
-              <img src="/images/beadreader/login-light.webp" alt={c.room.alt} loading="lazy" />
+              <img src="/images/beadreader/login-light.webp" width="880" height="1440" alt={c.room.alt} loading="lazy" />
               <figcaption>{c.room.caption}</figcaption>
             </figure>
           </section>
@@ -128,11 +133,11 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
             <p>{c.library.p[1]}</p>
             <div className="art-grid">
               <figure className="art-fig">
-                <img src="/images/beadreader/reader-paper.webp" alt={c.library.figs[0].alt} loading="lazy" />
+                <img src="/images/beadreader/reader-paper.webp" width="880" height="1522" alt={c.library.figs[0].alt} loading="lazy" />
                 <figcaption>{c.library.figs[0].caption}</figcaption>
               </figure>
               <figure className="art-fig">
-                <img src="/images/beadreader/contents-light.webp" alt={c.library.figs[1].alt} loading="lazy" />
+                <img src="/images/beadreader/contents-light.webp" width="880" height="1396" alt={c.library.figs[1].alt} loading="lazy" />
                 <figcaption>{c.library.figs[1].caption}</figcaption>
               </figure>
             </div>
@@ -145,7 +150,7 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
               <p>{c.together.p[1]}</p>
             </div>
             <figure className="art-fig">
-              <img src="/images/posters/br-online.webp" alt={c.together.alt} loading="lazy" />
+              <img src="/images/posters/br-online.webp" width="720" height="485" alt={c.together.alt} loading="lazy" />
               <figcaption>{c.together.caption}</figcaption>
             </figure>
           </section>
@@ -161,7 +166,7 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
               </dl>
             </div>
             <figure className="art-fig">
-              <img src="/images/beadreader/contents-dark.webp" alt={c.gate.alt} loading="lazy" />
+              <img src="/images/beadreader/contents-dark.webp" width="880" height="1396" alt={c.gate.alt} loading="lazy" />
               <figcaption>{c.gate.caption}</figcaption>
             </figure>
           </section>

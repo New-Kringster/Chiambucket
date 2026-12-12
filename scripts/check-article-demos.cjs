@@ -3,6 +3,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
+const sections = { 'project-june': '#Livestr', beadreader: '#together', pantry: '#try', 'scroll-ruler': '#try' };
 const checks = {
   'project-june': async page => {
     const video = page.locator('.pj-frame video');
@@ -85,8 +86,17 @@ test('project articles', async t => {
         const page = await browser.newPage({ viewport: { width, height: 880 }, reducedMotion: 'reduce' });
         t.after(() => page.close());
         page.setDefaultTimeout(12000);
-        await page.goto(new URL('/' + route, process.env.BASE_URL || 'http://localhost:3000').href,
+        const hash = sections[route];
+        await page.goto(new URL('/' + route + hash, process.env.BASE_URL || 'http://localhost:3000').href,
           { waitUntil: 'domcontentloaded', timeout: 30000 });
+        // Direct links should survive layout changes as earlier images load.
+        await page.locator(hash + '.is-visible').waitFor();
+        await page.evaluate(() => document.fonts.ready);
+        // A reveal can start during the browser's initial hash scroll.
+        await page.waitForFunction(hash => {
+          const top = document.querySelector(hash + ' h2').getBoundingClientRect().top;
+          return top >= 50 && top < 220;
+        }, hash);
         await check(page);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       });

@@ -49,7 +49,7 @@ export default async function ProjectJuneArticle({ lang }: { lang: Lang }) {
   };
 
   return (
-    <main className="art">
+    <main className="art pj-article">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ArticleScrollSpy />
 
@@ -108,7 +108,7 @@ export default async function ProjectJuneArticle({ lang }: { lang: Lang }) {
             <h2>{c.overview.h}</h2>
             <p>{c.overview.p}</p>
             <figure className="art-fig">
-              <img src="/images/ProjJune1.webp" alt={c.overview.alt} loading="lazy" />
+              <img src="/images/ProjJune1.webp" width="4608" height="3072" alt={c.overview.alt} loading="lazy" />
               <figcaption>{c.overview.caption}</figcaption>
             </figure>
           </section>
@@ -116,7 +116,7 @@ export default async function ProjectJuneArticle({ lang }: { lang: Lang }) {
           <section id="OnboardSys" className="art-section" data-reveal>
             <h2>{c.onboard.h}</h2>
             <p>{c.onboard.p}</p>
-            <img src="/images/ProjJune2.webp" alt={c.onboard.alt} loading="lazy" />
+            <img src="/images/ProjJune2.webp" width="3520" height="6960" alt={c.onboard.alt} loading="lazy" />
           </section>
 
           {SENSORS.map(({ id, img, vid }) => {
@@ -125,8 +125,8 @@ export default async function ProjectJuneArticle({ lang }: { lang: Lang }) {
               <section key={id} id={id} className="art-section" data-reveal>
                 <h2>{w.h}</h2>
                 <p>{w.p}</p>
-                <img src={`/images/ProjJune${img}.webp`} alt={w.alt} loading="lazy" />
-                {vid !== undefined && <LazyVideo {...clip(vid)} />}
+                <img src={`/images/ProjJune${img}.webp`} width="3520" height="1012" alt={w.alt} loading="lazy" />
+                {vid !== undefined && <LazyVideo {...clip(vid)} className="pj-sensor-clip" />}
               </section>
             );
           })}
@@ -134,7 +134,7 @@ export default async function ProjectJuneArticle({ lang }: { lang: Lang }) {
           <section id="TechArch" className="art-section" data-reveal>
             <h2>{c.arch.h}</h2>
             <p>{c.arch.p}</p>
-            <img src="/images/ProjJuneArchi.webp" alt={c.arch.alt} loading="lazy" />
+            <img src="/images/ProjJuneArchi.webp" width="3840" height="2160" alt={c.arch.alt} loading="lazy" />
           </section>
 
           <section id="Livestr" className="art-section" data-reveal>
