@@ -27,7 +27,7 @@ export default function Run() {
           {c.prompt.steps.map((s, i) => (
             <li key={i} className="hx-stop">
               <span className="hx-stop-dot" aria-hidden="true" />
-              <span className="hx-stop-pic" aria-hidden="true">{PIC[s.at] ? <img src={PIC[s.at]} alt="" /> : <Glyph id="unifi" />}</span>
+              <span className="hx-stop-pic" aria-hidden="true">{PIC[s.at] ? <img src={PIC[s.at]} alt="" /> : s.at === 'UniFi' && <Glyph id="unifi" />}</span>
               <span className="hx-stop-text">
                 <b>{s.at}</b>
                 <span>{s.t}</span>

@@ -69,10 +69,6 @@ const es: HomelabCopy = {
       { at: 'UniFi', t: 'Si la app necesita un puerto o una regla de firewall, la añade en el router.' },
       { at: 'braven-agents', t: 'Abre la dirección para comprobar que la app responde y luego me manda el enlace.' },
     ],
-    ownTitle: 'Comprobación diaria',
-    own: 'La revisión diaria puede reiniciar contenedores y máquinas virtuales que se hayan detenido o volver a montar discos.',
-    waitTitle: 'Mi autorización',
-    wait: 'Reviso las solicitudes para borrar datos, modificar el conjunto de discos o reiniciar equipos.',
   },
 
   machines: {

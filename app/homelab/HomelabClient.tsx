@@ -103,20 +103,6 @@ function HomelabBody({ c }: { c: HomelabCopy }) {
       <Constellation />
       <Run />
 
-      {/* ════════════ What happens without me, and what waits for me ════════════ */}
-      <section className="hx-band hx-trust">
-        <div className="hx-wrap hx-trust-grid">
-          <div className="hx-trust-item">
-            <span className="hx-tag"><i className="green" /> {c.prompt.ownTitle}</span>
-            <p>{c.prompt.own}</p>
-          </div>
-          <div className="hx-trust-item quiet">
-            <span className="hx-tag"><i className="hollow" /> {c.prompt.waitTitle}</span>
-            <p>{c.prompt.wait}</p>
-          </div>
-        </div>
-      </section>
-
       {/* ════════════ The services: a wall of them ════════════ */}
       <section className="hx-band" id="stack">
         <div className="hx-wrap">

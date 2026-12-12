@@ -23,6 +23,12 @@ test('homelab tour', async t => {
       assert.deepEqual(await page.locator('#tubs .hx-actions a').evaluateAll(links =>
         links.map(link => link.getAttribute('href'))), ['/#projects', '/contact']);
 
+      assert.equal(await page.getByText(/Daily checks|My approval/).count(), 0);
+      for (const [name, count] of [['unifi.jpg', 2], ['shebang.svg', 1]]) {
+        const marks = page.locator(`img[src="/images/homelab/${name}"]`);
+        assert.equal(await marks.count(), count);
+        assert.ok(await marks.evaluateAll(images => images.every(img => img.naturalWidth > 0)));
+      }
       await page.locator('.hx-sys').first().click();
       assert.match(await page.locator('.hx-net-card').innerText(), /NewMain/);
 

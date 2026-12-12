@@ -10,12 +10,9 @@ export function Glyph({ id }: { id: NodeId }) {
   if (id === 'cloudflare') return <img src="/images/cloudflare-icon.webp" alt="" />;
   if (id === 'github') return <IcGitHub />;
   if (id === 'vercel') return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 22 20H2Z" fill="currentColor" /></svg>;
-  if (id === 'unifi') return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-      <path d="M7 5v7a5 5 0 0 0 10 0V5" /><path d="M12 5v7" />
-    </svg>
-  );
-  return <span className="hx-glyph-text">#!</span>;
+  if (id === 'unifi') return <img className="hx-unifi" src="/images/homelab/unifi.jpg" alt="" />;
+  if (id === 'shebang') return <img className="hx-shebang" src="/images/homelab/shebang.svg" alt="" />;
+  return null;
 }
 
 export default function Constellation() {

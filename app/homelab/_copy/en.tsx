@@ -80,10 +80,6 @@ const en = {
       { at: 'UniFi', t: 'If the app needs a port or a firewall rule, it adds that on the router.' },
       { at: 'braven-agents', t: 'It opens the address to check that the app answers, then sends me the link.' },
     ],
-    ownTitle: 'Daily checks',
-    own: 'A daily check can restart stopped containers and virtual machines or remount a drive.',
-    waitTitle: 'My approval',
-    wait: 'I review requests to delete data, change the storage array or reboot a machine.',
   },
 
   machines: {

@@ -69,10 +69,6 @@ const de: HomelabCopy = {
       { at: 'UniFi', t: 'Braucht die App einen Port oder eine Firewallregel, richtet er das auf dem Router ein.' },
       { at: 'braven-agents', t: 'Er ruft die Adresse auf, prüft, ob die App antwortet, und schickt mir dann den Link.' },
     ],
-    ownTitle: 'Tägliche Prüfung',
-    own: 'Die tägliche Prüfung kann gestoppte Container und virtuelle Maschinen neu starten oder Laufwerke wieder einbinden.',
-    waitTitle: 'Meine Freigabe',
-    wait: 'Ich prüfe Anfragen zum Löschen von Daten, zu Änderungen am Speicherverbund und zum Neustart von Rechnern.',
   },
 
   machines: {

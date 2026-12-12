@@ -69,10 +69,6 @@ const nl: HomelabCopy = {
       { at: 'UniFi', t: 'Als de app een poort of een firewallregel nodig heeft, voegt hij die toe op de router.' },
       { at: 'braven-agents', t: 'Hij opent het adres om te checken of de app antwoordt en stuurt me dan de link.' },
     ],
-    ownTitle: 'Dagelijkse controle',
-    own: 'De dagelijkse controle kan gestopte containers en virtuele machines herstarten of schijven opnieuw koppelen.',
-    waitTitle: 'Mijn toestemming',
-    wait: 'Ik beoordeel verzoeken om gegevens te wissen, de schijfarray te wijzigen of een machine te herstarten.',
   },
 
   machines: {

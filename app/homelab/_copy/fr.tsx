@@ -69,10 +69,6 @@ const fr: HomelabCopy = {
       { at: 'UniFi', t: 'Si l’appli a besoin d’un port ou d’une règle de pare-feu, il l’ajoute sur le routeur.' },
       { at: 'braven-agents', t: 'Il ouvre l’adresse pour vérifier que l’appli répond, puis m’envoie le lien.' },
     ],
-    ownTitle: 'Contrôle quotidien',
-    own: 'Le contrôle quotidien peut redémarrer les conteneurs et machines virtuelles arrêtés ou remonter un disque.',
-    waitTitle: 'Mon accord',
-    wait: 'Je valide les demandes de suppression de données, de modification de la grappe de disques ou de redémarrage des machines.',
   },
 
   machines: {

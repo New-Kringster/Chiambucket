@@ -28,10 +28,6 @@
 
 /* ── shared type, from the homepage ── */
 .hx-tag { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 600; color: var(--hx-gold); margin-bottom: 0.9rem; }
-.hx-tag > i { width: 7px; height: 7px; border-radius: 50%; background: var(--hx-gold); flex: none; }
-.hx-tag > i.green { background: var(--hx-green); box-shadow: 0 0 10px rgba(116, 224, 166, 0.7); }
-.hx-tag > i.amber { background: var(--hx-amber); }
-.hx-tag > i.hollow { background: transparent; border: 1.5px solid var(--hx-gold); }
 .hx-h2 { font-weight: 800; font-size: clamp(2.6rem, 6.2vw, 5.8rem); line-height: 0.94; letter-spacing: -0.05em; margin: 0 0 1.4rem; padding-bottom: 0.06em; color: var(--hx-silk); text-wrap: balance; }
 /* the line under a title: a short gold trace from a via to a pad, into a plain sentence */
 .hx-sub { position: relative; font-weight: 500; font-size: clamp(1.08rem, 1.7vw, 1.5rem); line-height: 1.4; letter-spacing: -0.012em; max-width: 36ch; padding-left: 3.4rem; margin: 0; color: rgba(241, 239, 232, 0.82); text-wrap: balance; }
@@ -159,7 +155,8 @@
 .hx-sys-pic img { max-width: 46px; max-height: 32px; object-fit: contain; filter: var(--hx-photo); }
 .hx-sys-pic svg { width: 22px; height: 22px; color: var(--hx-silk); }
 .hx-sys-pic > img[src$='icon.webp'] { max-width: 24px; max-height: 24px; filter: none; }
-.hx-glyph-text { font-family: var(--hx-mono); font-size: 0.95rem; font-weight: 700; color: var(--hx-silk); }
+.hx img.hx-unifi { width: 24px; border-radius: 22%; filter: none; }
+.hx img.hx-shebang { width: 36px; max-height: 36px; filter: none; }
 .hx-sys-dash { width: 36px; height: 22px; border: 1.5px dashed rgba(231, 184, 100, 0.6); border-radius: 4px; }
 .hx-sys-text { display: flex; flex-direction: column; gap: 2px; max-width: 190px; }
 .hx-sys-name { font-size: 0.95rem; font-weight: 600; color: var(--hx-silk); overflow-wrap: anywhere; transition: color 0.2s ease; }
@@ -205,7 +202,6 @@
 .hx-stop-pic { width: 64px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 11px; border: 1px solid var(--hx-line); background: rgba(255, 255, 255, 0.03); transition: border-color 0.3s ease; }
 .hx-stop-pic img { max-width: 52px; max-height: 36px; object-fit: contain; filter: var(--hx-photo); }
 .hx-stop-pic img[src$='icon.webp'] { max-width: 22px; max-height: 22px; filter: none; }
-.hx-stop-pic svg { width: 20px; height: 20px; color: var(--hx-silk); }
 .hx-stop-text { display: flex; flex-direction: column; min-width: 0; }
 .hx-stop-text b { font-size: clamp(1.05rem, 1.5vw, 1.3rem); font-weight: 600; letter-spacing: -0.01em; }
 .hx-stop-text span { font-size: 1rem; line-height: 1.5; color: var(--hx-mute); margin-top: 4px; }
@@ -216,13 +212,6 @@
   .hx-stop-pic { width: 40px; height: 30px; border-radius: 9px; }
   .hx-stop-pic img { max-width: 32px; max-height: 22px; }
 }
-
-/* ═══════════ What happens without me ═══════════ */
-.hx-trust { padding-top: clamp(40px, 6vw, 90px); }
-.hx-trust-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 80px); }
-.hx-trust-item p { margin: 0; font-size: clamp(1.25rem, 2.2vw, 2rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; color: var(--hx-silk); text-wrap: pretty; }
-.hx-trust-item.quiet p { color: var(--hx-mute); }
-@media (max-width: 760px) { .hx-trust-grid { grid-template-columns: 1fr; } }
 
 /* ═══════════ 4. What it hosts: a wall of services ═══════════ */
 .hx-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); margin-top: 24px; border: 1px solid var(--hx-line); border-radius: 20px; overflow: hidden; }
