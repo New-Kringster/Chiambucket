@@ -74,14 +74,11 @@ const ja: ProjectJuneCopy = {
   video: {
     h: '映像',
     p1: 'スマホはそれぞれ自分のカメラを別々の WebRTC ストリームとして送るので、全部で 3 本です。TURN サーバーで中継しているので、モバイル回線でも映像が届きます。',
-    p2: '下は、昼の走行と夜の走行の映像で再現したコンソールです。信号経路の各段階やカメラを選ぶと、くわしく見られます。',
+    p2: '再生中にカメラを切り替えると、同じ瞬間を別の角度から見られます。下の計測値はそれぞれの走行中のある時点のものです。',
     systemAlt: 'ライブ映像システムの図',
     routingAlt: 'WebRTC ストリームの経路の図',
   },
   console: {
-    labelEnd: '：',
-    tag: '運転コンソール',
-    rebuilt: { day: '昼の走行から再現', night: '夜の走行から再現' },
     toggleAria: '昼か夜の走行を選ぶ',
     day: '昼の走行',
     night: '夜の走行',
@@ -90,36 +87,28 @@ const ja: ProjectJuneCopy = {
     nodes: {
       pad: {
         label: 'Xbox コントローラー',
-        sub: 'Bluetooth でコンソールへ',
         blurb: 'コントローラーは Bluetooth で Web コンソールとつながり、コンソールがスティックとトリガーの入力を移動コマンドに変えて MQTT で送ります。',
       },
       server: {
         label: 'サーバー',
-        sub: 'MQTT、シグナリング、TURN',
         blurb: 'Mosquitto がコマンドとテレメトリーを仲介し、Node.js の Socket.IO サーバーがコンソールの配信と WebRTC のシグナリングを担当し、CoTURN が映像を中継するので、モバイル回線でも動きます。',
       },
       phones: {
         label: '3 台のスマホ',
-        sub: '5G ホットスポットとカメラ',
         blurb: 'スマホ 1 はメインの 5G ホットスポット兼前カメラ、スマホ 2 は 2 つ目のホットスポット兼左カメラ、スマホ 3 はホットスポットにつながる右カメラで、それぞれ映像を WebRTC ストリームで送ります。',
       },
       rover: {
         label: 'ESP32-S3',
-        sub: 'ローバーに搭載',
         blurb: 'Wi-Fi でスマホのホットスポットにつながり、MOSFET ドライバーでモーターを動かし、センサーのデータを約 10 Hz で 3 つのパケットに分けて MQTT で送り返します。',
       },
     },
-    flow: { out: 'コマンド', back: '映像とテレメトリー' },
-    telemetry: 'テレメトリー',
+    telemetry: '走行時の計測値',
     metrics: {
       lat: '緯度', lon: '経度', speed: '速度', alt: '高度',
       temp: '温度', hum: '湿度', sats: '衛星数',
     },
     brightness: '明るさ',
-    gpsFix: 'GPS 測位',
-    cameras: 'カメラ映像',
     camsAria: 'メインのカメラを選ぶ',
-    live: 'LIVE',
     camAria: { day: '{label}カメラ、昼の走行', night: '{label}カメラ、夜の走行' },
     feeds: {
       left: { label: '左', phone: 'スマホ 2', note: 'スマホ 2 は 2 つ目のホットスポット兼左カメラです。', show: '左カメラ（スマホ 2）を表示' },

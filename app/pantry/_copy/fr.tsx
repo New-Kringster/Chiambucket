@@ -40,7 +40,7 @@ const fr: PantryCopy = {
   },
   try: {
     h: 'Essaie-le',
-    p: <>Voici une copie de l’écran du suivi qui suit les mêmes étapes. Touche <b>SCAN NOW</b> et choisis un produit sur l’étagère pour le présenter au scanner, puis règle sa date de péremption et enregistre-le. Tu peux aussi glisser une carte vers la gauche pour la supprimer, et scanner quelque chose qui est déjà dans la liste l’ouvre au lieu de l’ajouter.</>,
+    p: 'Choisis un produit à scanner, indique sa date de péremption et enregistre-le. Scanne-le à nouveau pour ouvrir sa fiche ou fais-la glisser vers la gauche pour la supprimer.',
     note: 'Les codes-barres sur l’étagère sont les vrais codes EAN-13 des produits, donc le vrai suivi peut les scanner directement sur cette page.',
   },
   sim: {

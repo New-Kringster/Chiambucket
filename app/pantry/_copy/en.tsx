@@ -42,7 +42,7 @@ const en = {
   },
   try: {
     h: 'Try it',
-    p: <>This is a copy of the tracker’s screen that runs the same steps. Tap <b>SCAN NOW</b> and pick a product from the shelf to hold up to the scanner, then set when it expires and save it. You can also swipe a card to the left to delete it, and scanning something that is already on the list opens it instead.</>,
+    p: 'Pick a product to scan, set its expiry and save it. Scan it again to open the saved entry, or swipe left on its card to delete it.',
     note: 'The barcodes on the shelf are the products’ real EAN-13 codes, so the tracker itself can scan them off this page.',
   },
   /** the simulator's words around the screen (PantrySim); {name} is a product, {days} the screen's own label */

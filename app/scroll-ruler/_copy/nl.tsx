@@ -38,7 +38,7 @@ const nl: ScrollRulerCopy = {
   },
   try: {
     h: 'Probeer het',
-    p: 'Deze kopie van de liniaal draait dezelfde logica als de firmware en begint op het kalibratiescherm. Sleep de Unit Scroll langs de liniaal om hem met ingedrukt wieltje te rollen, wat telt, of klik op de liniaal om hem op te tillen en ergens anders neer te zetten, wat niet telt. Tik op het scherm om een kalibratie op te slaan of de meting op nul te zetten, en houd het een seconde vast om opnieuw te kalibreren.',
+    p: 'Sleep het wiel van 0 naar 10 cm en tik op het scherm om op te slaan. Sleep opnieuw om te meten. Tik op de liniaal om het wiel zonder tellen te verplaatsen of houd het scherm ingedrukt om opnieuw te kalibreren.',
     note: 'Een kalibratie die niet precies 10 cm is, zet elke meting met dezelfde verhouding scheef, hier net zo goed als op de echte liniaal.',
   },
   sim: {

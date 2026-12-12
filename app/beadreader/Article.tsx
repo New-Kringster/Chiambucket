@@ -4,8 +4,6 @@ import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import ArticleLinks from '../../components/ArticleLinks';
 import AiMark from '../../components/AiMark';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
-import ReadingTogether from './ReadingTogether';
-import SpicyGate from './SpicyGate';
 import { loadBeadreaderCopy } from './_copy';
 import { HTML_LANG, localize, type Lang } from '@/lib/i18n';
 
@@ -74,6 +72,20 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
       </header>
 
       <style>{`
+        .br-feature { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
+        .br-feature .art-fig, .br-feature .art-fig img { margin: 0 auto; }
+        .br-feature .art-fig img { max-height: 470px; }
+        .br-feature figcaption { line-height: 1.5; }
+        .br-feature dl { margin-top: 24px; }
+        .br-feature dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr); gap: 16px; padding: 14px 0; border-top: 1px solid #fff3; }
+        .br-feature dt, .br-feature dd { margin: 0; font: 400 .96rem/1.55 'dmsans', sans-serif; overflow-wrap: anywhere; }
+        .br-feature dt { color: #f6e0bb; font-weight: 600; }
+        .br-feature dd { color: #d1d5df; }
+        @media (max-width: 900px) {
+          .br-feature { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+          .br-feature .art-fig { max-width: 440px; }
+          .br-feature dl { margin-bottom: 0; }
+        }
         /* Desktop: the promo cover shows its own wordmark, so the h1 is hidden
            (present for SEO/a11y). The image is nudged so the wordmark clears the nav. */
         .br-hero .art-hero-bg img { object-position: center 22%; }
@@ -126,22 +138,28 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
             </div>
           </section>
 
-          <section id="together" className="art-section" data-reveal>
-            <h2>{c.together.h}</h2>
-            <p>{c.together.p[0]}</p>
-            <p>{c.together.p[1]}</p>
-            <ReadingTogether t={c.presence} />
+          <section id="together" className="art-section br-feature" data-reveal>
+            <div>
+              <h2>{c.together.h}</h2>
+              <p>{c.together.p[0]}</p>
+              <p>{c.together.p[1]}</p>
+            </div>
             <figure className="art-fig">
               <img src="/images/posters/br-online.webp" alt={c.together.alt} loading="lazy" />
               <figcaption>{c.together.caption}</figcaption>
             </figure>
           </section>
 
-          <section id="gate" className="art-section" data-reveal>
-            <h2>{c.gate.h}</h2>
-            <p>{c.gate.p[0]}</p>
-            <p>{c.gate.p[1]}</p>
-            <SpicyGate t={c.spicyGate} />
+          <section id="gate" className="art-section br-feature" data-reveal>
+            <div>
+              <h2>{c.gate.h}</h2>
+              <p>{c.gate.p}</p>
+              <dl>
+                {Object.values(c.modes).map(mode => (
+                  <div key={mode.label}><dt>{mode.label}</dt><dd>{mode.caption}</dd></div>
+                ))}
+              </dl>
+            </div>
             <figure className="art-fig">
               <img src="/images/beadreader/contents-dark.webp" alt={c.gate.alt} loading="lazy" />
               <figcaption>{c.gate.caption}</figcaption>

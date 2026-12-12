@@ -40,7 +40,7 @@ const de: ScrollRulerCopy = {
   },
   try: {
     h: 'Ausprobieren',
-    p: 'Diese Kopie des Lineals läuft mit derselben Logik wie die Firmware und startet auf ihrem Kalibrierbildschirm. Zieh die Unit Scroll am Lineal entlang, um sie mit gedrücktem Rad zu rollen, das zählt. Oder klick auf das Lineal, um sie anzuheben und woanders aufzusetzen, das zählt nicht. Ein Tipp auf den Bildschirm speichert eine Kalibrierung oder setzt den Wert auf null, und hältst du ihn eine Sekunde lang, startet eine neue Kalibrierung.',
+    p: 'Zieh das Rad von 0 auf 10 cm und tippe zum Speichern auf das Display. Zieh erneut, um zu messen. Tippe zum Versetzen auf das Lineal oder halte das Display zum Kalibrieren gedrückt.',
     note: 'Eine Kalibrierung, die nicht genau 10 cm lang ist, verfälscht jeden Wert um denselben Anteil, hier genauso wie beim echten Lineal.',
   },
   sim: {

@@ -10,9 +10,7 @@
   a product already on the list opens DETAIL instead. Swipe a card right to
   left for the bin, and swipe left to right anywhere to go back.
 
-  Until the reader touches it, it plays a short demo by itself (only while it
-  is on screen); the first touch hands it over for good. Product names are the
-  ones the tracker showed, from Open Food Facts and GS1 China.
+  Product names are the ones the tracker showed, from Open Food Facts and GS1 China.
 
   The words around the screen come from the article's copy (`t`, the copy's
   `sim`); the screen itself keeps the firmware's English labels.
@@ -124,30 +122,31 @@ export default function PantrySim({ t }: { t: PantryCopy['sim'] }) {
   const [toast, setToast] = useState<string | null>(null);
   const [beam, setBeam] = useState<string | null>(null);   // the shelf product under the scanner
   const [flash, setFlash] = useState(0);
-  const [press, setPress] = useState<string | null>(null); // the demo's "finger"
-  const [manual, setManual] = useState(false);
-  const [inView, setInView] = useState(false);
-  const busy = useRef(false);
+  const scanId = useRef(0);
   const nextId = useRef(10);
   const toastT = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => { const t = new Date(); t.setHours(0, 0, 0, 0); setToday(t); }, []);
 
   const sorted = useMemo(() => [...items].sort((a, b) => a.days - b.days || a.id - b.id), [items]);
-  const go = useCallback((s: Screen, d: 'fwd' | 'back' = 'fwd') => { setDir(d); setScreen(s); setOpen(null); }, []);
+  const go = useCallback((s: Screen, d: 'fwd' | 'back' = 'fwd') => {
+    // A reset or back gesture during a scan cancels its pending result.
+    if (s !== 'scan') { scanId.current++; setBeam(null); }
+    setDir(d); setScreen(s); setOpen(null);
+  }, []);
   const say = (s: string) => { setToast(s); clearTimeout(toastT.current); toastT.current = setTimeout(() => setToast(null), 2600); };
 
   /* A product held up to the scanner: the screen flashes, then it opens. */
   const scanned = useCallback(async (code: string) => {
-    if (busy.current) return;
-    busy.current = true;
-    if (screen !== 'scan') { go('scan'); await sleep(900); }
+    const id = ++scanId.current;
+    if (screen !== 'scan') go('scan');
     setBeam(code); await sleep(650);
+    if (id !== scanId.current) return;
     setFlash((f) => f + 1); setBeam(null); await sleep(180);
+    if (id !== scanId.current) return;
     setCur(code);
     if (items.some((i) => i.code === code)) go('detail');
     else { setPick({ d: 0, w: 1, m: 0 }); go('entry'); }
-    busy.current = false;
   }, [screen, items, go]);
 
   const save = useCallback(() => {
@@ -216,55 +215,6 @@ export default function PantrySim({ t }: { t: PantryCopy['sim'] }) {
     return () => clearTimeout(t);
   }, [fresh, screen]);
 
-  const viewRef = useRef(inView); viewRef.current = inView;
-  const manualRef = useRef(manual); manualRef.current = manual;
-  useEffect(() => {
-    const el = root.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  useEffect(() => {
-    if (!today || manual || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let stop = false;
-    const wait = async (ms: number) => {
-      let left = ms;
-      while (left > 0) { if (stop || manualRef.current) throw 0; await sleep(100); if (viewRef.current) left -= 100; }
-    };
-    const tap = async (id: string, then: () => void) => { setPress(id); await wait(260); setPress(null); then(); };
-    (async () => {
-      try {
-        await wait(1400);
-        for (;;) {
-          await tap('scan', () => go('scan'));
-          await wait(1500);
-          setBeam('5449000000996'); await wait(700); setFlash((f) => f + 1); setBeam(null); await wait(180);
-          setCur('5449000000996'); setPick({ d: 0, w: 1, m: 0 }); go('entry');
-          await wait(1300);
-          await tap('d+', () => bump('d', 1)); await wait(380);
-          await tap('d+', () => bump('d', 1)); await wait(900);
-          await tap('save', () => { /* save reads state, so set it up directly */ });
-          setItems((xs) => [...xs, { id: 99, code: '5449000000996', days: 9, ago: 0 }]);
-          setFresh(99); say('Added Coca-Cola Original'); go('home', 'back');
-          await wait(2600); setFresh(null);
-          setOpen(1); await wait(1200);
-          await tap('bin-1', () => remove(1));
-          await wait(1800);
-          setBeam('3017620425035'); go('scan'); await wait(900); await wait(600); setFlash((f) => f + 1); setBeam(null); await wait(180);
-          setCur('3017620425035'); go('detail');
-          await wait(2600);
-          go('home', 'back');
-          await wait(3200);
-          setItems(START); setCur(null); setOpen(null);
-          await wait(1600);
-        }
-      } catch { /* handed over, or gone */ }
-    })();
-    return () => { stop = true; };
-  }, [today, manual, go, remove]);
-
-  const takeOver = () => { if (!manual) { setManual(true); setPress(null); setBeam(null); } };
-
   const p = cur ? PRODUCTS[cur] : null;
   const curItem = cur ? items.find((i) => i.code === cur) : undefined;
   const expiry = today && p ? expiryOf(today, pick.d, pick.w, pick.m) : null;
@@ -277,7 +227,7 @@ export default function PantrySim({ t }: { t: PantryCopy['sim'] }) {
     : fill(t.live.home, { n: sorted.length });
 
   return (
-    <div ref={root} className={`pxs${manual ? ' is-manual' : ''}`} data-no-zoom onPointerDownCapture={takeOver} onKeyDownCapture={takeOver}>
+    <div ref={root} className="pxs" data-no-zoom>
       <div className="pxs-device">
         <Core className="pxs-core">
           <div className="pxs-screen" onPointerDown={(e) => onDown(e, null)} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { g.current = null; setDrag(null); }}>
@@ -295,7 +245,7 @@ export default function PantrySim({ t }: { t: PantryCopy['sim'] }) {
                       const x = drag?.id === it.id ? drag.x : open === it.id ? -0.19 * UNIT() : 0;
                       return (
                         <li key={it.id} className={`pxs-row${gone === it.id ? ' is-gone' : ''}${fresh === it.id ? ' is-fresh' : ''}`}>
-                          <button type="button" className={`pxs-bin${press === `bin-${it.id}` ? ' is-press' : ''}`} tabIndex={open === it.id ? 0 : -1}
+                          <button type="button" className="pxs-bin" tabIndex={open === it.id ? 0 : -1}
                             aria-label={fill(t.remove, { name: q.name })} onClick={() => remove(it.id)}><Bin /></button>
                           <button type="button" className={`pxs-card${drag?.id === it.id ? ' is-drag' : ''}`} style={{ transform: `translateX(${x}px)` }}
                             onPointerDown={(e) => { e.stopPropagation(); onDown(e, it.id); }} onPointerMove={onMove} onPointerUp={onUp}
@@ -311,7 +261,7 @@ export default function PantrySim({ t }: { t: PantryCopy['sim'] }) {
                     })}
                   </ul>
                   {toast && <span className="pxs-toast">{toast}</span>}
-                  <button type="button" className={`pxs-cta${press === 'scan' ? ' is-press' : ''}`} onClick={() => go('scan')}>SCAN NOW</button>
+                  <button type="button" disabled={!today} className="pxs-cta" onClick={() => go('scan')}>SCAN NOW</button>
                 </>
               )}
 
@@ -342,14 +292,14 @@ export default function PantrySim({ t }: { t: PantryCopy['sim'] }) {
                       {(['d', 'w', 'm'] as const).map((k) => (
                         <div className="pxs-picker" key={k}>
                           <span>{k === 'd' ? 'Days' : k === 'w' ? 'Weeks' : 'Months'}</span>
-                          <button type="button" className={press === `${k}+` ? 'is-press' : ''} aria-label={t.more[k]} onClick={() => bump(k, 1)}><Chevron up /></button>
+                          <button type="button" aria-label={t.more[k]} onClick={() => bump(k, 1)}><Chevron up /></button>
                           <b>{pick[k]}</b>
                           <button type="button" aria-label={t.fewer[k]} onClick={() => bump(k, -1)}><Chevron /></button>
                         </div>
                       ))}
                     </div>
                   </div>
-                  <button type="button" className={`pxs-cta is-green${press === 'save' ? ' is-press' : ''}`} onClick={save}>SAVE</button>
+                  <button type="button" className="pxs-cta is-green" onClick={save}>SAVE</button>
                 </>
               )}
 
@@ -388,7 +338,7 @@ export default function PantrySim({ t }: { t: PantryCopy['sim'] }) {
             const saved = items.some((i) => i.code === code);
             return (
               <li key={code}>
-                <button type="button" className={`pxs-item${beam === code ? ' is-beam' : ''}`} onClick={() => scanned(code)}
+                <button type="button" disabled={!today} className={`pxs-item${beam === code ? ' is-beam' : ''}`} onClick={() => scanned(code)}
                   aria-label={fill(saved ? t.scanSaved : t.scan, { name: q.name })}>
                   <Thumb p={q} />
                   <span className="pxs-item-name">{t.shelf[code]}{saved && <em>{t.onList}</em>}</span>

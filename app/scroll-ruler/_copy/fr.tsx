@@ -39,7 +39,7 @@ const fr: ScrollRulerCopy = {
   },
   try: {
     h: 'Essaie-la',
-    p: 'Cette copie de la règle fait tourner la même logique que le firmware et démarre sur son écran de calibration. Fais glisser l’Unit Scroll le long de la règle pour le faire rouler molette enfoncée, ce qui compte, ou clique sur la règle pour le soulever et le poser ailleurs, ce qui ne compte pas. Toucher l’écran enregistre une calibration ou remet la mesure à zéro, et le maintenir une seconde lance une nouvelle calibration.',
+    p: 'Fais glisser la molette de 0 à 10 cm puis touche l’écran pour enregistrer. Fais-la rouler à nouveau pour mesurer. Touche la règle pour déplacer la molette sans compter ou maintiens le doigt sur l’écran pour recalibrer.',
     note: 'Une calibration qui ne fait pas exactement 10 cm fausse toutes les mesures de la même façon, ici comme sur la vraie règle.',
   },
   sim: {

@@ -1,5 +1,5 @@
 /* The BeadReader article's words in English. Other languages fill the same shape (./<lang>.tsx).
-   The code keeps the images, ids, URLs and the demo readers' names. */
+   The code keeps the images, ids and URLs. */
 const en = {
   meta: {
     title: 'BeadReader | Braven Chiam',
@@ -23,7 +23,7 @@ const en = {
   chapters: 'Chapters',
   /** the chapter rail, by section id */
   rail: {
-    room: 'Private access', library: 'Resume and themes', together: 'Reading together', gate: 'The spicy gate',
+    room: 'Private access', library: 'Resume and themes', together: 'Reading together', gate: 'Chapter access',
     books: 'Text and webtoons', stats: 'Reading stats', instant: 'Offline and updates', stack: 'The stack',
   },
   room: {
@@ -50,18 +50,15 @@ const en = {
   together: {
     h: 'Reading together',
     p: [
-      'From the library you can see who else is online, and inside a book the avatars of online readers sit at the top, each with a green dot. If a friend is in the same book, their avatar also gets a green ring and their chapter number.',
-      'Tapping the avatars lets you send a wave or a short note, which shows on the other reader\'s screen for a few seconds and is never saved. Everyone can upload a profile photo, which is cropped and compressed in the browser, and anyone can turn on a privacy toggle to read invisibly.',
+      'I wanted to know when a friend was reading the same book. A green dot means they’re online. A ring around their avatar means they’re in this book, and the number tells me which chapter they’ve reached.',
+      'Tap an avatar to send a wave or a note. It appears for a few seconds and is never saved. You can hide your own activity or add a profile photo, which the browser crops and compresses before upload.',
     ],
     alt: 'The menu for sending a wave or a note',
     caption: 'The menu for sending a wave or a short note',
   },
   gate: {
-    h: 'The spicy gate',
-    p: [
-      'Some chapters, or passages inside a chapter, are marked explicit, and access to them is set for each reader and enforced in the database query. A reader without access never receives the gated text, not even hidden in the response, so it cannot be pulled from the raw API.',
-      'The same chapter looks different depending on the reader: with access you get a blurred passage that clears when you tap it, without access you see a locked preview with a note to request it, and in cal mode every explicit passage is removed, with no markers and no pepper icon.',
-    ],
+    h: 'Chapter access',
+    p: 'The admin can restrict an entire chapter or a single passage. The SQL query checks each reader’s permissions before returning the text.',
     alt: 'A contents list with an explicit chapter marked',
     caption: 'A contents list with an explicit chapter marked, as a reader with access sees it',
   },
@@ -105,56 +102,10 @@ const en = {
       'Because the login is custom, all database access runs on the server with the Supabase service role, and every table has row-level security turned on with no policies, so the public key can read nothing. The explicit-content gate lives in the SQL query, and the one-click Vercel deploy sets up Supabase through the integration and runs the migrations during the build.',
     ],
   },
-
-  /** the presence widget (ReadingTogether); {name} is a demo reader's name */
-  presence: {
-    eyebrow: 'Online now',
-    /** the four steps of the demo, in order */
-    captions: [
-      'Mara is on chapter 12 of the book you are reading, so her avatar has the green ring.',
-      'Tap a reader to send a wave, which shows on their screen and then fades.',
-      'You can also send a short note, which is gone in a few seconds and never saved.',
-      'Sam opens the same book and gets a green ring too.',
-    ],
-    /** the note in step 3, and the one a visitor sends */
-    note: 'loved that twist!',
-    sentNote: 'reading this now!',
-    /** what each reader is doing: Mara, Jae, then Sam before and after he opens the book */
-    status: {
-      mara: 'This book, chapter 12',
-      jae: 'The Hobbit, chapter 3',
-      samLibrary: 'Browsing the library',
-      samBook: 'This book, chapter 1',
-    },
-    here: 'reading here',
-    wave: 'Wave at {name}',
-    sendNote: 'Send {name} a note',
-    stepsAria: 'Demo steps',
-    /** a step dot's aria-label */
-    step: 'Step {n} of {total}',
-    legend: 'A green ring marks a reader in your book',
-  },
-
-  /** the content-gate widget (SpicyGate) and its sample passage */
-  spicyGate: {
-    chapter: 'Chapter 9',
-    passage: {
-      lead: 'They had circled each other all evening. When the last guest finally left, the room went quiet.',
-      spicy: 'What happened next stayed between them and the low light of the fire.',
-      trail: 'Morning came far too soon.',
-    },
-    /** the three reader modes */
-    modes: {
-      full: { label: 'Full access', caption: 'This reader has access, so a tap clears the blurred line.' },
-      none: { label: 'No access', caption: 'The server never sends this reader the locked passage.' },
-      cal: { label: 'Cal mode', caption: 'The line is removed entirely, with no gap and no marker.' },
-    },
-    revealAria: 'Tap to reveal the spicy passage',
-    revealedAria: 'Spicy passage revealed',
-    reveal: 'Tap to reveal',
-    locked: 'Spicy passage. Ask the admin for access.',
-    tabsAria: 'Reader mode',
-    footnote: 'The gate is enforced in the SQL query, so gated text never leaves the server.',
+  modes: {
+    full: { label: 'Full access', caption: 'Tap the blurred passage to read it.' },
+    none: { label: 'No access', caption: 'The reader sees a prompt to request access. The server leaves the passage out of the response.' },
+    cal: { label: 'Cal mode', caption: 'The surrounding paragraphs run together without a gap or a marker.' },
   },
 };
 

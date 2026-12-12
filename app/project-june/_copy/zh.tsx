@@ -74,14 +74,11 @@ const zh: ProjectJuneCopy = {
   video: {
     h: '视频',
     p1: '每部手机都把自己的摄像头作为一路单独的 WebRTC 流发出去，一共三路，经过一台 TURN 服务器中转，所以视频在移动数据下也能用。',
-    p2: '下面是重新搭出来的控制台，用的是白天和夜间两次实测的画面，你可以选信号路径上的某一站或者某个摄像头，凑近看看。',
+    p2: '播放时切换摄像头，就能从不同角度看到同一时刻的画面。下方列出了每次行驶中某一时刻的传感器读数。',
     systemAlt: '实时视频系统的示意图',
     routingAlt: 'WebRTC 流路由的示意图',
   },
   console: {
-    labelEnd: '：',
-    tag: '驾驶控制台',
-    rebuilt: { day: '用白天的实测重建', night: '用夜间的实测重建' },
     toggleAria: '选择白天或夜间的实测',
     day: '白天',
     night: '夜间',
@@ -90,36 +87,28 @@ const zh: ProjectJuneCopy = {
     nodes: {
       pad: {
         label: 'Xbox 手柄',
-        sub: '蓝牙连到控制台',
         blurb: '手柄通过蓝牙和网页控制台配对，控制台把摇杆和扳机的输入转成移动指令，再通过 MQTT 发布出去。',
       },
       server: {
         label: '服务器',
-        sub: 'MQTT、信令、TURN',
         blurb: 'Mosquitto 负责转发指令和遥测数据，一台 Node.js Socket.IO 服务器提供控制台页面并处理 WebRTC 信令，CoTURN 负责中转视频，让它在移动数据下也能用。',
       },
       phones: {
         label: '三部手机',
-        sub: '5G 热点和摄像头',
         blurb: '手机 1 是主 5G 热点和前摄像头，手机 2 是第二个热点和左摄像头，手机 3 连上热点当右摄像头，每部手机都把自己的画面作为一路 WebRTC 流发出去。',
       },
       rover: {
         label: 'ESP32-S3',
-        sub: '在车上',
         blurb: '它通过 Wi-Fi 连上手机热点，通过 MOSFET 驱动来驱动电机，再把传感器数据分成三个数据包，以大约 10 Hz 通过 MQTT 发回去。',
       },
     },
-    flow: { out: '指令', back: '视频和遥测' },
-    telemetry: '遥测',
+    telemetry: '行驶数据快照',
     metrics: {
       lat: '纬度', lon: '经度', speed: '速度', alt: '海拔',
       temp: '温度', hum: '湿度', sats: '卫星',
     },
     brightness: '亮度',
-    gpsFix: 'GPS 定位',
-    cameras: '摄像头画面',
     camsAria: '选择主摄像头',
-    live: '直播',
     camAria: { day: '{label}摄像头，白天实测', night: '{label}摄像头，夜间实测' },
     feeds: {
       left: { label: '左', phone: '手机 2', note: '手机 2 是第二个热点和左摄像头。', show: '显示左摄像头（手机 2）' },

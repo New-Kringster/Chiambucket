@@ -75,14 +75,11 @@ const fr: ProjectJuneCopy = {
   video: {
     h: 'Vidéo',
     p1: 'Chaque téléphone envoie sa caméra dans son propre flux WebRTC, trois en tout, relayés par un serveur TURN pour que la vidéo marche en données mobiles.',
-    p2: 'Ci-dessous, une reconstruction de la console avec des images d’une sortie de jour et d’une sortie de nuit. Tu peux choisir une étape du chemin du signal ou une caméra pour regarder de plus près.',
+    p2: 'Change de caméra pendant le trajet pour revoir le même instant sous un autre angle. Les mesures correspondent à un instant de chaque trajet.',
     systemAlt: 'Schéma du système vidéo en direct',
     routingAlt: 'Schéma du routage des flux WebRTC',
   },
   console: {
-    labelEnd: '.',
-    tag: 'Console de pilotage',
-    rebuilt: { day: 'D’après la sortie de jour', night: 'D’après la sortie de nuit' },
     toggleAria: 'Choisir la sortie de jour ou de nuit',
     day: 'De jour',
     night: 'De nuit',
@@ -91,36 +88,28 @@ const fr: ProjectJuneCopy = {
     nodes: {
       pad: {
         label: 'Manette Xbox',
-        sub: 'Bluetooth vers la console',
         blurb: 'La manette se connecte à la console web en Bluetooth, et la console transforme les mouvements des sticks et des gâchettes en commandes de déplacement qu’elle publie en MQTT.',
       },
       server: {
         label: 'Serveur',
-        sub: 'MQTT, signalisation, TURN',
         blurb: 'Mosquitto sert de broker pour les commandes et la télémétrie, un serveur Node.js Socket.IO sert la console et gère la signalisation WebRTC, et CoTURN relaie la vidéo pour qu’elle marche en données mobiles.',
       },
       phones: {
         label: 'Trois téléphones',
-        sub: 'Hotspot 5G et caméras',
         blurb: 'Le téléphone 1 est le hotspot 5G principal et la caméra avant, le téléphone 2 est un second hotspot et la caméra gauche, et le téléphone 3 rejoint le hotspot comme caméra droite. Chacun envoie son image dans un flux WebRTC.',
       },
       rover: {
         label: 'ESP32-S3',
-        sub: 'Sur le rover',
         blurb: 'Il rejoint le hotspot du téléphone en Wi-Fi, pilote le moteur via le driver à MOSFET et renvoie les données des capteurs en MQTT, en trois paquets à environ 10 Hz.',
       },
     },
-    flow: { out: 'Commandes', back: 'Vidéo et télémétrie' },
-    telemetry: 'Télémétrie',
+    telemetry: 'Relevé de télémétrie',
     metrics: {
       lat: 'Latitude', lon: 'Longitude', speed: 'Vitesse', alt: 'Altitude',
       temp: 'Température', hum: 'Humidité', sats: 'Satellites',
     },
     brightness: 'Luminosité',
-    gpsFix: 'Fix GPS',
-    cameras: 'Flux caméra',
     camsAria: 'Choisir la caméra principale',
-    live: 'DIRECT',
     camAria: { day: 'Caméra {label}, sortie de jour', night: 'Caméra {label}, sortie de nuit' },
     feeds: {
       left: { label: 'Gauche', phone: 'Tél. 2', note: 'Le téléphone 2 est le second hotspot et la caméra gauche.', show: 'Afficher la caméra gauche (tél. 2)' },

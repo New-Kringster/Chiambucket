@@ -45,7 +45,9 @@ Opens at `http://localhost:3000`. Use `npx tsc --noEmit` to type-check without d
 
 The [OCR Reader article](app/waterslop/Article.tsx) at `/waterslop` opens with an interactive meter capture. Its chapter menu links the 3D board, DrumNet film and simulator to the build notes, test results and report. Run `node --test scripts/check-ocr.cjs` with Playwright and Chromium against a running site (set `BASE_URL` to override localhost:3000).
 
-Article pages: `/project-june`, `/lumen`, `/beadreader`, `/waterslop`, `/pip`, `/brolocator`, `/csdp`, `/pandus`, `/elecf`.
+Project June lets readers switch cameras within a recorded drive. BeadReader shows the app’s own screens and chapter permissions. Pantry and Scroll Ruler have hands-on simulators alongside the recorded demos. Run `node --test scripts/check-article-demos.cjs` against a running site with Playwright and Chromium to check all four articles.
+
+Article pages: `/pantry`, `/scroll-ruler`, `/project-june`, `/lumen`, `/beadreader`, `/waterslop`, `/pip`, `/brolocator`, `/csdp`, `/pandus`, `/elecf`.
 
 `/pip` is a scroll-driven product page for Pip, a desk pet on an M5Stack Tab5 run by the DeepSeek Harness: a three.js Tab5 hero (built on M5Stack's MIT-licensed Tab5 structure model), chapter openers per desktop colour, Pip's moods rendered by its firmware's own drawing code, and real screen recordings from the tablet and the browser Pip drives.
 

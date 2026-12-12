@@ -41,7 +41,7 @@ const en = {
   },
   try: {
     h: 'Try it',
-    p: 'This copy of the ruler runs the same logic as the firmware and starts on its calibration screen. Drag the Unit Scroll along the ruler to roll it with the wheel pressed down, which counts, or click the ruler to lift it and set it down somewhere else, which doesn’t. Tapping the screen saves a calibration or zeroes the reading, and holding it for a second starts a new calibration.',
+    p: 'Drag the wheel from 0 to 10 cm, then tap the screen to save. Drag again to measure. Tap the ruler to move the wheel without counting, or hold the screen to recalibrate.',
     note: 'A calibration that isn’t exactly 10 cm throws every reading off by the same amount, here as on the real ruler.',
   },
   /** the simulator's words around the device (RulerSim); {cm} and {n} are numbers */

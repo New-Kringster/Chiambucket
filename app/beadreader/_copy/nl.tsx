@@ -21,7 +21,7 @@ const nl: BeadreaderCopy = {
   },
   chapters: 'Hoofdstukken',
   rail: {
-    room: 'Privétoegang', library: 'Voortgang en thema’s', together: 'Samen lezen', gate: 'Pikant filter',
+    room: 'Privétoegang', library: 'Voortgang en thema’s', together: 'Samen lezen', gate: 'Toegang per hoofdstuk',
     books: 'Tekst en webtoons', stats: 'Leesstatistieken', instant: 'Offline en updates', stack: 'De stack',
   },
   room: {
@@ -54,11 +54,8 @@ const nl: BeadreaderCopy = {
     caption: 'Het menu om een zwaai of een kort berichtje te sturen',
   },
   gate: {
-    h: 'Pikant filter',
-    p: [
-      'Sommige hoofdstukken, of passages in een hoofdstuk, zijn als expliciet gemarkeerd, en de toegang daartoe wordt per lezer ingesteld en in de databasequery afgedwongen. Een lezer zonder toegang krijgt de afgeschermde tekst nooit binnen, ook niet verborgen in het antwoord, dus je kunt hem niet uit de ruwe API halen.',
-      'Hetzelfde hoofdstuk ziet er voor elke lezer anders uit: met toegang krijg je een vervaagde passage die scherp wordt als je erop tikt, zonder toegang zie je een vergrendeld voorproefje met een briefje om toegang te vragen, en in cal-modus is elke expliciete passage weggehaald, zonder markeringen en zonder pepericoontje.',
-    ],
+    h: 'Toegang per hoofdstuk',
+    p: 'Sommige hoofdstukken, of passages in een hoofdstuk, zijn als expliciet gemarkeerd, en de toegang daartoe wordt per lezer ingesteld en in de databasequery afgedwongen. Een lezer zonder toegang krijgt de afgeschermde tekst nooit binnen, ook niet verborgen in het antwoord, dus je kunt hem niet uit de ruwe API halen.',
     alt: 'Een inhoudsopgave met een expliciet hoofdstuk gemarkeerd',
     caption: 'Een inhoudsopgave met een expliciet hoofdstuk gemarkeerd, zoals een lezer met toegang hem ziet',
   },
@@ -102,49 +99,10 @@ const nl: BeadreaderCopy = {
       'Omdat het inloggen zelfgemaakt is, loopt alle databasetoegang op de server met de service role van Supabase, en elke tabel heeft row-level security aan zonder policies, dus de publieke sleutel kan niets lezen. Het filter voor expliciete inhoud zit in de SQL-query, en de Vercel-deploy met één klik zet Supabase op via de integratie en draait de migraties tijdens de build.',
     ],
   },
-
-  presence: {
-    eyebrow: 'Nu online',
-    captions: [
-      'Mara zit in hoofdstuk 12 van het boek dat jij leest, dus haar avatar heeft de groene ring.',
-      'Tik op een lezer om te zwaaien. Dat verschijnt op zijn scherm en vervaagt dan.',
-      'Je kunt ook een kort berichtje sturen, dat na een paar seconden weg is en nooit wordt opgeslagen.',
-      'Sam opent hetzelfde boek en krijgt ook een groene ring.',
-    ],
-    note: 'wat een plottwist!',
-    sentNote: 'ben dit nu aan het lezen!',
-    status: {
-      mara: 'Dit boek, hoofdstuk 12',
-      jae: 'The Hobbit, hoofdstuk 3',
-      samLibrary: 'In de bibliotheek',
-      samBook: 'Dit boek, hoofdstuk 1',
-    },
-    here: 'leest hier',
-    wave: 'Zwaai naar {name}',
-    sendNote: 'Stuur {name} een berichtje',
-    stepsAria: 'Stappen van de demo',
-    step: 'Stap {n} van {total}',
-    legend: 'Een groene ring betekent: iemand in jouw boek',
-  },
-
-  spicyGate: {
-    chapter: 'Hoofdstuk 9',
-    passage: {
-      lead: 'Ze hadden de hele avond om elkaar heen gedraaid. Toen de laatste gast eindelijk vertrok, werd het stil in de kamer.',
-      spicy: 'Wat er daarna gebeurde, bleef tussen hen en het zachte licht van het vuur.',
-      trail: 'De ochtend kwam veel te snel.',
-    },
-    modes: {
-      full: { label: 'Volle toegang', caption: 'Deze lezer heeft toegang, dus een tik maakt de vage regel scherp.' },
-      none: { label: 'Geen toegang', caption: 'De server stuurt deze lezer de vergrendelde passage nooit.' },
-      cal: { label: 'Cal-modus', caption: 'De regel is helemaal weg, zonder gat en zonder markering.' },
-    },
-    revealAria: 'Tik om de pikante passage te tonen',
-    revealedAria: 'Pikante passage getoond',
-    reveal: 'Tik om te tonen',
-    locked: 'Pikante passage. Vraag de admin om toegang.',
-    tabsAria: 'Lezersmodus',
-    footnote: 'Het filter wordt in de SQL-query afgedwongen, dus afgeschermde tekst verlaat de server nooit.',
+  modes: {
+    full: { label: 'Volle toegang', caption: 'Deze lezer heeft toegang, dus een tik maakt de vage regel scherp.' },
+    none: { label: 'Geen toegang', caption: 'De server stuurt deze lezer de vergrendelde passage nooit.' },
+    cal: { label: 'Cal-modus', caption: 'De regel is helemaal weg, zonder gat en zonder markering.' },
   },
 };
 

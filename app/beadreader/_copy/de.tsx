@@ -22,7 +22,7 @@ const de: BeadreaderCopy = {
   },
   chapters: 'Kapitel',
   rail: {
-    room: 'Privater Zugang', library: 'Lesestand und Themes', together: 'Gemeinsam lesen', gate: 'Die Spicy-Sperre',
+    room: 'Privater Zugang', library: 'Lesestand und Themes', together: 'Gemeinsam lesen', gate: 'Kapitelzugriff',
     books: 'Text und Webtoons', stats: 'Lesestatistik', instant: 'Offline und Updates', stack: 'Der Stack',
   },
   room: {
@@ -55,11 +55,8 @@ const de: BeadreaderCopy = {
     caption: 'Das Menü zum Schicken eines Winkens oder einer kurzen Notiz',
   },
   gate: {
-    h: 'Die Spicy-Sperre',
-    p: [
-      'Manche Kapitel oder Stellen in einem Kapitel sind als explizit markiert, und der Zugang dazu wird für jeden Leser einzeln festgelegt und direkt in der Datenbankabfrage durchgesetzt. Ein Leser ohne Zugang bekommt den gesperrten Text nie, nicht einmal versteckt in der Antwort, also lässt er sich auch nicht aus der rohen API ziehen.',
-      'Dasselbe Kapitel sieht je nach Leser anders aus: Mit Zugang bekommst du eine verschwommene Stelle, die beim Antippen scharf wird, ohne Zugang siehst du eine gesperrte Vorschau mit dem Hinweis, dass du Zugang anfragen kannst, und im Cal-Modus wird jede explizite Stelle entfernt, ohne Markierung und ohne Chili-Symbol.',
-    ],
+    h: 'Kapitelzugriff',
+    p: 'Manche Kapitel oder Stellen in einem Kapitel sind als explizit markiert, und der Zugang dazu wird für jeden Leser einzeln festgelegt und direkt in der Datenbankabfrage durchgesetzt. Ein Leser ohne Zugang bekommt den gesperrten Text nie, nicht einmal versteckt in der Antwort, also lässt er sich auch nicht aus der rohen API ziehen.',
     alt: 'Ein Inhaltsverzeichnis mit einem markierten expliziten Kapitel',
     caption: 'Ein Inhaltsverzeichnis mit einem markierten expliziten Kapitel, so wie es ein Leser mit Zugang sieht',
   },
@@ -103,49 +100,10 @@ const de: BeadreaderCopy = {
       'Weil der Login selbst gebaut ist, läuft jeder Datenbankzugriff auf dem Server mit der Service Role von Supabase, und jede Tabelle hat Row-Level Security eingeschaltet, ohne eine einzige Policy, sodass der öffentliche Schlüssel gar nichts lesen kann. Die Sperre für explizite Inhalte steckt in der SQL-Abfrage, und das Deployment auf Vercel mit einem Klick richtet Supabase über die Integration ein und führt die Migrationen während des Builds aus.',
     ],
   },
-
-  presence: {
-    eyebrow: 'Gerade online',
-    captions: [
-      'Mara ist in Kapitel 12 des Buchs, das du gerade liest, deshalb hat ihr Avatar den grünen Ring.',
-      'Tipp auf einen Leser, um ihm zuzuwinken. Das erscheint auf seinem Bildschirm und verblasst dann.',
-      'Du kannst auch eine kurze Notiz schicken, die nach ein paar Sekunden weg ist und nie gespeichert wird.',
-      'Sam öffnet dasselbe Buch und bekommt auch einen grünen Ring.',
-    ],
-    note: 'krasser Twist!',
-    sentNote: 'lese das gerade!',
-    status: {
-      mara: 'Dieses Buch, Kapitel 12',
-      jae: 'Der Hobbit, Kapitel 3',
-      samLibrary: 'Stöbert in der Bibliothek',
-      samBook: 'Dieses Buch, Kapitel 1',
-    },
-    here: 'liest hier',
-    wave: '{name} zuwinken',
-    sendNote: '{name} eine Notiz schicken',
-    stepsAria: 'Schritte der Demo',
-    step: 'Schritt {n} von {total}',
-    legend: 'Ein grüner Ring zeigt, wer in deinem Buch ist',
-  },
-
-  spicyGate: {
-    chapter: 'Kapitel 9',
-    passage: {
-      lead: 'Den ganzen Abend waren sie umeinander herumgeschlichen. Als endlich der letzte Gast gegangen war, wurde es still im Raum.',
-      spicy: 'Was dann geschah, blieb zwischen ihnen und dem schwachen Licht des Feuers.',
-      trail: 'Der Morgen kam viel zu früh.',
-    },
-    modes: {
-      full: { label: 'Voller Zugang', caption: 'Dieser Leser hat Zugang, also macht ein Tippen die verschwommene Zeile scharf.' },
-      none: { label: 'Kein Zugang', caption: 'Der Server schickt diesem Leser die gesperrte Stelle nie.' },
-      cal: { label: 'Cal-Modus', caption: 'Die Zeile ist ganz entfernt, ohne Lücke und ohne Markierung.' },
-    },
-    revealAria: 'Tippen, um die Spicy-Stelle aufzudecken',
-    revealedAria: 'Spicy-Stelle aufgedeckt',
-    reveal: 'Antippen',
-    locked: 'Spicy-Stelle. Frag den Admin nach Zugang.',
-    tabsAria: 'Lesermodus',
-    footnote: 'Die Sperre steckt in der SQL-Abfrage, also verlässt gesperrter Text nie den Server.',
+  modes: {
+    full: { label: 'Voller Zugang', caption: 'Dieser Leser hat Zugang, also macht ein Tippen die verschwommene Zeile scharf.' },
+    none: { label: 'Kein Zugang', caption: 'Der Server schickt diesem Leser die gesperrte Stelle nie.' },
+    cal: { label: 'Cal-Modus', caption: 'Die Zeile ist ganz entfernt, ohne Lücke und ohne Markierung.' },
   },
 };
 export default de;

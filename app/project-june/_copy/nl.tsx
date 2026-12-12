@@ -74,14 +74,11 @@ const nl: ProjectJuneCopy = {
   video: {
     h: 'Video',
     p1: 'Elke telefoon stuurt zijn camera als een eigen WebRTC-stream, drie in totaal, doorgegeven via een TURN-server zodat de video ook over mobiele data werkt.',
-    p2: 'Hieronder staat een nagebouwde versie van de console met beelden van een rit overdag en een rit in het donker, en je kunt een stap van het signaalpad of een camera kiezen om beter te kijken.',
+    p2: 'Wissel tijdens de rit van camera om hetzelfde moment vanuit een andere hoek te zien. De meetwaarden zijn een momentopname van elke rit.',
     systemAlt: 'Diagram van het live videosysteem',
     routingAlt: 'Diagram van de routering van de WebRTC-streams',
   },
   console: {
-    labelEnd: '.',
-    tag: 'Rijconsole',
-    rebuilt: { day: 'Nagebouwd van de dagrit', night: 'Nagebouwd van de nachtrit' },
     toggleAria: 'Kies de dagrit of de nachtrit',
     day: 'Dagrit',
     night: 'Nachtrit',
@@ -90,36 +87,28 @@ const nl: ProjectJuneCopy = {
     nodes: {
       pad: {
         label: 'Xbox-controller',
-        sub: 'Bluetooth naar de console',
         blurb: 'De controller koppelt via Bluetooth met de webconsole, en de console maakt van de stick- en triggerinvoer bewegingscommando’s die hij via MQTT publiceert.',
       },
       server: {
         label: 'Server',
-        sub: 'MQTT, signalering, TURN',
         blurb: 'Mosquitto regelt de commando’s en de telemetrie, een Node.js-Socket.IO-server serveert de console en handelt de WebRTC-signalering af, en CoTURN geeft de video door zodat die ook over mobiele data werkt.',
       },
       phones: {
         label: 'Drie telefoons',
-        sub: '5G-hotspot en camera’s',
         blurb: 'Telefoon 1 is de hoofdhotspot voor 5G en de camera voorop, telefoon 2 is een tweede hotspot en de linkercamera, en telefoon 3 verbindt met de hotspot als de rechtercamera, en elk stuurt zijn beeld als WebRTC-stream.',
       },
       rover: {
         label: 'ESP32-S3',
-        sub: 'Op de rover',
         blurb: 'Hij verbindt via wifi met de hotspot van de telefoon, stuurt de motor aan via de MOSFET-driver en stuurt de sensordata via MQTT terug in drie pakketten op zo’n 10 Hz.',
       },
     },
-    flow: { out: 'Commando’s', back: 'Video en telemetrie' },
-    telemetry: 'Telemetrie',
+    telemetry: 'Momentopname van de rit',
     metrics: {
       lat: 'Breedtegraad', lon: 'Lengtegraad', speed: 'Snelheid', alt: 'Hoogte',
       temp: 'Temperatuur', hum: 'Vochtigheid', sats: 'Satellieten',
     },
     brightness: 'Helderheid',
-    gpsFix: 'GPS-fix',
-    cameras: 'Camerabeelden',
     camsAria: 'Kies de hoofdcamera',
-    live: 'LIVE',
     camAria: { day: 'Camera {label}, dagrit', night: 'Camera {label}, nachtrit' },
     feeds: {
       left: { label: 'Links', phone: 'Telefoon 2', note: 'Telefoon 2 is de tweede hotspot en de linkercamera.', show: 'Toon de linkercamera (telefoon 2)' },

@@ -75,14 +75,11 @@ const es: ProjectJuneCopy = {
   video: {
     h: 'Vídeo',
     p1: 'Cada móvil envía su cámara como su propio stream WebRTC, tres en total, retransmitidos por un servidor TURN para que el vídeo funcione con datos móviles.',
-    p2: 'Abajo tienes una reconstrucción de la consola con imágenes de una ruta de día y otra de noche, y puedes elegir una etapa del recorrido de la señal o una cámara para verla más de cerca.',
+    p2: 'Cambia de cámara durante el recorrido para ver el mismo instante desde otro ángulo. Los datos corresponden a un momento de cada recorrido.',
     systemAlt: 'Diagrama del sistema de vídeo en directo',
     routingAlt: 'Diagrama del enrutado de los streams WebRTC',
   },
   console: {
-    labelEnd: '.',
-    tag: 'Consola de conducción',
-    rebuilt: { day: 'Reconstruida de la ruta de día', night: 'Reconstruida de la ruta de noche' },
     toggleAria: 'Elige la ruta de día o de noche',
     day: 'De día',
     night: 'De noche',
@@ -91,36 +88,28 @@ const es: ProjectJuneCopy = {
     nodes: {
       pad: {
         label: 'Mando de Xbox',
-        sub: 'Bluetooth a la consola',
         blurb: 'El mando se empareja con la consola web por Bluetooth, y la consola convierte los movimientos del joystick y los gatillos en comandos de movimiento que publica por MQTT.',
       },
       server: {
         label: 'Servidor',
-        sub: 'MQTT, señalización, TURN',
         blurb: 'Mosquitto gestiona los comandos y la telemetría, un servidor Node.js con Socket.IO sirve la consola y se encarga de la señalización WebRTC, y CoTURN retransmite el vídeo para que funcione con datos móviles.',
       },
       phones: {
         label: 'Tres móviles',
-        sub: 'Punto de acceso 5G y cámaras',
         blurb: 'El móvil 1 es el punto de acceso 5G principal y la cámara frontal, el móvil 2 es un segundo punto de acceso y la cámara izquierda, y el móvil 3 se conecta al punto de acceso como cámara derecha, y cada uno envía su imagen como un stream WebRTC.',
       },
       rover: {
         label: 'ESP32-S3',
-        sub: 'En el rover',
         blurb: 'Se conecta por Wi-Fi al punto de acceso del móvil, mueve el motor con el driver de MOSFET y devuelve los datos de los sensores por MQTT en tres paquetes a unos 10 Hz.',
       },
     },
-    flow: { out: 'Comandos', back: 'Vídeo y telemetría' },
-    telemetry: 'Telemetría',
+    telemetry: 'Datos de la ruta',
     metrics: {
       lat: 'Latitud', lon: 'Longitud', speed: 'Velocidad', alt: 'Altitud',
       temp: 'Temperatura', hum: 'Humedad', sats: 'Satélites',
     },
     brightness: 'Brillo',
-    gpsFix: 'Fix GPS',
-    cameras: 'Cámaras',
     camsAria: 'Elige la cámara principal',
-    live: 'EN VIVO',
     camAria: { day: 'Cámara {label}, ruta de día', night: 'Cámara {label}, ruta de noche' },
     feeds: {
       left: { label: 'Izquierda', phone: 'Móvil 2', note: 'El móvil 2 es el segundo punto de acceso y la cámara izquierda.', show: 'Ver la cámara izquierda (móvil 2)' },

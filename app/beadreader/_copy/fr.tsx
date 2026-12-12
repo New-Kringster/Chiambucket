@@ -22,7 +22,7 @@ const fr: BeadreaderCopy = {
   },
   chapters: 'Chapitres',
   rail: {
-    room: 'Accès privé', library: 'Reprise et thèmes', together: 'Lire ensemble', gate: 'Le filtre pimenté',
+    room: 'Accès privé', library: 'Reprise et thèmes', together: 'Lire ensemble', gate: 'Accès aux chapitres',
     books: 'Textes et webtoons', stats: 'Stats de lecture', instant: 'Hors ligne et mises à jour', stack: 'La stack',
   },
   room: {
@@ -55,11 +55,8 @@ const fr: BeadreaderCopy = {
     caption: 'Le menu pour envoyer un coucou ou un petit mot',
   },
   gate: {
-    h: 'Le filtre pimenté',
-    p: [
-      'Certains chapitres, ou certains passages dans un chapitre, sont marqués comme explicites, et l’accès à ces passages est réglé pour chaque lecteur et appliqué dans la requête à la base de données. Un lecteur sans accès ne reçoit jamais le texte filtré, même pas caché dans la réponse, donc on ne peut pas le récupérer depuis l’API brute.',
-      'Le même chapitre change selon le lecteur : avec l’accès, tu as un passage flouté qui devient net quand tu le touches, sans accès tu vois un aperçu verrouillé avec un mot pour le demander, et en mode Cal, chaque passage explicite est retiré, sans aucun marqueur ni icône de piment.',
-    ],
+    h: 'Accès aux chapitres',
+    p: 'Certains chapitres, ou certains passages dans un chapitre, sont marqués comme explicites, et l’accès à ces passages est réglé pour chaque lecteur et appliqué dans la requête à la base de données. Un lecteur sans accès ne reçoit jamais le texte filtré, même pas caché dans la réponse, donc on ne peut pas le récupérer depuis l’API brute.',
     alt: 'Une table des matières avec un chapitre explicite marqué',
     caption: 'Une table des matières avec un chapitre explicite marqué, telle que la voit un lecteur qui a l’accès',
   },
@@ -103,49 +100,10 @@ const fr: BeadreaderCopy = {
       'Comme la connexion est faite maison, tout l’accès à la base de données passe par le serveur avec le rôle de service Supabase, et chaque table a la sécurité au niveau des lignes activée sans aucune règle, donc la clé publique ne peut rien lire. Le filtre de contenu explicite vit dans la requête SQL, et le déploiement Vercel en un clic configure Supabase via l’intégration et lance les migrations pendant le build.',
     ],
   },
-
-  presence: {
-    eyebrow: 'En ligne',
-    captions: [
-      'Mara est au chapitre 12 du livre que tu lis, donc son avatar a l’anneau vert.',
-      'Touche un lecteur pour lui envoyer un coucou, qui s’affiche sur son écran puis s’efface.',
-      'Tu peux aussi envoyer un petit mot, qui disparaît en quelques secondes et n’est jamais enregistré.',
-      'Sam ouvre le même livre et a lui aussi un anneau vert.',
-    ],
-    note: 'trop bien, ce retournement !',
-    sentNote: 'je le lis en ce moment !',
-    status: {
-      mara: 'Ce livre, chapitre 12',
-      jae: 'Le Hobbit, chapitre 3',
-      samLibrary: 'Parcourt la bibliothèque',
-      samBook: 'Ce livre, chapitre 1',
-    },
-    here: 'lit ici',
-    wave: 'Envoyer un coucou à {name}',
-    sendNote: 'Envoyer un mot à {name}',
-    stepsAria: 'Étapes de la démo',
-    step: 'Étape {n} sur {total}',
-    legend: 'Un anneau vert marque un lecteur dans ton livre',
-  },
-
-  spicyGate: {
-    chapter: 'Chapitre 9',
-    passage: {
-      lead: 'Ils s’étaient tourné autour toute la soirée. Quand le dernier invité est enfin parti, la pièce est devenue silencieuse.',
-      spicy: 'Ce qui s’est passé ensuite est resté entre eux et la lueur douce du feu.',
-      trail: 'Le matin est arrivé bien trop tôt.',
-    },
-    modes: {
-      full: { label: 'Accès total', caption: 'Ce lecteur a l’accès, donc un toucher rend la ligne floutée nette.' },
-      none: { label: 'Sans accès', caption: 'Le serveur n’envoie jamais le passage verrouillé à ce lecteur.' },
-      cal: { label: 'Mode Cal', caption: 'La ligne est entièrement retirée, sans trou ni marqueur.' },
-    },
-    revealAria: 'Touche pour révéler le passage pimenté',
-    revealedAria: 'Passage pimenté révélé',
-    reveal: 'Touche pour voir',
-    locked: 'Passage pimenté. Demande l’accès à l’admin.',
-    tabsAria: 'Mode lecteur',
-    footnote: 'Le filtre est appliqué dans la requête SQL, donc le texte filtré ne quitte jamais le serveur.',
+  modes: {
+    full: { label: 'Accès total', caption: 'Ce lecteur a l’accès, donc un toucher rend la ligne floutée nette.' },
+    none: { label: 'Sans accès', caption: 'Le serveur n’envoie jamais le passage verrouillé à ce lecteur.' },
+    cal: { label: 'Mode Cal', caption: 'La ligne est entièrement retirée, sans trou ni marqueur.' },
   },
 };
 

@@ -41,7 +41,7 @@ const de: PantryCopy = {
   },
   try: {
     h: 'Ausprobieren',
-    p: <>Das ist eine Kopie vom Bildschirm des Trackers, die dieselben Schritte durchläuft. Tipp auf <b>SCAN NOW</b> und nimm ein Produkt aus dem Regal, das du vor den Scanner hältst, dann stell ein, wann es abläuft, und speicher es. Du kannst auch eine Karte nach links wischen, um sie zu löschen, und scannst du etwas, das schon auf der Liste steht, öffnet es sich stattdessen.</>,
+    p: 'Wähle ein Produkt zum Scannen, stell das Ablaufdatum ein und speichere es. Scanne es erneut, um den Eintrag zu öffnen, oder wische die Karte zum Löschen nach links.',
     note: 'Die Barcodes im Regal sind die echten EAN-13-Codes der Produkte, also kann der Tracker selbst sie von dieser Seite scannen.',
   },
   sim: {

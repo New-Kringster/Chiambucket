@@ -39,7 +39,7 @@ const nl: PantryCopy = {
   },
   try: {
     h: 'Probeer het',
-    p: <>Dit is een kopie van het scherm van de tracker die dezelfde stappen doorloopt. Tik op <b>SCAN NOW</b> en kies een product van het schap om voor de scanner te houden, stel dan in wanneer het over de datum gaat en sla het op. Je kunt ook een kaart naar links vegen om hem te wissen, en als je iets scant dat al op de lijst staat, gaat dat open.</>,
+    p: 'Kies een product om te scannen, stel de houdbaarheidsdatum in en sla het op. Scan het opnieuw om de gegevens te openen of veeg de kaart naar links om het te verwijderen.',
     note: 'De barcodes op het schap zijn de echte EAN-13-codes van de producten, dus de tracker zelf kan ze van deze pagina scannen.',
   },
   sim: {

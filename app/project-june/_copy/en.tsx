@@ -81,61 +81,47 @@ const en = {
   video: {
     h: 'Video',
     p1: 'Each phone sends its camera as its own WebRTC stream, three in total, relayed through a TURN server so the video works over mobile data.',
-    p2: 'Below is a rebuild of the console with footage from a day run and a night run, and you can select a stage of the signal path or a camera to take a closer look.',
+    p2: 'Switch cameras mid-run to see the same moment from another angle. The readings below are a snapshot from each drive.',
     systemAlt: 'Diagram of the live video system',
     routingAlt: 'Diagram of the WebRTC stream routing',
   },
-  /** the rebuilt driving console (CommandLink) */
+  /** recordings from the driving console (CommandLink) */
   console: {
-    /** follows the bold label before each blurb */
-    labelEnd: '.',
-    tag: 'Driving console',
-    /** the line beside the tag, by run */
-    rebuilt: { day: 'Rebuilt from the day run', night: 'Rebuilt from the night run' },
     toggleAria: 'Choose the day or night run',
     day: 'Day run',
     night: 'Night run',
     signalPath: 'Signal path',
     trackAria: 'Signal path from controller to rover',
-    /** the four stages of the signal path, by id; the longest blurb sizes the blurb box */
+    /** the four stages of the signal path, by id */
     nodes: {
       pad: {
         label: 'Xbox controller',
-        sub: 'Bluetooth to the console',
         blurb: 'The controller pairs with the web console over Bluetooth, and the console turns stick and trigger input into movement commands that it publishes over MQTT.',
       },
       server: {
         label: 'Server',
-        sub: 'MQTT, signalling, TURN',
         blurb: 'Mosquitto brokers the commands and the telemetry, a Node.js Socket.IO server serves the console and handles the WebRTC signalling, and CoTURN relays the video so that it works over mobile data.',
       },
       phones: {
         label: 'Three phones',
-        sub: '5G hotspot and cameras',
         blurb: 'Phone 1 is the main 5G hotspot and the front camera, Phone 2 is a second hotspot and the left camera, and Phone 3 joins the hotspot as the right camera, with each one sending its view as a WebRTC stream.',
       },
       rover: {
         label: 'ESP32-S3',
-        sub: 'On the rover',
         blurb: 'It joins the phone hotspot over Wi-Fi, drives the motor through the MOSFET driver and sends the sensor data back over MQTT in three packets at about 10 Hz.',
       },
     },
-    /** the flow key under the signal path */
-    flow: { out: 'Commands', back: 'Video and telemetry' },
-    telemetry: 'Telemetry',
+    telemetry: 'Telemetry snapshot',
     /** the telemetry readouts' names, by metric */
     metrics: {
       lat: 'Latitude', lon: 'Longitude', speed: 'Speed', alt: 'Altitude',
       temp: 'Temperature', hum: 'Humidity', sats: 'Satellites',
     },
     brightness: 'Brightness',
-    gpsFix: 'GPS fix',
-    cameras: 'Camera feeds',
     camsAria: 'Choose the main camera',
-    live: 'LIVE',
     /** the main camera's video label, by run; {label} is the camera's name */
     camAria: { day: '{label} camera, day run', night: '{label} camera, night run' },
-    /** the three cameras, by position: name, phone, note, and the thumbnail button's label */
+    /** the three cameras, by position: name, phone, note, and the angle selector’s label */
     feeds: {
       left: { label: 'Left', phone: 'Phone 2', note: 'Phone 2 is the second hotspot and the left camera.', show: 'Show the left camera (Phone 2)' },
       center: { label: 'Front', phone: 'Phone 1', note: 'Phone 1 is the main 5G hotspot and the front camera.', show: 'Show the front camera (Phone 1)' },

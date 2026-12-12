@@ -22,7 +22,7 @@ const es: BeadreaderCopy = {
   },
   chapters: 'Capítulos',
   rail: {
-    room: 'Acceso privado', library: 'Retomar y temas', together: 'Leer juntos', gate: 'El filtro picante',
+    room: 'Acceso privado', library: 'Retomar y temas', together: 'Leer juntos', gate: 'Acceso a capítulos',
     books: 'Texto y webtoons', stats: 'Estadísticas', instant: 'Offline y novedades', stack: 'El stack',
   },
   room: {
@@ -55,11 +55,8 @@ const es: BeadreaderCopy = {
     caption: 'El menú para mandar un saludo o una notita',
   },
   gate: {
-    h: 'El filtro picante',
-    p: [
-      'Algunos capítulos, o pasajes dentro de un capítulo, están marcados como explícitos, y el acceso a ellos se configura para cada lector y se impone en la consulta a la base de datos. Un lector sin acceso nunca recibe el texto filtrado, ni siquiera escondido en la respuesta, así que no se puede sacar de la API en bruto.',
-      'El mismo capítulo se ve distinto según el lector: con acceso, ves un pasaje borroso que se aclara al tocarlo, sin acceso, ves una vista previa bloqueada con una nota para pedirlo, y en modo Cal se quita cada pasaje explícito, sin marcas y sin el icono de la guindilla.',
-    ],
+    h: 'Acceso a capítulos',
+    p: 'Algunos capítulos, o pasajes dentro de un capítulo, están marcados como explícitos, y el acceso a ellos se configura para cada lector y se impone en la consulta a la base de datos. Un lector sin acceso nunca recibe el texto filtrado, ni siquiera escondido en la respuesta, así que no se puede sacar de la API en bruto.',
     alt: 'Un índice con un capítulo explícito marcado',
     caption: 'Un índice con un capítulo explícito marcado, tal como lo ve un lector con acceso',
   },
@@ -103,49 +100,10 @@ const es: BeadreaderCopy = {
       'Como el acceso es propio, todo el acceso a la base de datos se hace en el servidor con el service role de Supabase, y cada tabla tiene la seguridad a nivel de fila activada sin ninguna política, así que la clave pública no puede leer nada. El filtro de contenido explícito vive en la consulta SQL, y el despliegue en Vercel con un clic configura Supabase a través de la integración y ejecuta las migraciones durante el build.',
     ],
   },
-
-  presence: {
-    eyebrow: 'En línea',
-    captions: [
-      'Mara está en el capítulo 12 del libro que estás leyendo, así que su avatar tiene el anillo verde.',
-      'Toca a un lector para mandarle un saludo, que aparece en su pantalla y luego se desvanece.',
-      'También puedes mandar una notita, que desaparece en unos segundos y nunca se guarda.',
-      'Sam abre el mismo libro y también le sale un anillo verde.',
-    ],
-    note: '¡me encantó el giro!',
-    sentNote: '¡lo estoy leyendo!',
-    status: {
-      mara: 'Este libro, capítulo 12',
-      jae: 'El hobbit, capítulo 3',
-      samLibrary: 'Mirando la biblioteca',
-      samBook: 'Este libro, capítulo 1',
-    },
-    here: 'leyendo aquí',
-    wave: 'Saludar a {name}',
-    sendNote: 'Mandar una nota a {name}',
-    stepsAria: 'Pasos de la demo',
-    step: 'Paso {n} de {total}',
-    legend: 'Un anillo verde marca a quien lee tu libro',
-  },
-
-  spicyGate: {
-    chapter: 'Capítulo 9',
-    passage: {
-      lead: 'Se habían estado rondando toda la noche. Cuando por fin se fue el último invitado, la sala se quedó en silencio.',
-      spicy: 'Lo que pasó después quedó entre ellos y la luz tenue del fuego.',
-      trail: 'La mañana llegó demasiado pronto.',
-    },
-    modes: {
-      full: { label: 'Acceso total', caption: 'Este lector tiene acceso, así que un toque aclara la línea borrosa.' },
-      none: { label: 'Sin acceso', caption: 'El servidor nunca le envía a este lector el pasaje bloqueado.' },
-      cal: { label: 'Modo Cal', caption: 'La línea se quita por completo, sin hueco y sin marca.' },
-    },
-    revealAria: 'Toca para mostrar el pasaje picante',
-    revealedAria: 'Pasaje picante a la vista',
-    reveal: 'Toca para ver',
-    locked: 'Pasaje picante. Pídele acceso al admin.',
-    tabsAria: 'Modo de lector',
-    footnote: 'El filtro se impone en la consulta SQL, así que el texto filtrado nunca sale del servidor.',
+  modes: {
+    full: { label: 'Acceso total', caption: 'Este lector tiene acceso, así que un toque aclara la línea borrosa.' },
+    none: { label: 'Sin acceso', caption: 'El servidor nunca le envía a este lector el pasaje bloqueado.' },
+    cal: { label: 'Modo Cal', caption: 'La línea se quita por completo, sin hueco y sin marca.' },
   },
 };
 export default es;

@@ -75,14 +75,11 @@ const de: ProjectJuneCopy = {
   video: {
     h: 'Video',
     p1: 'Jedes Handy schickt seine Kamera als eigenen WebRTC-Stream, also drei insgesamt, weitergeleitet über einen TURN-Server, damit das Video auch über mobile Daten funktioniert.',
-    p2: 'Unten ist ein Nachbau der Konsole mit Aufnahmen von einer Tag- und einer Nachtfahrt, und du kannst eine Station des Signalwegs oder eine Kamera auswählen, um genauer hinzusehen.',
+    p2: 'Wechsle während der Fahrt die Kamera, um denselben Moment aus einem anderen Blickwinkel zu sehen. Die Messwerte sind eine Momentaufnahme der jeweiligen Fahrt.',
     systemAlt: 'Diagramm des Live-Video-Systems',
     routingAlt: 'Diagramm des WebRTC-Stream-Routings',
   },
   console: {
-    labelEnd: '.',
-    tag: 'Fahrkonsole',
-    rebuilt: { day: 'Nachbau der Tagfahrt', night: 'Nachbau der Nachtfahrt' },
     toggleAria: 'Tag- oder Nachtfahrt wählen',
     day: 'Tagfahrt',
     night: 'Nachtfahrt',
@@ -91,36 +88,28 @@ const de: ProjectJuneCopy = {
     nodes: {
       pad: {
         label: 'Xbox‑Controller',
-        sub: 'Bluetooth zur Konsole',
         blurb: 'Der Controller koppelt sich per Bluetooth mit der Web-Konsole, und die Konsole macht aus Stick- und Trigger-Eingaben Fahrbefehle, die sie per MQTT veröffentlicht.',
       },
       server: {
         label: 'Server',
-        sub: 'MQTT, Signaling, TURN',
         blurb: 'Mosquitto vermittelt die Befehle und die Telemetrie, ein Node.js-Socket.IO-Server liefert die Konsole aus und übernimmt das WebRTC-Signaling, und CoTURN leitet das Video weiter, damit es auch über mobile Daten funktioniert.',
       },
       phones: {
         label: 'Drei Handys',
-        sub: '5G-Hotspot und Kameras',
         blurb: 'Handy 1 ist der Haupt-Hotspot für 5G und die Frontkamera, Handy 2 ist ein zweiter Hotspot und die linke Kamera, und Handy 3 hängt sich als rechte Kamera an den Hotspot. Jedes schickt sein Bild als WebRTC-Stream.',
       },
       rover: {
         label: 'ESP32-S3',
-        sub: 'Auf dem Rover',
         blurb: 'Er verbindet sich per WLAN mit dem Hotspot des Handys, steuert den Motor über den MOSFET-Treiber und schickt die Sensordaten per MQTT in drei Paketen mit etwa 10 Hz zurück.',
       },
     },
-    flow: { out: 'Befehle', back: 'Video und Telemetrie' },
-    telemetry: 'Telemetrie',
+    telemetry: 'Messwerte der Fahrt',
     metrics: {
       lat: 'Breite', lon: 'Länge', speed: 'Tempo', alt: 'Höhe',
       temp: 'Temperatur', hum: 'Feuchte', sats: 'Satelliten',
     },
     brightness: 'Helligkeit',
-    gpsFix: 'GPS‑Fix',
-    cameras: 'Kamerabilder',
     camsAria: 'Hauptkamera wählen',
-    live: 'LIVE',
     camAria: { day: 'Kamera {label}, Tagfahrt', night: 'Kamera {label}, Nachtfahrt' },
     feeds: {
       left: { label: 'Links', phone: 'Handy 2', note: 'Handy 2 ist der zweite Hotspot und die linke Kamera.', show: 'Linke Kamera zeigen (Handy 2)' },

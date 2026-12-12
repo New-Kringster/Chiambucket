@@ -39,7 +39,7 @@ const es: ScrollRulerCopy = {
   },
   try: {
     h: 'Pruébalo',
-    p: 'Esta copia de la regla ejecuta la misma lógica que el firmware y empieza en su pantalla de calibración. Arrastra la Unit Scroll sobre la regla para hacerla rodar con la rueda presionada, que sí cuenta, o haz clic en la regla para levantarla y ponerla en otro sitio, que no cuenta. Tocar la pantalla guarda una calibración o pone la lectura a cero, y mantenerla un segundo empieza una calibración nueva.',
+    p: 'Arrastra la rueda de 0 a 10 cm y toca la pantalla para guardar. Arrástrala de nuevo para medir. Toca la regla para mover la rueda sin contar o mantén pulsada la pantalla para recalibrar.',
     note: 'Una calibración que no sea exactamente de 10 cm desvía todas las lecturas en la misma medida, aquí igual que en la regla de verdad.',
   },
   sim: {

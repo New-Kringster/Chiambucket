@@ -41,7 +41,7 @@ const es: PantryCopy = {
   },
   try: {
     h: 'Pruébalo',
-    p: <>Esta es una copia de la pantalla del control que sigue los mismos pasos. Toca <b>SCAN NOW</b> y elige un producto de la estantería para ponerlo delante del lector, luego fija cuándo caduca y guárdalo. También puedes deslizar una tarjeta hacia la izquierda para borrarla, y si escaneas algo que ya está en la lista, se abre en lugar de añadirse.</>,
+    p: 'Elige un producto para escanearlo, indica cuándo caduca y guárdalo. Vuelve a escanearlo para abrir su ficha o deslízala a la izquierda para borrarla.',
     note: 'Los códigos de barras de la estantería son los EAN-13 reales de los productos, así que el propio control puede escanearlos desde esta página.',
   },
   sim: {
