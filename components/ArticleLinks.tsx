@@ -37,12 +37,12 @@ const ICONS: Record<LinkType, ReactNode> = {
   ),
 };
 
-export default function ArticleLinks({ links }: { links: ArtLink[] }) {
+export default function ArticleLinks({ links, linkClassName }: { links: ArtLink[]; linkClassName?: string }) {
   if (!links.length) return null;
   return (
     <div className="art-links">
       {links.map((l, i) => (
-        <a key={l.url} className={`art-link${i === 0 ? ' primary' : ''}`} href={l.url} target="_blank" rel="noopener">
+        <a key={l.url} className={linkClassName ?? `art-link${i === 0 ? ' primary' : ''}`} href={l.url} target="_blank" rel="noopener">
           {l.img ? <img src={l.img} alt="" width={18} height={18} className="art-link-img" /> : ICONS[l.type]}
           <span>{l.label}</span>
         </a>

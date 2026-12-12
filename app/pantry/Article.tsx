@@ -1,8 +1,7 @@
 /* The Pantry Expiry Tracker article, rendered in any language: the English page (page.tsx) and
    app/[lang]/pantry/page.tsx both render it. Its words come from ./_copy. */
 import ArticleScrollSpy from '../../components/ArticleScrollSpy';
-import AiMark from '../../components/AiMark';
-import ArticleLinks from '../../components/ArticleLinks';
+import ProjectCover, { HardwarePlate } from '../../components/ProjectCover';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
 import FlashdeckEmbed from '../../components/FlashdeckEmbed';
 import LazyVideo from '../../components/LazyVideo';
@@ -15,9 +14,6 @@ import './pantry.css';
 
 export const URL = 'https://www.chiambucket.com/pantry';
 
-const BackArrow = () => (
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-);
 const I = '/images/pantry/';
 const REPO = 'https://github.com/New-Kringster/Pantry_tracker_code';
 const FLASHDECK = 'https://flashdeck.shebang.pro/pantry';
@@ -58,37 +54,23 @@ export default async function PantryArticle({ lang }: { lang: Lang }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ArticleScrollSpy />
 
-      <header className="art-hero">
-        <div className="art-hero-bg"><img src={I + 'cover.webp'} alt={c.hero.alt} /></div>
-        <div className="art-hero-scrim"></div>
-        <div className="art-hero-inner hp-section">
-          <a className="art-back" href={localize('/#projects', lang)}><BackArrow /> {c.hero.back}</a>
-          <div className="art-tags">
-            <AiMark project="proj-pantry" />
-            <span className="hp-md-tag internship"><i className="hp-m5" aria-hidden="true" />{c.hero.tag}</span>
-          </div>
-          <h1 className="art-title">{c.hero.title}</h1>
-          <p className="art-lead">{c.hero.lead}</p>
-          <div className="art-toolrow">
-            <span className="hp-key">{c.hero.builtWith}</span>
-            <div className="icon-stack">
-              <img src="/images/esp-icon.webp" alt="ESP32-S3" />
-              <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" />
-              <img src="/images/python-icon.webp" alt="Python" />
-              <img src="/images/docker-icon.webp" alt="Docker" />
-              <img src="/images/mosquitto-icon.svg" alt="Mosquitto MQTT" />
-            </div>
-          </div>
-          <ArticleLinks
-            links={[
-              { type: 'github', label: c.hero.links[0], url: REPO },
-              { type: 'download', label: c.hero.links[1], url: FLASHDECK },
-              { type: 'download', label: c.hero.links[2], url: REPO + '/releases/latest' },
-            ]}
-          />
-          <p className="pt-meta">{c.hero.meta}</p>
-        </div>
-      </header>
+      <ProjectCover project="pantry" lang={lang} hero={c.hero}
+        jump={{ href: '#try', label: c.hero.action }}
+        visual={
+          <HardwarePlate device="pantry" parts={c.hardware.parts} alt={c.hero.alt} />
+        }
+        links={[
+          { type: 'github', label: c.hero.links[0], url: REPO },
+          { type: 'download', label: c.hero.links[1], url: FLASHDECK },
+          { type: 'download', label: c.hero.links[2], url: REPO + '/releases/latest' },
+        ]}
+      >
+        <img src="/images/esp-icon.webp" alt="ESP32-S3" />
+        <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" />
+        <img src="/images/python-icon.webp" alt="Python" />
+        <img src="/images/docker-icon.webp" alt="Docker" />
+        <img src="/images/mosquitto-icon.svg" alt="Mosquitto MQTT" />
+      </ProjectCover>
 
       <div className="art-body hp-section">
         <aside className="art-rail">

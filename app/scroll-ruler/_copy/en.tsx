@@ -15,7 +15,8 @@ const en = {
     back: 'Back to projects',
     tag: 'Internship project',
     title: <>Scroll <em>Ruler</em></>,
-    lead: 'I built this digital ruler during my internship at M5Stack from an AtomS3R and a Unit Scroll. You press the scroll wheel down and roll it along whatever you want to measure, and the screen shows the distance in centimetres.',
+    lead: 'I turned a scroll wheel into a digital ruler. Roll it along 10 cm to calibrate it, then measure with a resolution of about 2 mm per step.',
+    action: 'Calibrate the ruler',
     builtWith: 'Built with',
     /** the key links: GitHub, Flashdeck */
     links: ['GitHub', 'Flash the firmware'],

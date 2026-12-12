@@ -11,11 +11,10 @@ const nl: BeadreaderCopy = {
     description: 'Een privé online boekenlezer, alleen op uitnodiging, gebouwd met Next.js, Supabase en Cloudflare R2, met inloggen via een toegangscode en een HMAC-ondertekende cookie, per lezer verder lezen en thema’s, live aanwezigheid, een filter voor expliciete inhoud dat SQL afdwingt, webtoons en een gedeeld dashboard met leesstatistieken.',
   },
   hero: {
-    alt: 'BeadReader op drie telefoons: het inlogscherm, een hoofdstuk en de statistiekenpagina',
     back: 'Terug naar projecten',
     tag: 'Eigen project',
     title: <>Bead<em>Reader</em></>,
-    lead: 'BeadReader is een privé online boekenlezer voor een paar vrienden, waar de admin boeken publiceert in Markdown of als webtoons met afbeeldingen, en lezers inloggen met één toegangscode. De app onthoudt waar elke lezer gebleven is, en lezers kunnen zien wie er nog meer leest, een zwaai of een kort berichtje sturen en hun voortgang vergelijken op een gedeeld statistiekendashboard.',
+    lead: 'Ik bouwde een privébibliotheek voor een paar vrienden. We lezen verder op elk apparaat, zien wie in hetzelfde hoofdstuk zit en sturen elkaar berichtjes zonder de pagina te verlaten.',
     builtWith: 'Gemaakt met',
     links: { github: 'GitHub', deploy: 'Zelf deployen' },
   },

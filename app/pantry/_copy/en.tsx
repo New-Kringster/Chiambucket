@@ -11,11 +11,12 @@ const en = {
     about: ['M5Stack CoreS3 SE', 'ESP32-S3', 'barcode scanner', 'Home Assistant', 'MQTT', 'Open Food Facts'],
   },
   hero: {
-    alt: 'The pantry tracker: a CoreS3 SE stacked on the QRCode module and its battery base, the screen glowing red while it scans',
+    alt: 'The pantry tracker: a CoreS3 SE stacked on the QRCode module and its battery base',
     back: 'Back to projects',
     tag: 'Internship project',
     title: <>Pantry <em>Expiry Tracker</em></>,
-    lead: 'I built this expiry tracker for the fridge door during my internship at M5Stack. You scan a product’s barcode and pick when it expires, and the screen always shows what to eat first, with product names in Chinese or English.',
+    lead: 'Scan a barcode, set an expiry date and stick the tracker on the fridge. The next time you open the door, the food you need to eat first is at the top of the list.',
+    action: 'Scan a product',
     builtWith: 'Built with',
     /** the key links: GitHub, Flashdeck, the latest release */
     links: ['GitHub', 'Flash the firmware', 'Server downloads'],

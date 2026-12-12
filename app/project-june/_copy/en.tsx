@@ -16,7 +16,8 @@ const en = {
     back: 'Back to projects',
     tag: 'Personal project',
     title: <>Project <em>June</em></>,
-    lead: 'I built this 5G rover because I wanted a Mars rover, and it streams three live camera feeds, GPS and sensor readings (temperature, humidity, pressure and brightness) to a web console that I drive it from.',
+    lead: 'I wanted a Mars rover. Three weeks later, I was driving mine over 5G from more than 8 km away, watching the road through three phones.',
+    action: 'Switch cameras',
     builtWith: 'Built with',
     /** the key links: GitHub, the build video */
     links: ['GitHub', 'Watch the build'],

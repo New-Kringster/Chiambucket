@@ -92,11 +92,21 @@ test('project articles', async t => {
         // Direct links should survive layout changes as earlier images load.
         await page.locator(hash + '.is-visible').waitFor();
         await page.evaluate(() => document.fonts.ready);
-        // A reveal can start during the browser's initial hash scroll.
-        await page.waitForFunction(hash => {
+        const jump = page.locator('.project-cover .pc-jump');
+        assert.equal(await jump.getAttribute('href'), hash);
+        const images = page.locator('.pc-visual img');
+        assert.ok(await images.count() > 0);
+        await images.evaluateAll(images => Promise.all(images.map(image => image.decode())));
+        assert.ok(await page.locator('.project-cover h1').evaluate(el => el.scrollWidth <= el.clientWidth));
+        // Check the original deep link, then follow the same link from the cover.
+        const headingInView = hash => {
           const top = document.querySelector(hash + ' h2').getBoundingClientRect().top;
           return top >= 50 && top < 220;
-        }, hash);
+        };
+        await page.waitForFunction(headingInView, hash);
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        await jump.click();
+        await page.waitForFunction(headingInView, hash);
         await check(page);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       });

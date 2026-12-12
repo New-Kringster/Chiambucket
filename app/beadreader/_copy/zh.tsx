@@ -11,11 +11,10 @@ const zh: BeadreaderCopy = {
     description: '一个只限受邀者使用的私人在线电子书阅读器，用 Next.js、Supabase 和 Cloudflare R2 搭建，通过 HMAC 签名的 cookie 用访问码登录，有按读者保存的阅读进度和主题、实时在线状态、在 SQL 里把关的成人内容限制、条漫，以及一个共享的阅读统计仪表盘。',
   },
   hero: {
-    alt: '三台手机上的 BeadReader：登录界面、一个章节和统计页面',
     back: '返回项目',
     tag: '个人项目',
     title: <>Bead<em>Reader</em></>,
-    lead: 'BeadReader 是一个给几个朋友用的私人在线电子书阅读器，管理员用 Markdown 或图片条漫的形式发布书，读者用一个访问码登录。它会记住每个读者读到了哪里，读者还能看到还有谁在读，给对方挥挥手或者发一条短消息，并在共享的统计仪表盘上比比进度。',
+    lead: '我给几个朋友建了一座私人图书馆。换台设备也能接着上次的进度读，还能看到谁在读同一章，直接在书页里互发短消息。',
     builtWith: '使用工具',
     links: { github: 'GitHub', deploy: '自己部署' },
   },

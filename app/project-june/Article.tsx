@@ -1,8 +1,7 @@
 /* The Project June article, rendered in any language: the English page (page.tsx) and
    app/[lang]/project-june/page.tsx both render it. Its words come from ./_copy. */
 import ArticleScrollSpy from '../../components/ArticleScrollSpy';
-import ArticleLinks from '../../components/ArticleLinks';
-import AiMark from '../../components/AiMark';
+import ProjectCover from '../../components/ProjectCover';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
 import LazyVideo from '../../components/LazyVideo';
 import CommandLink from './CommandLink';
@@ -13,9 +12,6 @@ import { HTML_LANG, SITE, localize, type Lang } from '@/lib/i18n';
 export const URL = 'https://www.chiambucket.com/project-june';
 const REPO = 'https://github.com/New-Kringster/ProjectJune';
 
-const BackArrow = () => (
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-);
 const clip = (n: number) => ({
   webm: `/images/ProjJune${n}.webm`,
   mp4: `/images/ProjJune${n}.mp4`,
@@ -54,36 +50,23 @@ export default async function ProjectJuneArticle({ lang }: { lang: Lang }) {
       <ArticleScrollSpy />
 
       {/* ── Feature hero ── */}
-      <header className="art-hero">
-        <div className="art-hero-bg"><img src="/images/covers/june.webp" alt={c.hero.alt} /></div>
-        <div className="art-hero-scrim"></div>
-        <div className="art-hero-inner hp-section">
-          <a className="art-back" href={localize('/#projects', lang)}><BackArrow /> {c.hero.back}</a>
-          <div className="art-tags">
-            <AiMark project="proj-june" lang={lang} />
-            <span className="hp-md-tag personal">{c.hero.tag}</span>
-          </div>
-          <h1 className="art-title">{c.hero.title}</h1>
-          <p className="art-lead">{c.hero.lead}</p>
-          <div className="art-toolrow">
-            <span className="hp-key">{c.hero.builtWith}</span>
-            <div className="icon-stack">
-              <img src="/images/ps-pf-icon.webp" alt="Photoshop" />
-              <img src="/images/vscode-icon.webp" alt="VS Code" />
-              <img src="/images/onshape-icon.webp" alt="Onshape" />
-              <img src="/images/Kicad-icon.webp" alt="KiCAD" />
-              <img src="/images/esp-icon.webp" alt="ESP32" />
-              <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" />
-            </div>
-          </div>
-          <ArticleLinks
-            links={[
-              { type: 'github', label: c.hero.links[0], url: REPO },
-              { type: 'video', label: c.hero.links[1], url: 'https://youtu.be/MnkJsx-nwoE' },
-            ]}
-          />
-        </div>
-      </header>
+      <ProjectCover project="june" lang={lang} hero={c.hero}
+        jump={{ href: '#Livestr', label: c.hero.action }}
+        visual={
+          <img src="/images/home/june-night.webp" alt={c.hero.alt} fetchPriority="high" />
+        }
+        links={[
+          { type: 'github', label: c.hero.links[0], url: REPO },
+          { type: 'video', label: c.hero.links[1], url: 'https://youtu.be/MnkJsx-nwoE' },
+        ]}
+      >
+        <img src="/images/ps-pf-icon.webp" alt="Photoshop" />
+        <img src="/images/vscode-icon.webp" alt="VS Code" />
+        <img src="/images/onshape-icon.webp" alt="Onshape" />
+        <img src="/images/Kicad-icon.webp" alt="KiCAD" />
+        <img src="/images/esp-icon.webp" alt="ESP32" />
+        <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" />
+      </ProjectCover>
 
       {/* ── Body ── */}
       <div className="art-body hp-section">

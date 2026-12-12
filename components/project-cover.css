@@ -1,0 +1,92 @@
+.project-cover {
+  --accent: #a5dcff;
+  position: relative; isolation: isolate; overflow: hidden;
+  background: radial-gradient(ellipse at 75% 40%, #203849, transparent 60%), #0b1520;
+  color: #f7f6ec; font-family: var(--hs-sans), sans-serif;
+}
+.project-cover.pc-pantry { --accent: #b1e9c5; background: radial-gradient(ellipse at 75% 40%, #25483e, transparent 62%), #0b1b1a; }
+.project-cover.pc-june { --accent: #ffba82; background: #100f0f; }
+.project-cover.pc-beadreader { --accent: #ffc98d; background: radial-gradient(ellipse at 74% 44%, #694328, transparent 58%), #201711; }
+.project-cover .pc-inner {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); column-gap: 4%;
+  grid-template-areas: 'top top' 'copy art' 'credits credits'; align-items: center;
+  padding-top: clamp(94px, 11vh, 130px); padding-bottom: 24px;
+}
+.pc-top, .pc-tools, .pc-credits, .pc-actions, .pc-top a { display: flex; align-items: center; }
+.pc-top, .pc-credits { gap: 18px; justify-content: space-between; color: #d3d3cc; font: 500 .87rem/1.4 var(--hs-sans), sans-serif; }
+.pc-top { grid-area: top; }
+.pc-top a, .pc-top span, .pc-credits > span, .pc-tools > span { font: inherit; }
+.pc-top a { gap: 8px; color: inherit; min-height: 44px; }
+.pc-top a:hover { color: var(--accent); }
+.pc-top > span { text-align: right; }
+.pc-top .hp-m5 { vertical-align: middle; margin-inline-end: 6px; }
+.pc-top a span, .pc-jump span { font-size: 1.25rem; line-height: 1; }
+.pc-copy { grid-area: copy; padding: 50px 0 60px; position: relative; }
+.pc-copy h1 { font: 650 clamp(52px, 6.7vw, 96px)/.99 var(--hs-sans),sans-serif; letter-spacing: -.04em; text-wrap: balance; overflow-wrap: anywhere; }
+.pc-copy h1 em { color: var(--accent); font: inherit; }
+.pc-june .pc-copy h1 em { display: block; }
+.pc-june .pc-copy h1 { font-size: clamp(72px, 8.8vw, 126px); }
+.pc-pantry .pc-copy h1 { font-size: clamp(46px, 5.3vw, 78px); }
+.pc-beadreader .pc-copy h1, .pc-ruler .pc-copy h1 { font-size: clamp(50px, 6.2vw, 88px); }
+.pc-beadreader .pc-copy h1 em { font: italic 400 1.09em/.9 var(--hs-serif), Georgia,serif; }
+.pc-copy p { margin: 24px 0 30px; color: #e1e1dc; font: 400 clamp(17px, 1.45vw, 21px)/1.55 var(--hs-sans),sans-serif; max-width: 45ch; text-wrap: pretty; }
+.pc-actions, .pc-actions .art-links { flex-wrap: wrap; gap: 4px 18px; }
+.pc-actions .art-links { display: flex; margin: 0; }
+.pc-resource, .pc-jump {
+  box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  font: 600 .9rem/1.3 var(--hs-sans), sans-serif;
+}
+.pc-resource { color: #f2f2ec; }
+.pc-resource span { font: inherit; }
+.pc-resource:hover { color: var(--accent); }
+.pc-jump { gap: 14px; padding: 11px 18px; border-radius: 8px; background: var(--accent); color: #121518; }
+.pc-jump:hover { background: #fff; }
+.project-cover a:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+.pc-credits { grid-area: credits; border-top: 1px solid #ffffff40; padding-top: 16px; color: #c3c9cd; font-size: .81rem; }
+.pc-credits .ai-mark { --ai-h: 50px; margin-left: auto; }
+.pc-tools { gap: 16px; flex: none; }
+.pc-visual { grid-area: art; position: relative; }
+.pc-june .pc-visual { position: absolute; grid-area: auto; z-index: -1; inset: 0 calc((100% - 100vw) / 2) 0 23%; }
+.pc-june .pc-visual img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; filter: brightness(1.2); }
+.pc-june .pc-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#100f0f 2%,#100f0fcb 19%,transparent 55%), linear-gradient(#100f0f85,transparent 28%,transparent 68%,#100f0f 99%); }
+.pc-june .pc-copy { padding-block: clamp(44px, 4vw, 72px); }
+.pc-june .pc-inner { isolation: isolate; }
+.pc-plate {
+  position: relative; width: 100%; aspect-ratio: 560 / 540; color: var(--accent);
+  container-type: inline-size;
+}
+.pc-plate::before {
+  content: ''; position: absolute; inset: -12% -18%;
+  background-image: linear-gradient(#ffffff12 1px, transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);
+  background-size: 32px 32px; mask-image: radial-gradient(ellipse,#000 34%,transparent 72%);
+}
+.pc-plate img { position: absolute; width: 76%; height: 76%; inset: 12%; object-fit: contain; filter: drop-shadow(0 28px 22px #0006); }
+.pc-plate svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pc-label { position: absolute; font: 500 clamp(11px, 2.45cqw, 15px)/1.25 var(--hs-sans),sans-serif; text-shadow: 0 1px 3px #000; }
+.pc-label-0 { bottom: 89%; left: 3%; }
+.pc-label-1 { top: 90%; right: 3%; max-width: 46%; text-align: right; }
+.pc-label-2 { top: 90%; left: 3%; max-width: 46%; }
+.pc-pages { position: relative; width: 100%; aspect-ratio: 1.08; }
+.pc-pages img { position: absolute; width: 47%; border-radius: 4% / 2.5%; box-shadow: 0 24px 44px -12px #10090699; }
+.pc-pages img:first-child { left: 2%; top: 11%; transform: rotate(-9deg); }
+.pc-pages img:nth-child(2) { left: 26.5%; top: 6%; z-index: 1; }
+.pc-pages img:last-child { right: 0; top: 40%; width: 39%; z-index: 2; transform: rotate(7deg); }
+@media (max-width: 900px) {
+  .project-cover .pc-inner { grid-template-areas: 'top' 'art' 'copy' 'credits'; grid-template-columns: minmax(0,1fr); padding-top: 72px; }
+  .pc-top { position: relative; z-index: 1; font-size: .8rem; }
+  .pc-visual { justify-self: center; width: min(100%,380px); }
+  .pc-copy, .pc-june .pc-copy { padding-block: 16px 32px; }
+  .pc-copy p { margin: 16px 0 20px; }
+  .pc-copy h1, .pc-june .pc-copy h1, .pc-beadreader .pc-copy h1, .pc-ruler .pc-copy h1 { font-size: clamp(42px, 13vw, 76px); }
+  .pc-pantry .pc-copy h1 { font-size: clamp(36px, 10.2vw, 64px); }
+  .pc-actions, .pc-actions .art-links { gap: 4px 11px; }
+  .pc-resource, .pc-jump { font-size: .82rem; }
+  .pc-jump { padding-inline: 14px; gap: 10px; }
+  .pc-credits { flex-wrap: wrap; gap: 12px; }
+  .pc-credits > span { order: 3; width: 100%; }
+  .pc-june .pc-visual { grid-area: art; width: 100vw; height: min(72vw,400px); position: relative; inset: auto; margin: -36px 0 -14px; }
+  .pc-june .pc-visual img { object-position: center 62%; }
+  .pc-june .pc-visual::after { background: linear-gradient(#100f0f,transparent 32%,transparent 68%,#100f0f); }
+  .pc-june .pc-copy h1 em { display: inline; }
+  .pc-pages { width: 88%; margin: 6px auto; }
+}

@@ -12,11 +12,10 @@ const de: BeadreaderCopy = {
     description: 'Eine private Online-Lese-App für Bücher, nur auf Einladung, gebaut mit Next.js, Supabase und Cloudflare R2. Mit Login per Zugangscode über ein HMAC-signiertes Cookie, Lesestand und Themes für jeden Leser, Live-Anwesenheit, einer Sperre für explizite Inhalte direkt in SQL, Webtoons und einem gemeinsamen Dashboard mit Lesestatistik.',
   },
   hero: {
-    alt: 'BeadReader auf drei Handys: der Login-Bildschirm, ein Kapitel und die Statistikseite',
     back: 'Zu den Projekten',
     tag: 'Eigenes Projekt',
     title: <>Bead<em>Reader</em></>,
-    lead: 'BeadReader ist eine private Online-Lese-App für ein paar Freunde. Der Admin veröffentlicht Bücher in Markdown oder als Webtoons aus Bildern, und die Leser melden sich mit einem einzigen Zugangscode an. Die App merkt sich, wo jeder aufgehört hat, und man sieht, wer sonst gerade liest, kann ein Winken oder eine kurze Notiz schicken und den Fortschritt auf einem gemeinsamen Statistik-Dashboard vergleichen.',
+    lead: 'Ich habe eine private Bibliothek für ein paar Freunde gebaut. Wir können auf jedem Gerät weiterlesen, sehen, wer im selben Kapitel ist, und direkt auf der Seite kurze Nachrichten austauschen.',
     builtWith: 'Gebaut mit',
     links: { github: 'GitHub', deploy: 'Selbst deployen' },
   },

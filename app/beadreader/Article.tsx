@@ -1,8 +1,7 @@
 /* The BeadReader article, rendered in any language: the English page (page.tsx) and
    app/[lang]/beadreader/page.tsx both render it. Its words come from ./_copy. */
 import ArticleScrollSpy from '../../components/ArticleScrollSpy';
-import ArticleLinks from '../../components/ArticleLinks';
-import AiMark from '../../components/AiMark';
+import ProjectCover from '../../components/ProjectCover';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
 import { loadBeadreaderCopy } from './_copy';
 import { HTML_LANG, localize, type Lang } from '@/lib/i18n';
@@ -13,10 +12,6 @@ const DEPLOY_URL =
 
 /* the chapter rail, by section id */
 const RAIL = ['room', 'library', 'together', 'gate', 'books', 'stats', 'instant', 'stack'] as const;
-
-const BackArrow = () => (
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-);
 
 export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
   const c = await loadBeadreaderCopy(lang);
@@ -38,38 +33,26 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
       <ArticleScrollSpy />
 
       {/* ── Feature hero ── */}
-      <header className="art-hero br-hero">
-        <div className="art-hero-bg"><img src="/images/covers/beadreader.webp" alt={c.hero.alt} /></div>
-        <div className="art-hero-scrim"></div>
-        <div className="art-hero-inner hp-section">
-          <a className="art-back" href={localize('/#projects', lang)}><BackArrow /> {c.hero.back}</a>
-          <div className="art-tags">
-            <AiMark project="proj-beadreader" />
-            <span className="hp-md-tag personal">{c.hero.tag}</span>
+      <ProjectCover project="beadreader" lang={lang} hero={c.hero}
+        jump={{ href: '#together', label: c.together.h }}
+        visual={
+          <div className="pc-pages">
+            <img src="/images/beadreader/contents-dark.webp" alt={c.gate.alt} />
+            <img src="/images/beadreader/reader-paper.webp" alt={c.library.figs[0].alt} fetchPriority="high" />
+            <img src="/images/beadreader/stats-overview-light.webp" alt={c.stats.figs[0].alt} />
           </div>
-          {/* On desktop the cover art carries the BeadReader wordmark, so this title is
-              hidden there (kept for SEO/a11y). On phones the wide promo crops out its own
-              wordmark, so the title becomes visible and leads instead. */}
-          <h1 className="art-title br-hero-title">{c.hero.title}</h1>
-          <p className="art-lead">{c.hero.lead}</p>
-          <div className="art-toolrow">
-            <span className="hp-key">{c.hero.builtWith}</span>
-            <div className="icon-stack">
-              <img src="/images/nextjs-icon.webp" alt="Next.js" />
-              <img src="/images/typescript-icon.webp" alt="TypeScript" />
-              <img src="/images/supabase-icon.webp" alt="Supabase" />
-              <img src="/images/tailwind-icon.webp" alt="Tailwind CSS" />
-              <img src="/images/cloudflare-icon.webp" alt="Cloudflare R2" />
-            </div>
-          </div>
-          <ArticleLinks
-            links={[
-              { type: 'github', label: c.hero.links.github, url: 'https://github.com/New-Kringster/BeadReader' },
-              { type: 'demo', label: c.hero.links.deploy, url: DEPLOY_URL },
-            ]}
-          />
-        </div>
-      </header>
+        }
+        links={[
+          { type: 'github', label: c.hero.links.github, url: 'https://github.com/New-Kringster/BeadReader' },
+          { type: 'demo', label: c.hero.links.deploy, url: DEPLOY_URL },
+        ]}
+      >
+        <img src="/images/nextjs-icon.webp" alt="Next.js" />
+        <img src="/images/typescript-icon.webp" alt="TypeScript" />
+        <img src="/images/supabase-icon.webp" alt="Supabase" />
+        <img src="/images/tailwind-icon.webp" alt="Tailwind CSS" />
+        <img src="/images/cloudflare-icon.webp" alt="Cloudflare R2" />
+      </ProjectCover>
 
       <style>{`
         .br-article .art-section { scroll-margin-top: 96px; }
@@ -90,17 +73,6 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
           .br-feature { grid-template-columns: minmax(0, 1fr); gap: 18px; }
           .br-feature .art-fig { max-width: 440px; }
           .br-feature dl { margin-bottom: 0; }
-        }
-        /* Desktop: the promo cover shows its own wordmark, so the h1 is hidden
-           (present for SEO/a11y). The image is nudged so the wordmark clears the nav. */
-        .br-hero .art-hero-bg img { object-position: center 22%; }
-        .br-hero .br-hero-title { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-        /* Phones: the promo wordmark is too wide to fit a phone screen, so zoom the
-           backdrop into the phone mockups (pushing the baked wordmark out of frame)
-           and let the real gradient title lead instead. */
-        @media (max-width: 760px) {
-          .br-hero .art-hero-bg img { object-position: center; transform: scale(1.75); transform-origin: 66% 84%; }
-          .br-hero .br-hero-title { position: static; width: auto; height: auto; padding: 0; margin: 0; overflow: visible; clip: auto; white-space: normal; border: 0; }
         }
       `}</style>
 
