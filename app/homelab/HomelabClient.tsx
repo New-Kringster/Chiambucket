@@ -149,6 +149,7 @@ function HomelabBody({ c }: { c: HomelabCopy }) {
               <img src="/images/homelab/tubs/wordmark.png" alt={c.tubs.title} loading="lazy" />
             </h2>
             <p className="hx-tubs-lead">{c.tubs.lead}</p>
+            <p className="hx-tubs-status">{c.tubs.status}</p>
           </div>
           <div>
             {c.tubs.body.map(p => <p className="hx-tubs-p" key={p}>{p}</p>)}

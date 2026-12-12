@@ -235,6 +235,7 @@ const es: HomelabCopy = {
   tubs: {
     title: 'Shebang Tubs',
     lead: 'Creé Tubs para poder mover una aplicación a otro servidor junto con su base de datos y sus archivos.',
+    status: 'Shebang Tubs sigue en desarrollo. Pronto estará disponible una versión preliminar.',
     body: [
       'Cada aplicación vive en una carpeta llamada tub. Puedo desplegarla desde GitHub, ver el tráfico en el panel y restaurar una instantánea si falla una actualización.',
       'Estoy preparando tres plantillas para la línea de comandos. Una crea un sitio estático, otra guarda las respuestas de un formulario y la tercera configura una aplicación con Postgres.',

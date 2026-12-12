@@ -234,6 +234,7 @@ const zh: HomelabCopy = {
   tubs: {
     title: 'Shebang Tubs',
     lead: '我开发 Tubs，是为了把应用连同数据库和文件一起搬到另一台服务器上。',
+    status: 'Shebang Tubs 仍在开发中，早期预览版即将推出。',
     body: [
       '每个应用都放在一个叫 tub 的文件夹里。我可以直接从 GitHub 部署，在控制面板里查看流量，更新出问题时还能从快照恢复。',
       '我正在做三套命令行模板，分别用来创建静态网站、保存表单提交的内容，以及搭建使用 Postgres 的应用。',

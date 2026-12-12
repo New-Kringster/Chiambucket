@@ -235,6 +235,7 @@ const nl: HomelabCopy = {
   tubs: {
     title: 'Shebang Tubs',
     lead: 'Ik heb Tubs gebouwd om een app samen met de database en bestanden naar een andere server te verplaatsen.',
+    status: 'Shebang Tubs is nog in ontwikkeling. Binnenkort is er een eerste preview beschikbaar.',
     body: [
       'Elke app staat in een map die ik een tub noem. Ik kan de app vanuit GitHub uitrollen, het verkeer op het dashboard volgen en een snapshot terugzetten als een update misgaat.',
       'Ik werk aan drie sjablonen voor de opdrachtregel. Het eerste maakt een statische site, het tweede slaat ingevulde formulieren op en het derde zet een app met Postgres op.',

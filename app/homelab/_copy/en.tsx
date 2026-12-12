@@ -249,6 +249,7 @@ const en = {
   tubs: {
     title: 'Shebang Tubs',
     lead: 'I built Tubs so I could move an app to another server and take its database and files with it.',
+    status: 'Shebang Tubs is still in development. An early preview will be available soon.',
     body: [
       'Each app lives in a folder called a tub. I can deploy it from GitHub, watch traffic in the dashboard and restore a snapshot if an update goes wrong.',
       'I’m working on three starters for the command line. One creates a static site, one saves form submissions and one sets up an app with Postgres.',
