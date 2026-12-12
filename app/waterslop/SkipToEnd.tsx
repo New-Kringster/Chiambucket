@@ -12,15 +12,24 @@ import { useEffect, useRef, useState } from 'react';
    stages to keep their dots and the film its player bar clear of it. On phones it
    rises above the film's player bar while the film fills the screen. Its two
    labels come from the page's copy. */
-export default function SkipToEnd({ target = 'conclusion', t }: { target?: string; t: { toEnd: string; toTop: string } }) {
+type Props = {
+  target?: string;
+  t: { toEnd: string; toTop: string };
+  label: string;
+  chapters: { id: string; title: string; numeral: string }[];
+};
+
+export default function SkipToEnd({ target = 'conclusion', t, label, chapters }: Props) {
   const [show, setShow] = useState(false);
   const [atEnd, setAtEnd] = useState(false);
   const [lift, setLift] = useState(false);
-  const btn = useRef<HTMLButtonElement>(null);
+  const btn = useRef<HTMLDivElement>(null);
+  const [current, setCurrent] = useState(0);
 
   useEffect(() => {
     let raf = 0;
     const html = document.documentElement;
+    const sections = chapters.map(({ id }) => document.getElementById(id));
     const check = () => {
       raf = 0;
       const end = document.getElementById(target);
@@ -28,6 +37,10 @@ export default function SkipToEnd({ target = 'conclusion', t }: { target?: strin
       if (!end) return;
       const past = hero ? hero.getBoundingClientRect().bottom < window.innerHeight * 0.4 : window.scrollY > window.innerHeight;
       const ending = end.getBoundingClientRect().top <= window.innerHeight * 0.6;
+      // A pinned chapter may be many screens tall. Use its start, not a
+      // percentage of its area, to identify the section under the reader.
+      const upcoming = sections.findIndex(s => s && s.getBoundingClientRect().top > innerHeight * 0.4);
+      setCurrent(upcoming === -1 ? sections.length - 1 : Math.max(0, upcoming - 1));
       setShow(past);
       setAtEnd(ending);
       // the stages and the film make room only while it can sit over them
@@ -48,7 +61,7 @@ export default function SkipToEnd({ target = 'conclusion', t }: { target?: strin
       if (raf) cancelAnimationFrame(raf);
       html.removeAttribute('data-ws-skip'); html.style.removeProperty('--ws-skip-w'); html.style.removeProperty('--ws-skip-x');
     };
-  }, [target]);
+  }, [target, chapters]);
 
   const travel = () => {
     const html = document.documentElement;
@@ -84,22 +97,49 @@ export default function SkipToEnd({ target = 'conclusion', t }: { target?: strin
 
   return (
     <>
-      <button ref={btn} type="button" className={`ws-skip${show ? ' on' : ''}${lift ? ' lift' : ''}${atEnd ? ' top' : ''}`} onClick={atEnd ? toTop : skip} tabIndex={show ? 0 : -1} aria-hidden={!show}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l6 6 6-6M6 13l6 6 6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        <span>{atEnd ? t.toTop : t.toEnd}</span>
-      </button>
+      <div ref={btn} className={`ws-skip${show ? ' on' : ''}${lift ? ' lift' : ''}`} inert={!show}>
+        <button type="button" popoverTarget="ws-index" aria-label={label} title={label}>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M2 4h2m2 0h10M2 9h2m2 0h10M2 14h2m2 0h10" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+          <span>{chapters[current].numeral}</span>
+        </button>
+        <button type="button" onClick={atEnd ? toTop : skip} title={atEnd ? t.toTop : t.toEnd} aria-label={atEnd ? t.toTop : t.toEnd}>
+          <span>{atEnd ? t.toTop : t.toEnd}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ transform: atEnd ? 'rotate(180deg)' : undefined }}>
+            <path d="M6 6l6 6 6-6M6 13l6 6 6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <nav popover="auto" id="ws-index" aria-label={label} onClick={event => {
+        if (!(event.target as Element).closest('a')) return;
+        travel();
+        event.currentTarget.hidePopover();
+      }}>
+        {chapters.map(({ id, title, numeral }, i) => (
+          <a key={id} href={`#${id}`} aria-current={i === current ? 'location' : undefined}>
+            <span>{numeral}</span>{title}
+          </a>
+        ))}
+      </nav>
       <style>{`
-        .ws-skip { position: fixed; z-index: 60; left: clamp(14px, 1.6vw, 28px); bottom: max(20px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 13px; border: 1px solid #d8cbb859; border-radius: 999px; background: #181716d9; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #d8cbb8; font: 500 12.5px/1 Manrope, Arial, sans-serif; letter-spacing: 0.02em; cursor: pointer; box-shadow: 0 10px 26px -12px #000c; opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), bottom 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.15s, color 0.15s; }
-        .ws-skip.on { opacity: 1; transform: none; pointer-events: auto; }
-        .ws-skip:hover { background: #2a2724ee; color: #fff0db; }
-        .ws-skip:active { transform: scale(0.97); }
-        .ws-skip:focus-visible { outline: 1px solid #d8cbb8; outline-offset: 3px; }
-        .ws-skip svg { flex: none; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
-        .ws-skip.top svg { transform: rotate(180deg); }
+        .ws-skip { position: fixed; z-index: 60; left: clamp(14px, 1.6vw, 28px); bottom: max(20px, env(safe-area-inset-bottom)); display: flex; align-items: center; border: 1px solid #d8cbb85c; border-radius: 24px; background: #181716f5; color: #d8cbb8; opacity: 0; pointer-events: none; transition: opacity .2s, bottom .25s; }
+        .ws-skip.on { opacity: 1; pointer-events: auto; }
+        .ws-skip button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: none; border: 0; min-height: 44px; min-width: 44px; padding: 0 13px; font: 600 12px/1.2 var(--sans); }
+        .ws-skip button:first-child { min-width: 78px; color: #ff9b7d; font: 14px var(--serif); }
+        .ws-skip button + button { border-left: 1px solid var(--line); }
+        .ws-skip button:hover { color: var(--hi); }
+        #ws-index { position: fixed; inset: auto auto max(76px,calc(env(safe-area-inset-bottom) + 56px)) clamp(12px,1.6vw,28px); margin: 0; width: min(350px,92vw); max-height: calc(100dvh - 170px); overflow: auto; overscroll-behavior: contain; padding: 12px 20px; background: #211f1d; color: var(--ink); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 12px 50px #0008; }
+        #ws-index a { display: flex; align-items: center; gap: 10px; min-height: 42px; font: 500 14px var(--sans); }
+        #ws-index a + a { border-top: 1px solid var(--line); }
+        #ws-index a span { width: 32px; font-family: var(--serif); }
+        #ws-index a:is(:hover,[aria-current]) { color: #ff9b7d; }
         /* the pinned stages keep their progress dots clear of it */
         html[data-ws-skip="on"] .ws-stage-dots { left: calc(var(--ws-skip-x, 20px) + var(--ws-skip-w, 150px) + 24px); width: min(28vw, 380px); }
         @media (max-width: 900px) {
-          .ws-skip { left: 12px; bottom: max(16px, env(safe-area-inset-bottom)); min-height: 38px; padding: 0 12px 0 10px; font-size: 11.5px; }
+          .ws-skip { left: 12px; bottom: max(16px, env(safe-area-inset-bottom)); }
+          .ws-skip button + button span { display: none; }
+          .ws-skip.lift + #ws-index { bottom: 144px; max-height: calc(100dvh - 228px); }
           /* above the film's two-row player bar while the film fills the screen */
           .ws-skip.lift { bottom: 88px; }
           html[data-ws-skip="on"] .ws-stage-dots { left: calc(var(--ws-skip-x, 12px) + var(--ws-skip-w, 120px) + 14px); width: max(60px, calc(100vw - var(--ws-skip-w, 120px) - 150px)); }

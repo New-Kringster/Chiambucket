@@ -38,7 +38,8 @@ const fr: WaterslopCopy = {
     label: 'OCR Reader',
     labelSub: 'OCR de compteur d’eau sur ESP32-S3 · NYP ECE · 2026',
     title: ['OCR', 'Reader'],
-    lead: 'OCR Reader est un lecteur de compteur d’eau par OCR et par vision, peu coûteux et basse consommation. Un réseau de neurones de 693K paramètres, DrumNet V10, tourne entièrement sur l’ESP32-S3 du lecteur, où il trouve la fenêtre des chiffres, lit chaque tambour et envoie le nombre à la maison en LoRaWAN en environ 2 secondes. L’objectif, c’est 99 % de précision avec 2 ans de batterie, et la version actuelle lit correctement 56 % des relevés, avec des pistes pour faire mieux.',
+    lead: 'Je voulais relever un compteur d’eau à distance sans le remplacer. J’ai donc construit une caméra sur batterie qui se fixe sur le cadran. Sur un ESP32-S3, DrumNet lit les six chiffres en deux secondes environ. Seul le relevé est transmis par LoRaWAN.',
+    inspect: 'Sélectionne un chiffre pour l’agrandir. Les pourcentages indiquent le degré de confiance de DrumNet pour chaque chiffre.',
     contentsAria: 'Chapitres',
     start: 'Commencer',
     report: 'Le rapport',
@@ -300,7 +301,7 @@ const fr: WaterslopCopy = {
   /* ── Chapitre IV : MeterSim ── */
   metersim: {
     cover: {
-      title: 'MeterSim', lines: ['Meter', 'Sim'],
+      title: 'MeterSim',
       contents: ['Un compteur simulé', 'Conçu pour les agents', 'Modèles et préréglages', 'Tambours à mi-course', 'Météo et surfaces', 'Évaluation sans surveillance'],
       lede: 'MeterSim dessine un compteur d’eau sur une tablette, pour qu’une vraie caméra puisse collecter des relevés étiquetés sans que personne ne surveille.',
     },
@@ -358,7 +359,7 @@ const fr: WaterslopCopy = {
   /* ── Chapitre V : SimGen2 ── */
   simgen2: {
     cover: {
-      title: 'SimGen2', lines: ['Sim', 'Gen2'],
+      title: 'SimGen2',
       contents: ['Six étapes', 'Le réel sur le synthétique', 'Compare toi-même'],
       lede: 'SimGen2 crée des captures synthétiques qui ont l’air prises par la caméra du lecteur elle-même, en environ 2 s chacune, presque 5× plus vite qu’une vraie capture.',
     },
@@ -402,7 +403,7 @@ const fr: WaterslopCopy = {
   /* ── Chapitre VI : les agents ── */
   agents: {
     cover: {
-      title: 'Workflow agentique', lines: ['Workflow', 'agentique'],
+      title: 'Workflow agentique',
       contents: ['La boucle', 'Six agents', 'Ressources et planificateur', 'Géré avec T3 Code'],
       lede: 'Six agents ont entraîné et testé les lecteurs en même temps, en partageant un seul planificateur pour la puissance de calcul et le banc de test.',
     },
@@ -468,7 +469,7 @@ const fr: WaterslopCopy = {
   /* ── Chapitre VII : firmware ── */
   firmware: {
     cover: {
-      title: 'Firmware', lines: ['Firmware', 'du lecteur'],
+      title: 'Firmware',
       contents: ['Écrit par un agent', 'Un cycle de réveil', 'Le tableau de bord'],
       lede: 'En un cycle de réveil, le lecteur se réveille, capture le compteur, lit les tambours, envoie le nombre à la maison et se rendort.',
     },
@@ -522,7 +523,7 @@ const fr: WaterslopCopy = {
   /* ── Chapitre VIII : énergie ── */
   power: {
     cover: {
-      title: 'Économie d’énergie', lines: ['Économiser', 'l’énergie'],
+      title: 'Économie d’énergie',
       contents: ['Sous-échantillonnage', 'Modes de capture côte à côte', 'Gradation PWM', 'Niveaux de gris', 'INT8 et calcul vectoriel', 'Matériel'],
       lede: 'Chaque étape du cycle de réveil a été allégée pour viser 2 ans d’autonomie, avec des captures plus petites, une lumière plus douce et des calculs en entiers.',
     },
@@ -594,7 +595,7 @@ const fr: WaterslopCopy = {
   /* ── Chapitre IX : caméra ── */
   camera: {
     cover: {
-      title: 'Choix de caméra', lines: ['Choix de', 'caméra'],
+      title: 'Choix de caméra',
       contents: ['Deux objectifs OV2640', 'Le test de mise au point'],
       lede: 'J’ai testé deux objectifs OV2640 face à des mires de mise au point à 3, 4 et 6 cm.',
     },
@@ -643,7 +644,7 @@ const fr: WaterslopCopy = {
   /* ── Chapitre X : Prototype V2 et boîtier ── */
   proto: {
     cover: {
-      title: 'Prototype V2', lines: ['Prototype', 'V2'],
+      title: 'Prototype V2',
       contents: ['Un Prototype V1 miniaturisé', 'La taille d’une carte de dev', 'Le boîtier et l’adaptateur'],
       lede: 'Le Prototype V2, c’est le Prototype V1 réduit à la taille d’une carte de développement, dans un boîtier en deux parties qui se monte sans outils.',
     },
@@ -686,9 +687,9 @@ const fr: WaterslopCopy = {
   /* ── Chapitre XI : conclusion ── */
   conclusion: {
     cover: {
-      title: 'Conclusion', lines: ['Conclusion'],
+      title: 'Conclusion',
       contents: ['Où en est le projet', 'Le rapport'],
-      lede: 'Le lecteur réussit 56 % des relevés pour un objectif de 99 %, et ce chapitre parle de ce qu’il faudrait pour combler l’écart.',
+      lede: 'Je visais 99 % de relevés corrects. Le prototype en a réussi 56 %. Dans la plupart des cas où il s’est trompé, le lecteur avait déjà sélectionné la mauvaise zone de la photo avant de lire les chiffres.',
     },
     page: 'Conclusion',
     row: {
@@ -696,7 +697,8 @@ const fr: WaterslopCopy = {
       body: (
         <>
           <p>Faute de temps, le projet s’arrête là où il en est, et beaucoup de problèmes restent à régler avant qu’il puisse devenir une solution viable. Je n’ai pas mesuré sa consommation d’énergie ni vérifié les 2 ans d’autonomie visés, et je ne pense pas que le Prototype V2 puisse les atteindre en l’état, donc il faut une troisième révision avec des composants plus économes avant que ça vaille la peine de suivre la consommation. Le firmware, lui, est proche de l’efficacité que je visais.</p>
-          <p>DrumNet V10 lit correctement 56 % des relevés, bien loin de l’objectif de 99 %. Le principal goulot d’étranglement, c’est WindowNet, parce que la plupart des mauvais relevés venaient du fait qu’il ne trouvait pas la bonne ROI. Les lecteurs montrent aussi des signes de sous-entraînement, et un compteur qu’ils n’ont jamais vu donne une faible confiance, parce que le jeu de données était dominé par les 9 compteurs que SimGen2 savait générer, donc un jeu de données plus grand et plus varié pourrait aider sur les deux points. La coque est bien trop encombrante pour un vrai déploiement, surtout à cause de la hauteur de la caméra, donc il me faut une caméra moins haute et meilleure en macro, et l’étanchéité demandera d’autres matériaux et d’autres designs.</p>
+          <p>DrumNet V10 lit correctement 56 % des relevés, bien loin de l’objectif de 99 %. Le principal goulot d’étranglement, c’est WindowNet, parce que la plupart des mauvais relevés venaient du fait qu’il ne trouvait pas la bonne ROI. Les lecteurs montrent aussi des signes de sous-entraînement, et un compteur qu’ils n’ont jamais vu donne une faible confiance, parce que le jeu de données était dominé par les 9 compteurs que SimGen2 savait générer, donc un jeu de données plus grand et plus varié pourrait aider sur les deux points.</p>
+          <p>La coque est bien trop encombrante pour un vrai déploiement, surtout à cause de la hauteur de la caméra, donc il me faut une caméra moins haute et meilleure en macro, et l’étanchéité demandera d’autres matériaux et d’autres designs.</p>
           <p className="ws-note">Une bonne partie de ce projet, c’était ma première tentative de quelque chose de nouveau, et même si je ne suis pas vraiment satisfait du résultat, je suis fier des connaissances et de l’expérience que j’ai acquises, et reconnaissant d’avoir eu la chance rare d’avoir du temps, des ressources et du soutien pour apprendre et expérimenter à ma façon. Merci à M. Alex Oh (NYP) pour ses conseils, son expertise et ses encouragements, à M. Soh (NYP), sans qui je n’aurais pas réussi à faire marcher la caméra, et à M. Lee Chang Fatt (NYP) pour la passerelle LoRaWAN.</p>
         </>
       ),

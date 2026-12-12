@@ -87,7 +87,7 @@ export default function CameraChapter({ chapter, t }: { chapter: string; t: Came
   const c = t.cover;
   return (
     <>
-      <Cover id="camera" chapter={chapter} title={c.title} lines={c.lines} contents={c.contents.map((label, i) => ({ label, href: ['#cam-why', '#cam-lab'][i] }))}
+      <Cover id="camera" chapter={chapter} title={c.title} contents={c.contents.map((label, i) => ({ label, href: ['#cam-why', '#cam-lab'][i] }))}
         bg="focus-160-4b.webp" lede={c.lede} />
       <Page id="camera-body" title={t.page} rows={rows(t)} />
     </>

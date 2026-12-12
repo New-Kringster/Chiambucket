@@ -45,7 +45,8 @@ const en = {
     label: 'OCR Reader',
     labelSub: 'Water meter OCR on an ESP32-S3 · NYP ECE · 2026',
     title: ['OCR', 'Reader'],
-    lead: 'OCR Reader is a low-cost, low-power, vision-based OCR water meter reader. A 693K-parameter neural network, DrumNet V10, runs entirely on the reader’s ESP32-S3, where it finds the digit window, reads each drum and sends the number home over LoRaWAN in about 2 seconds. The target is 99 % accuracy on a 2-year battery, and the current build reads 56 % of readings correctly, with plans to improve.',
+    lead: 'I wanted to read a water meter remotely without replacing it. So I built a battery-powered camera that fits over the dial. In about two seconds, DrumNet reads all six digits on an ESP32-S3. Only the number travels over LoRaWAN.',
+    inspect: 'Select a digit to inspect it. The percentages show how confident DrumNet was in each digit.',
     contentsAria: 'Chapters',
     start: 'Start reading',
     report: 'The report',
@@ -318,7 +319,7 @@ const en = {
   /* ── Chapter IV: MeterSim ── */
   metersim: {
     cover: {
-      title: 'MeterSim', lines: ['Meter', 'Sim'],
+      title: 'MeterSim',
       contents: ['A simulated meter', 'Built for agents', 'Designs and presets', 'Half-rolled drums', 'Weather and surfaces', 'Unattended evaluation'],
       lede: 'MeterSim draws a water meter on a tablet, so a real camera can collect labelled readings with nobody watching.',
     },
@@ -376,7 +377,7 @@ const en = {
   /* ── Chapter V: SimGen2 ── */
   simgen2: {
     cover: {
-      title: 'SimGen2', lines: ['Sim', 'Gen2'],
+      title: 'SimGen2',
       contents: ['Six stages', 'Real over synthetic', 'Compare them yourself'],
       lede: "SimGen2 makes synthetic captures that look like the reader's own camera took them, in about 2 s each, almost 5× faster than a real capture.",
     },
@@ -422,7 +423,7 @@ const en = {
   /* ── Chapter VI: the agents ── */
   agents: {
     cover: {
-      title: 'Agentic workflow', lines: ['Agentic', 'workflow'],
+      title: 'Agentic workflow',
       contents: ['The loop', 'Six agents', 'Resources and the scheduler', 'Managed with T3 Code'],
       lede: 'Six agents trained and tested the readers at the same time, sharing one scheduler for the compute and the test rig.',
     },
@@ -490,7 +491,7 @@ const en = {
   /* ── Chapter VII: firmware (ReadCycle.tsx) ── */
   firmware: {
     cover: {
-      title: 'Firmware', lines: ['Reader', 'firmware'],
+      title: 'Firmware',
       contents: ['Written by an agent', 'One wake cycle', 'The dashboard'],
       lede: 'In one wake cycle the reader wakes, captures the meter, reads the drums, sends the number home and goes back to sleep.',
     },
@@ -547,7 +548,7 @@ const en = {
   /* ── Chapter VIII: power ── */
   power: {
     cover: {
-      title: 'Power optimisation', lines: ['Saving', 'power'],
+      title: 'Power optimisation',
       contents: ['Sub-sampling', 'Capture modes, side by side', 'PWM dimming', 'Greyscale', 'INT8 and vector maths', 'Hardware'],
       lede: 'Every step of the wake cycle was trimmed towards a 2-year battery life with smaller captures, dimmer light and integer maths.',
     },
@@ -622,7 +623,7 @@ const en = {
   /* ── Chapter IX: camera (FocusLab.tsx) ── */
   camera: {
     cover: {
-      title: 'Camera choice', lines: ['Camera', 'choice'],
+      title: 'Camera choice',
       contents: ['Two OV2640 lenses', 'The focus test'],
       lede: 'I tested two OV2640 lenses against focusing charts at 3, 4 and 6 cm.',
     },
@@ -671,7 +672,7 @@ const en = {
   /* ── Chapter X: Prototype V2 and the enclosure ── */
   proto: {
     cover: {
-      title: 'Prototype V2', lines: ['Prototype', 'V2'],
+      title: 'Prototype V2',
       contents: ['A shrunken-down Prototype V1', 'The size of a dev board', 'The enclosure and adapter'],
       lede: 'Prototype V2 is Prototype V1 shrunk to the size of a dev board, in a two-part enclosure that needs no tools.',
     },
@@ -715,17 +716,19 @@ const en = {
   /* ── Chapter XI: conclusion ── */
   conclusion: {
     cover: {
-      title: 'Conclusion', lines: ['Conclusion'],
+      title: 'Conclusion',
       contents: ['Where the project stands', 'The report'],
-      lede: 'The reader gets 56 % of readings right against a 99 % target, and this chapter covers what it would take to close the gap.',
+      lede: 'I wanted 99 % accuracy. The prototype got 56 %. Most errors happened before the first digit was read. The software cropped the wrong part of the photo.',
     },
     page: 'Conclusion',
     row: {
       eyebrow: 'Conclusion', title: 'Where the project stands',
       body: (
         <>
-          <p>Because of time constraints the project stops where it is, and many issues still need to be addressed before it could be a viable solution. I have not measured its energy use or tested it against the rated 2-year life, and I do not think Prototype V2 can reach that rating as it stands, so a third revision with more energy-saving components is needed before it is worth monitoring consumption. The firmware, on the other hand, is close to the efficiency I was aiming for.</p>
-          <p>DrumNet V10 reads 56 % of readings correctly, far short of the 99 % target. The main bottleneck is WindowNet, because most wrong readings came from it failing to find the correct ROI. The readers also show signs of under-training, and a meter they have not seen gives a low confidence because the dataset was dominated by the 9 meters SimGen2 could generate, so a larger and more diverse dataset could help both. The shell is much too bulky for a real deployment, mostly because of the camera&rsquo;s height, so I need a shorter camera that is better at macro imaging, and weather sealing will need different materials and designs.</p>
+          <p>WindowNet has to find the row of digits before DrumNet can read it. When WindowNet misses, even a perfect digit reader can&rsquo;t recover the number. That&rsquo;s the first thing I&rsquo;d fix.</p>
+          <p>The digit readers also showed signs of under-training. SimGen2 could generate just nine meter designs, and confidence dropped on unfamiliar meters. I&rsquo;d train on more images from a wider range of meters.</p>
+          <p>I ran out of time before I could measure power consumption. The firmware is close to where I wanted it, but I doubt the V2 board could last two years on one battery. I&rsquo;d try lower-power components on a third revision and measure that board first.</p>
+          <p>The height of the camera makes the enclosure too bulky. A shorter camera with better close focus would help. The shell would also need different materials and a new seal to keep the weather out.</p>
           <p className="ws-note">Much of this project was my first attempt at something new, and although I am not exactly satisfied with the outcome, I am proud of the knowledge and experience I have gained, and grateful for the rare opportunity of time, resources and support to learn and experiment the way I do. Thank you to Mr Alex Oh (NYP) for his guidance, expertise and encouragement, to Mr Soh (NYP), without whom I would not have got the camera working, and to Mr Lee Chang Fatt (NYP) for the LoRaWAN gateway.</p>
         </>
       ),

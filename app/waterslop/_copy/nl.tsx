@@ -38,7 +38,8 @@ const nl: WaterslopCopy = {
     label: 'OCR Reader',
     labelSub: 'Watermeter-OCR op een ESP32-S3 · NYP ECE · 2026',
     title: ['OCR', 'Reader'],
-    lead: 'OCR Reader is een goedkope, zuinige watermeterlezer die de meter met een camera en OCR afleest. Een neuraal netwerk van 693K parameters, DrumNet V10, draait helemaal op de ESP32-S3 van de lezer. Daar vindt het het cijfervenster, leest het elke rol en stuurt het het getal in zo’n 2 seconden via LoRaWAN naar huis. Het doel is 99 % nauwkeurigheid op een batterij die 2 jaar meegaat. De huidige versie leest 56 % van de metingen goed, en ik wil dat nog verbeteren.',
+    lead: 'Ik wilde een watermeter op afstand aflezen zonder hem te vervangen. Daarom bouwde ik een camera op batterijen die over de wijzerplaat past. DrumNet leest op een ESP32-S3 alle zes cijfers in ongeveer twee seconden. Alleen de meterstand gaat via LoRaWAN de deur uit.',
+    inspect: 'Kies een cijfer om het te vergroten. De percentages laten zien hoe zeker DrumNet van elk cijfer was.',
     contentsAria: 'Hoofdstukken',
     start: 'Begin hier',
     report: 'Het verslag',
@@ -300,7 +301,7 @@ const nl: WaterslopCopy = {
   /* ── Hoofdstuk IV: MeterSim ── */
   metersim: {
     cover: {
-      title: 'MeterSim', lines: ['Meter', 'Sim'],
+      title: 'MeterSim',
       contents: ['Een gesimuleerde meter', 'Gemaakt voor agents', 'Ontwerpen en presets', 'Half gedraaide rollen', 'Weer en oppervlak', 'Testen zonder toezicht'],
       lede: 'MeterSim tekent een watermeter op een tablet, zodat een echte camera gelabelde metingen kan verzamelen terwijl niemand meekijkt.',
     },
@@ -358,7 +359,7 @@ const nl: WaterslopCopy = {
   /* ── Hoofdstuk V: SimGen2 ── */
   simgen2: {
     cover: {
-      title: 'SimGen2', lines: ['Sim', 'Gen2'],
+      title: 'SimGen2',
       contents: ['Zes stappen', 'Echt over synthetisch', 'Vergelijk ze zelf'],
       lede: 'SimGen2 maakt synthetische opnames die eruitzien alsof de camera van de lezer ze zelf nam, in zo’n 2 s per stuk, bijna 5× sneller dan een echte opname.',
     },
@@ -402,7 +403,7 @@ const nl: WaterslopCopy = {
   /* ── Hoofdstuk VI: de agents ── */
   agents: {
     cover: {
-      title: 'Agentische workflow', lines: ['Agentische', 'workflow'],
+      title: 'Agentische workflow',
       contents: ['De lus', 'Zes agents', 'Middelen en de planner', 'Beheerd met T3 Code'],
       lede: 'Zes agents trainden en testten de lezers tegelijk, en deelden één planner voor de rekenkracht en de testopstelling.',
     },
@@ -468,7 +469,7 @@ const nl: WaterslopCopy = {
   /* ── Hoofdstuk VII: firmware (ReadCycle.tsx) ── */
   firmware: {
     cover: {
-      title: 'Firmware', lines: ['De', 'firmware'],
+      title: 'Firmware',
       contents: ['Geschreven door een agent', 'Eén wekcyclus', 'Het dashboard'],
       lede: 'In één wekcyclus wordt de lezer wakker, maakt hij een foto van de meter, leest hij de rollen, stuurt hij het getal naar huis en gaat hij weer slapen.',
     },
@@ -522,7 +523,7 @@ const nl: WaterslopCopy = {
   /* ── Hoofdstuk VIII: stroom ── */
   power: {
     cover: {
-      title: 'Stroombesparing', lines: ['Stroom', 'besparen'],
+      title: 'Stroombesparing',
       contents: ['Subsampling', 'Opnamemodi naast elkaar', 'PWM-dimmen', 'Grijstinten', 'INT8 en vectorrekenen', 'Hardware'],
       lede: 'Elke stap van de wekcyclus is bijgeschaafd richting een batterij die 2 jaar meegaat, met kleinere opnames, zachter licht en rekenen met gehele getallen.',
     },
@@ -594,7 +595,7 @@ const nl: WaterslopCopy = {
   /* ── Hoofdstuk IX: camera (FocusLab.tsx) ── */
   camera: {
     cover: {
-      title: 'Camerakeuze', lines: ['Camera', 'keuze'],
+      title: 'Camerakeuze',
       contents: ['Twee OV2640-lenzen', 'De focustest'],
       lede: 'Ik testte twee OV2640-lenzen met testkaarten op 3, 4 en 6 cm.',
     },
@@ -643,7 +644,7 @@ const nl: WaterslopCopy = {
   /* ── Hoofdstuk X: Prototype V2 en de behuizing ── */
   proto: {
     cover: {
-      title: 'Prototype V2', lines: ['Prototype', 'V2'],
+      title: 'Prototype V2',
       contents: ['Een gekrompen Prototype V1', 'Zo groot als een devboard', 'De behuizing en adapter'],
       lede: 'Prototype V2 is Prototype V1, gekrompen tot de grootte van een devboard, in een behuizing van twee delen die geen gereedschap nodig heeft.',
     },
@@ -686,9 +687,9 @@ const nl: WaterslopCopy = {
   /* ── Hoofdstuk XI: conclusie ── */
   conclusion: {
     cover: {
-      title: 'Conclusie', lines: ['Conclusie'],
+      title: 'Conclusie',
       contents: ['Waar het project staat', 'Het verslag'],
-      lede: 'De lezer leest 56 % van de metingen goed tegenover een doel van 99 %, en dit hoofdstuk gaat over wat er nodig is om dat gat te dichten.',
+      lede: 'Ik wilde 99 % van de meterstanden goed aflezen. Het prototype haalde 56 %. Bij de meeste fouten had de lezer al het verkeerde deel van de foto geselecteerd voordat hij aan de cijfers begon.',
     },
     page: 'Conclusie',
     row: {
@@ -696,7 +697,8 @@ const nl: WaterslopCopy = {
       body: (
         <>
           <p>Door tijdgebrek stopt het project hier, en er moeten nog veel problemen worden opgelost voordat het een bruikbare oplossing kan zijn. Ik heb het energieverbruik niet gemeten en het niet getest op de beoogde 2 jaar, en ik denk niet dat Prototype V2 dat in zijn huidige vorm haalt. Er is dus eerst een derde revisie met zuinigere onderdelen nodig voordat het zin heeft het verbruik te volgen. De firmware zit daarentegen al dicht bij de efficiëntie die ik voor ogen had.</p>
-          <p>DrumNet V10 leest 56 % van de metingen goed, ver onder het doel van 99 %. De grootste bottleneck is WindowNet, want de meeste foute metingen kwamen doordat het de juiste ROI niet vond. De lezers lijken ook te weinig getraind, en een meter die ze nog niet hebben gezien geeft een lage zekerheid, omdat de dataset vooral bestond uit de 9 meters die SimGen2 kon maken. Een grotere en gevarieerdere dataset zou bij allebei kunnen helpen. De behuizing is veel te groot voor echt gebruik, vooral door de hoogte van de camera, dus ik heb een lagere camera nodig die beter is in macrobeelden, en voor weerbestendigheid zijn andere materialen en ontwerpen nodig.</p>
+          <p>DrumNet V10 leest 56 % van de metingen goed, ver onder het doel van 99 %. De grootste bottleneck is WindowNet, want de meeste foute metingen kwamen doordat het de juiste ROI niet vond. De lezers lijken ook te weinig getraind, en een meter die ze nog niet hebben gezien geeft een lage zekerheid, omdat de dataset vooral bestond uit de 9 meters die SimGen2 kon maken. Een grotere en gevarieerdere dataset zou bij allebei kunnen helpen.</p>
+          <p>De behuizing is veel te groot voor echt gebruik, vooral door de hoogte van de camera, dus ik heb een lagere camera nodig die beter is in macrobeelden, en voor weerbestendigheid zijn andere materialen en ontwerpen nodig.</p>
           <p className="ws-note">Veel in dit project deed ik voor het eerst, en al ben ik niet echt tevreden met de uitkomst, ik ben trots op de kennis en ervaring die ik heb opgedaan, en dankbaar voor de zeldzame kans, met tijd, middelen en steun, om te leren en te experimenteren zoals ik dat doe. Dank aan Mr Alex Oh (NYP) voor zijn begeleiding, kennis en aanmoediging, aan Mr Soh (NYP), zonder wie ik de camera nooit aan de praat had gekregen, en aan Mr Lee Chang Fatt (NYP) voor de LoRaWAN-gateway.</p>
         </>
       ),

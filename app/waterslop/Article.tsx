@@ -1,4 +1,3 @@
-import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
 import WaterslopChapter, { WaterslopChapterStyle } from './WaterslopChapter';
 import { Cover, Page, type Frame } from './Story';
@@ -12,6 +11,7 @@ import PairCompare from './Compare';
 import { LoopRing, AgentBadges } from './Agents';
 import PageFx from './PageFx';
 import Entrance from './Entrance';
+import MeterProof from './MeterProof';
 import SkipToEnd from './SkipToEnd';
 import { UiProvider } from './UiContext';
 import { loadWaterslopCopy, type WaterslopCopy } from './_copy';
@@ -69,8 +69,8 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'
 const NUM: Record<string, string> = Object.fromEntries(CHAPTERS.map((id, i) => [id, ROMAN[i]]));
 
 const Contents = ({ c }: { c: WaterslopCopy }) => (
-  <nav className="ws-contents article-chapter-wrapper" aria-label={c.hero.contentsAria}>
-    {CHAPTERS.map((id) => <a key={id} href={`#${id}`}><span>{c.chapters[id]}</span><i /><span>({NUM[id]})</span></a>)}
+  <nav className="ws-contents" aria-label={c.hero.contentsAria}>
+    {CHAPTERS.map((id) => <a key={id} href={`#${id}`}><span>{NUM[id]}</span><span>{c.chapters[id]}</span></a>)}
   </nav>
 );
 
@@ -94,10 +94,17 @@ const simgen2 = (c: WaterslopCopy['simgen2']): Frame[] => {
     {
       id: 'sg-stages', ...words(r['sg-stages']), wide: true,
       visual: (
-        <div className="ws-stages">
-          {img('simgen2-stages.webp', r['sg-stages'].alt)}
-          <ol>{c.stages.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ol>
-        </div>
+        <ol className="ws-stages" aria-label={r['sg-stages'].alt}>
+          {c.stages.map(([title, description], i) => (
+            <li key={title}>
+              {/* Keep each sixth of the original contact sheet with its caption as the grid wraps. */}
+              <div><img src={I + 'simgen2-stages.webp'} alt="" loading="lazy" decoding="async"
+                style={{ left: `-${100 * i}%` }} /></div>
+              <b>{title}</b>
+              <span>{description}</span>
+            </li>
+          ))}
+        </ol>
       ),
     },
     { id: 'sg-overlay', ...words(r['sg-overlay']), visual: img('simgen2-overlay.webp', r['sg-overlay'].alt) },
@@ -181,9 +188,39 @@ const enclosure = (c: WaterslopCopy['proto']): Frame[] => [
   },
 ];
 
-/* ── Chapter XI: conclusion ── */
+/* The report counts complete readings, not individual digits. Fill the grid
+   in reading order to show the aggregate, without implying a time series. */
+function Results({ figures }: { figures: WaterslopCopy['conclusion']['figures'] }) {
+  const [pipeline, ...rest] = figures;
+  const columns = 48, total = 1440, correct = 808;
+  const rows = Math.floor(correct / columns);
+  return (
+    <div className="ws-results">
+      <div className="ws-score">
+        <b>{pipeline.value}</b>
+        <span>{pipeline.label}<strong>{pipeline.note}</strong></span>
+      </div>
+      <svg viewBox={`0 0 ${columns * 10} ${total / columns * 10}`} aria-hidden="true">
+        <defs>
+          <pattern id="ws-reading" width="10" height="10" patternUnits="userSpaceOnUse">
+            <circle cx="5" cy="5" r="3.3" fill="white" />
+          </pattern>
+          <mask id="ws-trials"><rect width="100%" height="100%" fill="url(#ws-reading)" /></mask>
+        </defs>
+        <g mask="url(#ws-trials)">
+          <rect width="100%" height="100%" fill="#534b43" />
+          <rect width="100%" height={rows * 10} fill="#ff8966" />
+          <rect y={rows * 10} width={(correct % columns) * 10} height="10" fill="#ff8966" />
+        </g>
+      </svg>
+      <dl>{rest.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd><dd>{item.note}</dd></div>)}</dl>
+    </div>
+  );
+}
+
+
 const conclusion = (c: WaterslopCopy['conclusion']): Frame[] => [
-  { id: 'cc-all', ...words(c.row), visual: bignum(c.figures, [0]) },
+  { id: 'cc-all', ...words(c.row), visual: <Results figures={c.figures} /> },
 ];
 
 export default async function WaterslopArticle({ lang }: { lang: Lang }) {
@@ -193,26 +230,27 @@ export default async function WaterslopArticle({ lang }: { lang: Lang }) {
     <UiProvider ui={c.ui}>
     <main className="ws-page art-body">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(waterslopJsonLd(c, lang)) }} />
-      <ArticleScrollSpy />
       <Entrance caption={c.entrance} />
       <PageFx />
-      <SkipToEnd t={c.skip} />
+      <SkipToEnd t={c.skip} label={c.hero.contentsAria}
+        chapters={CHAPTERS.map(id => ({ id, title: c.chapters[id], numeral: NUM[id] }))} />
 
       <header className="ws-hero">
-        <div className="ws-hero-photo" aria-hidden="true"><img src={I + 'hero.webp'} alt="" /></div>
-        <div className="ws-hero-label">{c.hero.label}<small>{c.hero.labelSub}</small></div>
         <div className="ws-wrap">
-          <div className="ws-hero-copy">
-            <h1>{c.hero.title.map((w) => <span key={w}>{w}</span>)}</h1>
-            <p className="ws-hero-lead">{c.hero.lead}</p>
-            <AiMark project="proj-waterslop" />
-            <Contents c={c} />
-            <div className="ws-hero-actions">
-              <a className="ws-btn" href="#v2"><IcRead /> {c.hero.start}</a>
-              <a className="ws-btn ghost" href={REPORT_PDF} target="_blank" rel="noopener"><IcOut /> {c.hero.report}</a>
-              <span className="ws-hero-meta">{c.hero.meta}</span>
+          <div className="ws-opening">
+            <div className="ws-hero-copy">
+              <h1>{c.hero.title.map(w => <span key={w}>{w}</span>)}</h1>
+              <p className="ws-hero-lead">{c.hero.lead}</p>
+              <div className="ws-hero-actions">
+                <a className="ws-btn" href="#v2"><IcRead /> {c.hero.start}</a>
+                <a className="ws-btn ghost" href={REPORT_PDF} target="_blank" rel="noopener"><IcOut /> {c.hero.report}</a>
+                <AiMark project="proj-waterslop" lang={lang} />
+              </div>
             </div>
+            <MeterProof label={c.hero.inspect} />
           </div>
+          <div className="ws-byline"><span>{c.hero.labelSub}</span><span>{c.hero.meta}</span></div>
+          <Contents c={c} />
         </div>
       </header>
 
@@ -228,33 +266,33 @@ export default async function WaterslopArticle({ lang }: { lang: Lang }) {
       <Page id="drumnet-try" title={c.tryIt.page} rows={[{ id: 'dn-try', cls: 'dn-try', ...words(c.tryIt), visual: <DrumNetTry title={c.tryIt.frameTitle} /> }]} />
       <ConfigKingChapter chapter={NUM.configking} t={c.configking} />
 
-      <Cover id="metersim" chapter={NUM.metersim} title={cv.metersim.title} lines={cv.metersim.lines} contents={toc(cv.metersim.contents, ['#ms-rig', '#ms-control', '#ms-designs', '#ms-halfroll', '#ms-effects', '#ms-eval'])}
+      <Cover id="metersim" chapter={NUM.metersim} title={cv.metersim.title} contents={toc(cv.metersim.contents, ['#ms-rig', '#ms-control', '#ms-designs', '#ms-halfroll', '#ms-effects', '#ms-eval'])}
         bg="metersim-key.webp" focus={[0.62, 0.5]} lede={cv.metersim.lede} />
       <Page id="metersim-body" title={c.metersim.page} rows={metersim(c.metersim)} />
 
-      <Cover id="simgen2" chapter={NUM.simgen2} title={cv.simgen2.title} lines={cv.simgen2.lines} contents={toc(cv.simgen2.contents, ['#sg-stages', '#sg-overlay', '#sg-pairs'])}
+      <Cover id="simgen2" chapter={NUM.simgen2} title={cv.simgen2.title} contents={toc(cv.simgen2.contents, ['#sg-stages', '#sg-overlay', '#sg-pairs'])}
         bg="simgen2-overlay.webp" focus={[0.55, 0.55]} lede={cv.simgen2.lede} />
       <Page id="simgen2-body" title={c.simgen2.page} rows={simgen2(c.simgen2)} />
 
-      <Cover id="agents" chapter={NUM.agents} title={cv.agents.title} lines={cv.agents.lines} contents={toc(cv.agents.contents, ['#ag-loop', '#ag-six', '#ag-resources', '#ag-t3'])}
+      <Cover id="agents" chapter={NUM.agents} title={cv.agents.title} contents={toc(cv.agents.contents, ['#ag-loop', '#ag-six', '#ag-resources', '#ag-t3'])}
         bg="scheduler-compute.webp" focus={[0.45, 0.4]} lede={cv.agents.lede} />
       <Page id="agents-body" title={c.agents.page} rows={agentic(c.agents)} />
 
       <FirmwareChapter chapter={NUM.firmware} t={c.firmware} />
 
-      <Cover id="power" chapter={NUM.power} title={cv.power.title} lines={cv.power.lines} contents={toc(cv.power.contents, ['#pw-sub', '#pw-modes', '#pw-pwm', '#pw-grey', '#pw-int8', '#pw-hw'])}
+      <Cover id="power" chapter={NUM.power} title={cv.power.title} contents={toc(cv.power.contents, ['#pw-sub', '#pw-modes', '#pw-pwm', '#pw-grey', '#pw-int8', '#pw-hw'])}
         bg="mode-1600-full.webp" focus={[0.55, 0.62]} lede={cv.power.lede} />
       <Page id="power-body" title={c.power.page} rows={power(c.power)} />
 
       <CameraChapter chapter={NUM.camera} t={c.camera} />
 
-      <Cover id="proto" chapter={NUM.proto} title={cv.proto.title} lines={cv.proto.lines} contents={toc(cv.proto.contents, ['#v2-intro', '#v2-size', '#en-all'])}
+      <Cover id="proto" chapter={NUM.proto} title={cv.proto.title} contents={toc(cv.proto.contents, ['#v2-intro', '#v2-size', '#en-all'])}
         bg="v2-vs-devboard.webp" lede={cv.proto.lede} />
       <Page id="v2-body" title={c.proto.page} rows={v2(c.proto)} />
       <Page id="enclosure" title={c.proto.enclosurePage} rows={enclosure(c.proto)} />
 
-      <Cover id="conclusion" chapter={NUM.conclusion} title={cv.conclusion.title} lines={cv.conclusion.lines} contents={toc(cv.conclusion.contents, ['#cc-all', '#report'])}
-        bg="adapter-done-b.webp" lede={cv.conclusion.lede} />
+      <Cover id="conclusion" chapter={NUM.conclusion} title={cv.conclusion.title} contents={toc(cv.conclusion.contents, ['#cc-all', '#report'])}
+        bg="adapter-done-a.webp" lede={cv.conclusion.lede} />
       <Page id="conclusion-body" title={c.conclusion.page} rows={conclusion(c.conclusion)} />
 
       <section id="report" className="ws-plain">

@@ -37,7 +37,8 @@ const zh: WaterslopCopy = {
     label: 'OCR Reader',
     labelSub: '在 ESP32-S3 上做水表 OCR · NYP ECE · 2026',
     title: ['OCR', 'Reader'],
-    lead: 'OCR Reader 是一个低成本、低功耗、基于视觉的 OCR 水表读数器。一个 69.3 万参数的神经网络 DrumNet V10 完全在读数器的 ESP32-S3 上运行，它会找到数字窗口、读出每个字轮，再通过 LoRaWAN 把数字发回去，整个过程大约 2 秒。目标是一套电池撑 2 年、准确率 99%，目前的版本能读对 56% 的读数，我还打算继续改进。',
+    lead: '我想远程抄表，又不想换掉原来的水表。于是我做了一个装在表盘上的电池供电摄像头。DrumNet 在 ESP32-S3 上运行，约两秒就能读出全部六位数字，再通过 LoRaWAN 只发送读数。',
+    inspect: '选择一位数字来放大查看。下方的百分比表示 DrumNet 对每位数字的置信度。',
     contentsAria: '章节',
     start: '开始阅读',
     report: '报告',
@@ -297,7 +298,7 @@ const zh: WaterslopCopy = {
 
   metersim: {
     cover: {
-      title: 'MeterSim', lines: ['Meter', 'Sim'],
+      title: 'MeterSim',
       contents: ['模拟出来的水表', '为智能体打造', '设计与预设', '半滚动的字轮', '天气与表面', '无人值守的评估'],
       lede: 'MeterSim 在平板上画出一块水表，这样真实的摄像头就能在没人看着的情况下收集带标签的读数。',
     },
@@ -354,7 +355,7 @@ const zh: WaterslopCopy = {
 
   simgen2: {
     cover: {
-      title: 'SimGen2', lines: ['Sim', 'Gen2'],
+      title: 'SimGen2',
       contents: ['六个阶段', '真实图叠合成图', '自己比比看'],
       lede: 'SimGen2 生成的合成图像看起来就像读数器自己的摄像头拍的，每张大约 2 秒，比真实拍摄快将近 5 倍。',
     },
@@ -397,7 +398,7 @@ const zh: WaterslopCopy = {
 
   agents: {
     cover: {
-      title: '智能体工作流', lines: ['智能体', '工作流'],
+      title: '智能体工作流',
       contents: ['循环', '六个智能体', '资源与调度器', '用 T3 Code 管理'],
       lede: '六个智能体同时训练和测试读取器，共用一个调度器来分配算力和测试台。',
     },
@@ -462,7 +463,7 @@ const zh: WaterslopCopy = {
 
   firmware: {
     cover: {
-      title: '固件', lines: ['读数器', '固件'],
+      title: '固件',
       contents: ['由智能体编写', '一个唤醒周期', '仪表盘'],
       lede: '在一个唤醒周期里，读数器醒来，拍下水表，读出字轮，把数字发回去，然后接着睡。',
     },
@@ -515,7 +516,7 @@ const zh: WaterslopCopy = {
 
   power: {
     cover: {
-      title: '功耗优化', lines: ['节省', '功耗'],
+      title: '功耗优化',
       contents: ['子采样', '拍摄模式对比', 'PWM 调光', '灰度', 'INT8 与向量运算', '硬件'],
       lede: '为了让电池撑 2 年，唤醒周期的每一步都被削减过，拍摄更小，灯光更暗，还用上了整数运算。',
     },
@@ -586,7 +587,7 @@ const zh: WaterslopCopy = {
 
   camera: {
     cover: {
-      title: '摄像头选型', lines: ['摄像头', '选型'],
+      title: '摄像头选型',
       contents: ['两款 OV2640 镜头', '对焦测试'],
       lede: '我用对焦测试图，在 3、4 和 6 cm 处测试了两款 OV2640 镜头。',
     },
@@ -634,7 +635,7 @@ const zh: WaterslopCopy = {
 
   proto: {
     cover: {
-      title: 'Prototype V2', lines: ['Prototype', 'V2'],
+      title: 'Prototype V2',
       contents: ['缩小版的 Prototype V1', '开发板大小', '外壳与转接件'],
       lede: 'Prototype V2 是缩小到开发板大小的 Prototype V1，装在一个不用工具的两件式外壳里。',
     },
@@ -676,9 +677,9 @@ const zh: WaterslopCopy = {
 
   conclusion: {
     cover: {
-      title: '总结', lines: ['总结'],
+      title: '总结',
       contents: ['项目现状', '报告'],
-      lede: '读数器能读对 56% 的读数，目标是 99%，这一章讲讲要补上这个差距需要做些什么。',
+      lede: '我的目标是 99% 的准确率，原型机只达到了 56%。大多数错误发生在识别数字之前，读数器一开始就截错了图。',
     },
     page: '总结',
     row: {
@@ -686,7 +687,8 @@ const zh: WaterslopCopy = {
       body: (
         <>
           <p>因为时间有限，项目就停在这里了，在它成为一个可行的方案之前，还有很多问题要解决。我还没有测量它的能耗，也没有按额定的 2 年寿命测试过，而且我不认为现在的 Prototype V2 能达到这个指标，所以需要一个用上更多省电元件的第三版，到那时监测功耗才有意义。不过固件这边已经接近我想要的效率了。</p>
-          <p>DrumNet V10 能读对 56% 的读数，离 99% 的目标还差很远。主要的瓶颈是 WindowNet，因为大部分错误读数都是它没找对 ROI 造成的。读取器也有训练不足的迹象，遇到没见过的水表时置信度会很低，因为数据集主要来自 SimGen2 能生成的那 9 种水表，所以一个更大、更多样的数据集对这两个问题都会有帮助。外壳对真实部署来说太笨重了，主要是因为摄像头太高，所以我需要一个更矮、微距更好的摄像头，而防风防雨也需要不同的材料和设计。</p>
+          <p>DrumNet V10 能读对 56% 的读数，离 99% 的目标还差很远。主要的瓶颈是 WindowNet，因为大部分错误读数都是它没找对 ROI 造成的。读取器也有训练不足的迹象，遇到没见过的水表时置信度会很低，因为数据集主要来自 SimGen2 能生成的那 9 种水表，所以一个更大、更多样的数据集对这两个问题都会有帮助。</p>
+          <p>外壳对真实部署来说太笨重了，主要是因为摄像头太高，所以我需要一个更矮、微距更好的摄像头，而防风防雨也需要不同的材料和设计。</p>
           <p className="ws-note">这个项目里很多东西都是我第一次尝试，虽然我对结果不算满意，但我为自己学到的知识和积累的经验感到自豪，也很感激能有这样难得的机会，有时间、资源和支持，让我用自己的方式去学习和实验。谢谢 Alex Oh 老师（NYP）的指导、专业知识和鼓励，谢谢 Soh 老师（NYP），没有他我就没法让摄像头跑起来，也谢谢 Lee Chang Fatt 老师（NYP）提供的 LoRaWAN 网关。</p>
         </>
       ),

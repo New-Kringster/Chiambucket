@@ -38,7 +38,8 @@ const de: WaterslopCopy = {
     label: 'OCR Reader',
     labelSub: 'Wasserzähler-OCR auf einem ESP32-S3 · NYP ECE · 2026',
     title: ['OCR', 'Reader'],
-    lead: 'OCR Reader ist ein günstiger, sparsamer, kamerabasierter OCR-Leser für Wasserzähler. Ein neuronales Netz mit 693K Parametern, DrumNet V10, läuft komplett auf dem ESP32-S3 des Lesers. Dort findet es das Ziffernfenster, liest jede Rolle und schickt die Zahl in etwa 2 Sekunden per LoRaWAN nach Hause. Das Ziel sind 99 % Genauigkeit bei 2 Jahren Batterielaufzeit, und der aktuelle Build liest 56 % der Zählerstände richtig. Das will ich noch verbessern.',
+    lead: 'Ich wollte einen Wasserzähler aus der Ferne ablesen, ohne ihn auszutauschen. Dafür habe ich eine batteriebetriebene Kamera gebaut, die auf dem Zähler sitzt. DrumNet liest auf einem ESP32-S3 alle sechs Ziffern in etwa zwei Sekunden. Über LoRaWAN geht nur der Zählerstand.',
+    inspect: 'Wähle eine Ziffer, um sie zu vergrößern. Die Prozentwerte zeigen, wie sicher sich DrumNet bei jeder Ziffer war.',
     contentsAria: 'Kapitel',
     start: 'Jetzt lesen',
     report: 'Der Bericht',
@@ -300,7 +301,7 @@ const de: WaterslopCopy = {
   /* ── Kapitel IV: MeterSim ── */
   metersim: {
     cover: {
-      title: 'MeterSim', lines: ['Meter', 'Sim'],
+      title: 'MeterSim',
       contents: ['Ein simulierter Zähler', 'Für Agenten gebaut', 'Designs und Presets', 'Halb gedrehte Rollen', 'Wetter und Oberflächen', 'Auswertung ohne Aufsicht'],
       lede: 'MeterSim zeichnet einen Wasserzähler auf ein Tablet, damit eine echte Kamera gelabelte Ablesungen sammeln kann, ohne dass jemand zuschaut.',
     },
@@ -358,7 +359,7 @@ const de: WaterslopCopy = {
   /* ── Kapitel V: SimGen2 ── */
   simgen2: {
     cover: {
-      title: 'SimGen2', lines: ['Sim', 'Gen2'],
+      title: 'SimGen2',
       contents: ['Sechs Stufen', 'Echt über synthetisch', 'Selbst vergleichen'],
       lede: 'SimGen2 erzeugt synthetische Aufnahmen, die aussehen, als hätte die Kamera des Lesers sie gemacht, in etwa 2 s pro Bild, fast 5× schneller als eine echte Aufnahme.',
     },
@@ -402,7 +403,7 @@ const de: WaterslopCopy = {
   /* ── Kapitel VI: die Agenten ── */
   agents: {
     cover: {
-      title: 'Agenten-Workflow', lines: ['Agenten-', 'Workflow'],
+      title: 'Agenten-Workflow',
       contents: ['Die Schleife', 'Sechs Agenten', 'Ressourcen und Scheduler', 'Verwaltet mit T3 Code'],
       lede: 'Sechs Agenten haben die Leser gleichzeitig trainiert und getestet und sich dabei einen Scheduler für Rechenleistung und Teststand geteilt.',
     },
@@ -468,7 +469,7 @@ const de: WaterslopCopy = {
   /* ── Kapitel VII: Firmware (ReadCycle.tsx) ── */
   firmware: {
     cover: {
-      title: 'Firmware', lines: ['Leser-', 'Firmware'],
+      title: 'Firmware',
       contents: ['Von einem Agenten geschrieben', 'Ein Wachzyklus', 'Das Dashboard'],
       lede: 'In einem Wachzyklus wacht der Leser auf, nimmt den Zähler auf, liest die Rollen, schickt die Zahl nach Hause und schläft wieder ein.',
     },
@@ -522,7 +523,7 @@ const de: WaterslopCopy = {
   /* ── Kapitel VIII: Energie ── */
   power: {
     cover: {
-      title: 'Energie sparen', lines: ['Energie', 'sparen'],
+      title: 'Energie sparen',
       contents: ['Sub-Sampling', 'Aufnahmemodi im Vergleich', 'PWM-Dimmung', 'Graustufen', 'INT8 und Vektorrechnung', 'Hardware'],
       lede: 'Jeder Schritt des Wachzyklus wurde auf 2 Jahre Batterielaufzeit getrimmt, mit kleineren Aufnahmen, schwächerem Licht und Ganzzahl-Mathe.',
     },
@@ -594,7 +595,7 @@ const de: WaterslopCopy = {
   /* ── Kapitel IX: Kamera (FocusLab.tsx) ── */
   camera: {
     cover: {
-      title: 'Kamerawahl', lines: ['Kamera-', 'wahl'],
+      title: 'Kamerawahl',
       contents: ['Zwei OV2640-Linsen', 'Der Fokustest'],
       lede: 'Ich habe zwei OV2640-Linsen an Fokus-Testcharts in 3, 4 und 6 cm Abstand getestet.',
     },
@@ -643,7 +644,7 @@ const de: WaterslopCopy = {
   /* ── Kapitel X: Prototyp V2 und das Gehäuse ── */
   proto: {
     cover: {
-      title: 'Prototyp V2', lines: ['Prototyp', 'V2'],
+      title: 'Prototyp V2',
       contents: ['Ein geschrumpfter Prototyp V1', 'So groß wie ein Dev-Board', 'Gehäuse und Adapter'],
       lede: 'Prototyp V2 ist Prototyp V1, geschrumpft auf die Größe eines Dev-Boards, in einem zweiteiligen Gehäuse, das ohne Werkzeug auskommt.',
     },
@@ -686,9 +687,9 @@ const de: WaterslopCopy = {
   /* ── Kapitel XI: Fazit ── */
   conclusion: {
     cover: {
-      title: 'Fazit', lines: ['Fazit'],
+      title: 'Fazit',
       contents: ['Wo das Projekt steht', 'Der Bericht'],
-      lede: 'Der Leser liest 56 % der Zählerstände richtig, das Ziel sind 99 %, und in diesem Kapitel geht es darum, was es bräuchte, um die Lücke zu schließen.',
+      lede: 'Mein Ziel waren 99 % richtige Ablesungen. Der Prototyp schaffte 56 %. Bei den meisten Fehlern hatte er schon vor dem Lesen der Ziffern den falschen Bildausschnitt gewählt.',
     },
     page: 'Fazit',
     row: {
@@ -696,7 +697,8 @@ const de: WaterslopCopy = {
       body: (
         <>
           <p>Aus Zeitgründen endet das Projekt hier, und viele Probleme müssen noch gelöst werden, bevor es eine brauchbare Lösung sein könnte. Ich habe seinen Energieverbrauch nicht gemessen und es nicht gegen die angepeilten 2 Jahre Laufzeit getestet, und ich glaube nicht, dass Prototyp V2 das in seinem jetzigen Zustand schafft. Es braucht also eine dritte Revision mit sparsameren Bauteilen, bevor es sich lohnt, den Verbrauch zu überwachen. Die Firmware dagegen ist schon nah an der Effizienz, die ich angepeilt habe.</p>
-          <p>DrumNet V10 liest 56 % der Zählerstände richtig, weit unter dem Ziel von 99 %. Der größte Engpass ist WindowNet, denn die meisten falschen Zählerstände kamen daher, dass es die richtige ROI nicht gefunden hat. Die Leser zeigen auch Anzeichen von zu wenig Training, und ein Zähler, den sie noch nicht gesehen haben, bekommt eine niedrige Konfidenz, weil im Datensatz die 9 Zähler dominierten, die SimGen2 erzeugen konnte. Ein größerer und vielfältigerer Datensatz könnte also bei beidem helfen. Das Gehäuse ist für einen echten Einsatz viel zu klobig, vor allem wegen der Höhe der Kamera, also brauche ich eine flachere Kamera, die Makro besser kann, und für Wetterfestigkeit braucht es andere Materialien und Designs.</p>
+          <p>DrumNet V10 liest 56 % der Zählerstände richtig, weit unter dem Ziel von 99 %. Der größte Engpass ist WindowNet, denn die meisten falschen Zählerstände kamen daher, dass es die richtige ROI nicht gefunden hat. Die Leser zeigen auch Anzeichen von zu wenig Training, und ein Zähler, den sie noch nicht gesehen haben, bekommt eine niedrige Konfidenz, weil im Datensatz die 9 Zähler dominierten, die SimGen2 erzeugen konnte. Ein größerer und vielfältigerer Datensatz könnte also bei beidem helfen.</p>
+          <p>Das Gehäuse ist für einen echten Einsatz viel zu klobig, vor allem wegen der Höhe der Kamera, also brauche ich eine flachere Kamera, die Makro besser kann, und für Wetterfestigkeit braucht es andere Materialien und Designs.</p>
           <p className="ws-note">Vieles an diesem Projekt war mein erster Versuch mit etwas Neuem, und auch wenn ich mit dem Ergebnis nicht gerade zufrieden bin, bin ich stolz auf das Wissen und die Erfahrung, die ich gewonnen habe. Und ich bin dankbar für die seltene Chance, mit so viel Zeit, Ressourcen und Unterstützung so zu lernen und zu experimentieren, wie ich es tue. Danke an Herrn Alex Oh (NYP) für seine Anleitung, sein Fachwissen und seine Ermutigung, an Herrn Soh (NYP), ohne den ich die Kamera nicht zum Laufen gebracht hätte, und an Herrn Lee Chang Fatt (NYP) für das LoRaWAN-Gateway.</p>
         </>
       ),

@@ -36,47 +36,50 @@
 /* ── Measure ── */
 .ws-wrap { width: min(100% - 2 * clamp(20px, 6vw, 96px), 1240px); margin: 0 auto; }
 
-/* ── Hero: the chapter's own composition, a right-aligned title block ── */
-.ws-hero { position: relative; min-height: 100svh; overflow: hidden; display: flex; align-items: center; padding: calc(var(--ws-nav, 96px) + 56px) 0 56px; }
-.ws-hero-photo { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.ws-hero-photo img { position: absolute; right: -4%; top: 52%; width: 58%; max-width: 960px; height: auto; transform: translateY(-50%);
-  -webkit-mask-image: radial-gradient(ellipse 58% 68% at 56% 50%, #000 28%, transparent 76%); mask-image: radial-gradient(ellipse 58% 68% at 56% 50%, #000 28%, transparent 76%);
-  filter: saturate(0) contrast(1.05) brightness(0.9); opacity: 0.8; }
-.ws-hero-label { position: absolute; z-index: 2; top: calc(var(--ws-nav, 96px) + 18px); left: clamp(20px, 6vw, 96px); font-family: var(--serif); font-size: clamp(14px, 1.5vw, 30px); color: var(--ink); }
-.ws-hero-label small { display: block; margin-top: 6px; font: 600 clamp(10px, 0.78vw, 16px)/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
-.ws-hero-copy { position: relative; z-index: 2; width: min(100%, 640px); display: flex; flex-direction: column; align-items: flex-end; }
-.ws-hero-copy h1 { font-size: clamp(64px, 10vw, 200px); line-height: 1.02; letter-spacing: -0.025em; text-align: right; width: 100%; }
-.ws-hero-copy h1 span { display: block; white-space: nowrap; }
-.ws-hero-lead { margin-top: 5vh; width: min(100%, 440px); font-size: clamp(14px, 1.02vw, 18px); line-height: 1.6; color: var(--body); text-wrap: pretty; }
-.ws-hero-actions { display: flex; gap: 12px; align-items: center; justify-content: flex-end; margin-top: 3vh; flex-wrap: wrap; width: min(100%, 440px); }
-.ws-hero-meta { width: 100%; text-align: right; font: 400 12px/1.5 var(--sans); color: var(--muted); }
-/* The hero and the closing "Other projects" sit on the site's painted night
-   scene; every chapter between is the chapter's own opaque paper-dark. The
-   hero's foot and the projects' head fade between the two, so neither the
-   first cover nor the last chapter starts on a hard edge. */
-.ws-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: min(40svh, 380px); pointer-events: none;
-  background: linear-gradient(to bottom, rgba(24, 23, 22, 0), rgba(24, 23, 22, 0.62) 55%, var(--bg)); }
+/* The photograph, the six drum crops and the neural network's vote. */
+.ws-hero { position: relative; background: var(--bg); padding: calc(var(--ws-nav, 80px) + clamp(20px, 4svh, 60px)) 0 clamp(42px, 6vw, 100px); }
+.ws-opening { display: grid; grid-template-columns: 43% 53%; gap: 4%; align-items: center; }
+.ws-hero-copy h1 { color: var(--hi); font-size: clamp(72px, 8.9vw, 138px); line-height: .99; letter-spacing: -.055em; margin-left: -.045em; }
+.ws-hero-copy h1 span { display: block; }
+.ws-hero-copy .ws-hero-lead { margin: clamp(22px, 3vw, 42px) 0 24px; max-width: 45ch; font: 500 clamp(16px, 1.24vw, 20px)/1.6 var(--sans); color: var(--body); text-wrap: pretty; }
+.ws-hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ws-hero-actions .ai-mark { --ai-h: 46px; }
+.ws-proof { position: relative; align-self: center; min-width: 0; }
+.ws-capture { display: block; width: 100%; mask-image: linear-gradient(transparent, black 14%, black 82%, transparent), linear-gradient(90deg, transparent, black 5% 94%, transparent); mask-composite: intersect; }
+.ws-proof-panel { margin: -5% 6% 0; position: relative; }
+.ws-proof-caption, .ws-byline { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font: 500 13px/1.4 var(--sans); color: var(--muted); }
+.ws-proof-caption b { font: 500 clamp(18px, 1.5vw, 24px)/1.2 ui-monospace, monospace; color: var(--hi); }
+.ws-drums { margin: 12px 0; display: grid; grid-template-columns: repeat(6, 1fr); border-block: 1px solid var(--line); }
+.ws-drums button { position: relative; padding: 10px 0; background: transparent; border: none; display: grid; gap: 5px; font: 400 clamp(30px, 3.1vw, 52px)/1 var(--serif); }
+.ws-drums button + button { border-left: 1px solid var(--line); }
+.ws-drums button[aria-pressed=true] { color: #ff8966; background: #ff795212; box-shadow: inset 0 2px #ff8966; }
+.ws-drums small { font: 500 clamp(11px, 1vw, 14px)/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+.ws-drums .decimal::before { content: ''; position: absolute; top: 50%; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+.ws-proof-panel p { color: var(--muted); font: 500 13px/1.5 var(--sans); }
+.ws-byline { margin: clamp(42px, 6vw, 86px) 0 18px; flex-wrap: wrap; font-size: 12px; }
+.ws-contents { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 4%; grid-auto-flow: column; grid-template-rows: repeat(4,auto); }
+.ws-contents a { display: flex; gap: .8rem; align-items: center; border-top: 1px solid var(--line); min-height: 48px; font: 500 clamp(14px,1.1vw,18px)/1.3 var(--sans); padding: 8px 0; overflow-wrap: anywhere; }
+.ws-contents a span:first-child { min-width: 2.2em; font: 400 .85em var(--serif); color: var(--muted); }
+.ws-contents a:hover, .ws-contents a:focus-visible { color: var(--hi); border-color: #ff8966; }
+.ws-contents a:hover span:first-child { color: #ff8966; }
 .ws-page > .arec-section { border-top: 0; }
-/* The moon and its glow can sit behind the hero's words on narrow screens; a
-   soft dark halo keeps them legible without changing how they read. */
-.ws-hero-label, .ws-hero-copy { text-shadow: 0 1px 14px rgba(8, 10, 18, 0.55); }
-.ws-page > .arec-section::before { content: ''; position: absolute; left: 0; right: 0; top: 0; z-index: -1; height: min(42svh, 400px); pointer-events: none;
-  background: linear-gradient(to bottom, var(--bg), rgba(24, 23, 22, 0.62) 45%, rgba(24, 23, 22, 0)); }
-
-/* ── Contents with dotted leaders (the chapter's own device) ── */
-.ws-contents { display: flex; flex-direction: column; font-family: var(--serif); font-size: clamp(12px, 0.9vw, 17px); color: var(--ink); }
-.ws-contents a { display: flex; gap: 0.45em; align-items: baseline; min-height: 1.9em; transition: color 0.15s; }
-.ws-contents a i { flex: 1; border-bottom: 1px dotted var(--line-strong); transform: translateY(-0.25em); }
-.ws-contents a:hover { color: var(--hi); }
-.ws-contents a.sub { font-size: 0.86em; color: var(--muted); padding-left: 1.4em; }
-.ws-contents a.sub i { border-bottom-style: dotted; opacity: 0.6; }
-.ws-contents a.article-chapter-selected { color: var(--hi); }
-.ws-contents a.article-chapter-selected i { border-bottom: 1px solid var(--ink); }
-.ws-hero .ws-contents { margin-top: 3.2vh; width: min(100%, 440px); }
-/* The site's old .article-chapter-wrapper grey (#505050) wins over --ink here
-   and disappears into the night scene; the hero's list reads in the muted ink. */
-.ws-hero .ws-contents a { color: var(--muted); }
-.ws-hero .ws-contents a:hover, .ws-hero .ws-contents a.article-chapter-selected { color: var(--hi); }
+.ws-page > .arec-section::before { content: ''; position: absolute; inset: 0 0 auto; z-index: -1; height: min(42svh, 400px); pointer-events: none; background: linear-gradient(var(--bg), transparent); }
+@media(max-width: 900px) {
+  .ws-opening { grid-template-columns: 100%; gap: 22px; }
+  .ws-hero-copy h1 { font-size: min(13vw,96px); }
+  .ws-hero-copy h1 span { display: inline; }
+  .ws-hero-copy h1 span + span { margin-left: .22em; }
+  .ws-hero-copy .ws-hero-lead { max-width: 60ch; }
+  .ws-hero-actions { gap: 8px; }
+  .ws-hero-actions .ws-btn { padding-inline: 11px; }
+  .ws-proof { width: min(100%,560px); justify-self: center; }
+  .ws-proof-panel { margin-inline: 0; }
+  .ws-contents { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(6,auto); }
+  .ws-contents a { gap: 4px; font-size: 13px; min-width: 0; }
+  .ws-contents a span:last-child { min-width: 0; hyphens: auto; }
+  .ws-contents a span:first-child { min-width: 2em; }
+  .ws-byline { font-size: 11px; }
+}
 
 /* ── Buttons ── */
 .ws-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 0 16px; border: 1px solid var(--btn); border-radius: 4px; background: var(--btn); color: var(--btn-ink);
@@ -84,7 +87,7 @@
 .ws-page a.ws-btn { color: var(--btn-ink); }
 .ws-btn:hover { background: var(--hi); border-color: var(--hi); }
 .ws-btn:active { transform: translateY(1px); }
-.ws-btn.ghost { background: none; color: var(--ink); border-color: var(--line-strong); }
+.ws-page a.ws-btn.ghost { background: none; color: var(--ink); border-color: var(--line-strong); }
 .ws-btn.ghost:hover { background: #d8cbb815; color: var(--hi); }
 .ws-btn svg { width: 16px; height: 16px; }
 
@@ -278,15 +281,6 @@
   .ws-rail { display: none; }
 }
 @media (max-width: 760px) {
-  .ws-hero { min-height: 92svh; align-items: flex-start; padding-top: calc(var(--ws-nav, 86px) + 76px); }
-  .ws-hero-photo img { width: 125%; right: -35%; top: 30%; opacity: 0.5; }
-  .ws-hero-label { font-size: 16px; }
-  .ws-hero-copy { width: 100%; }
-  .ws-hero-copy h1 { font-size: 17vw; line-height: 1.05; }
-  .ws-hero-lead { font-size: 14px; width: 100%; }
-  .ws-hero-actions { width: 100%; justify-content: flex-start; }
-  .ws-hero-meta { text-align: left; }
-  .ws-hero .ws-contents { width: 100%; font-size: 13px; }
   .ws-sec h2 { font-size: 9.2vw; }
   .ws-flow { grid-template-columns: 1fr; gap: 4px; }
   .ws-flow-link { flex-direction: row; gap: 8px; padding: 4px 0; }

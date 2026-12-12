@@ -123,7 +123,7 @@ export default function FirmwareChapter({ chapter, t }: { chapter: string; t: Fi
   const c = t.cover;
   return (
     <>
-      <Cover id="firmware" chapter={chapter} title={c.title} lines={c.lines} contents={c.contents.map((label, i) => ({ label, href: ['#fw-agents', '#fw-cycle', '#fw-dashboard'][i] }))}
+      <Cover id="firmware" chapter={chapter} title={c.title} contents={c.contents.map((label, i) => ({ label, href: ['#fw-agents', '#fw-cycle', '#fw-dashboard'][i] }))}
         bg="fw-setup.webp" lede={c.lede} />
       <Page id="firmware-body" title={t.page} rows={rows(t)} />
     </>
