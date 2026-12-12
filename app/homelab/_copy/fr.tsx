@@ -76,6 +76,7 @@ const fr: HomelabCopy = {
   },
 
   machines: {
+    drum: 'Découvrir DrumNet',
     tag: 'La baie',
     title: 'Les machines',
     photoAlt: 'Photo de {name}',
@@ -250,9 +251,6 @@ const fr: HomelabCopy = {
   },
 
   cta: {
-    drum: 'Découvrir DrumNet',
-    title: 'Lire les compteurs d’eau',
-    sub: 'J’ai entraîné DrumNet sur la RTX 3080 de mon Razer Blade 15. Suis le parcours d’une photo dans le modèle pour voir comment il lit chaque chiffre.',
     projects: 'Voir mes projets',
     contact: 'Me contacter',
   },

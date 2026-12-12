@@ -18,6 +18,11 @@ test('homelab tour', async t => {
         await part.click();
         assert.equal(await page.locator('.hx-machine h3').textContent(), await part.textContent());
       }
+      await page.locator('#machines').getByRole('button', { name: 'Razer Blade 15', exact: true }).click();
+      assert.equal(await page.locator('.hx-machine a').getAttribute('href'), '/waterslop#drumnet');
+      assert.deepEqual(await page.locator('#tubs .hx-actions a').evaluateAll(links =>
+        links.map(link => link.getAttribute('href'))), ['/#projects', '/contact']);
+
       await page.locator('.hx-sys').first().click();
       assert.match(await page.locator('.hx-net-card').innerText(), /NewMain/);
 

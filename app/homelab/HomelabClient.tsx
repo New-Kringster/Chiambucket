@@ -140,18 +140,8 @@ function HomelabBody({ c }: { c: HomelabCopy }) {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ════════════ DrumNet ════════════ */}
-      <section className="hx-end">
-        <div className="hx-end-beam" aria-hidden="true" />
-        <div className="hx-wrap">
-          <h2 className="hx-end-title">{c.cta.title}</h2>
-          <p className="hx-end-sub">{c.cta.sub}</p>
           <div className="hx-actions">
-            <a className="hx-btn" href={localize('/waterslop#drumnet', lang)}>{c.cta.drum}</a>
-            <a className="hx-btn ghost" href={localize('/#projects', lang)}><IcGrid /> {c.cta.projects}</a>
+            <a className="hx-btn" href={localize('/#projects', lang)}><IcGrid /> {c.cta.projects}</a>
             <a className="hx-btn ghost" href={localize('/contact', lang)}><IcMail /> {c.cta.contact}</a>
           </div>
         </div>

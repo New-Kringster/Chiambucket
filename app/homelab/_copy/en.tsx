@@ -87,6 +87,7 @@ const en = {
   },
 
   machines: {
+    drum: 'Explore DrumNet',
     tag: 'The rack',
     title: 'The machines',
     /** alt text for each machine's photo */
@@ -265,9 +266,6 @@ const en = {
   },
 
   cta: {
-    drum: 'Explore DrumNet',
-    title: 'Reading water meters',
-    sub: 'I trained DrumNet on the RTX 3080 in my Razer Blade 15. You can follow a photo through the model and see how it reads each digit.',
     projects: 'See my projects',
     contact: 'Contact me',
   },

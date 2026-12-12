@@ -75,6 +75,7 @@ const zh: HomelabCopy = {
   },
 
   machines: {
+    drum: '查看 DrumNet',
     tag: '机柜',
     title: '机器',
     photoAlt: '{name}',
@@ -249,9 +250,6 @@ const zh: HomelabCopy = {
   },
 
   cta: {
-    drum: '查看 DrumNet',
-    title: '识别水表读数',
-    sub: '我用雷蛇灵刃 15 上的 RTX 3080 训练了 DrumNet。跟着一张照片走过整个模型，看看它是怎么逐位读出数字的。',
     projects: '查看我的项目',
     contact: '联系我',
   },

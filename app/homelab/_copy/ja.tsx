@@ -75,6 +75,7 @@ const ja: HomelabCopy = {
   },
 
   machines: {
+    drum: 'DrumNet を見る',
     tag: 'ラック',
     title: 'マシン',
     photoAlt: '{name}',
@@ -249,9 +250,6 @@ const ja: HomelabCopy = {
   },
 
   cta: {
-    drum: 'DrumNet を見る',
-    title: '水道メーターを読む',
-    sub: 'Razer Blade 15 の RTX 3080 で DrumNet を学習させました。写真がモデルの中を進む様子を追いながら、数字を一桁ずつ読み取る仕組みを見てみてください。',
     projects: 'プロジェクトを見る',
     contact: '連絡する',
   },

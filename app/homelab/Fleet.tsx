@@ -1,6 +1,8 @@
 'use client';
 import { MACHINES, type MachineId } from './data';
 import { useHomelabCopy } from './_copy/context';
+import { localize } from '@/lib/i18n';
+import { useLang } from '@/lib/useLang';
 import { fill } from '@/lib/fill';
 
 function PlannedOutline() {
@@ -18,6 +20,7 @@ type Props = {
 };
 
 export default function Fleet({ selected, onSelect }: Props) {
+  const lang = useLang();
   const { machines: c } = useHomelabCopy();
   const machine = MACHINES.find(m => m.id === selected);
   const info = machine && c.items[machine.id];
@@ -44,6 +47,9 @@ export default function Fleet({ selected, onSelect }: Props) {
                 <span className="hx-tag">{machine.planned ? c.planned : info.role}</span>
                 <h3>{info.name}</h3>
                 <p>{info.blurb}</p>
+                {machine.id === 'blade' && (
+                  <a className="hx-drum" href={localize('/waterslop#drumnet', lang)}>{c.drum} <span aria-hidden="true">→</span></a>
+                )}
                 <dl>
                   {info.specs.map(sp => <div key={sp.k}><dt>{sp.k}</dt><dd>{sp.v}</dd></div>)}
                 </dl>

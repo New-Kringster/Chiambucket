@@ -50,7 +50,7 @@
 .hx-btn:active { transform: scale(0.98); }
 .hx-btn.ghost { color: var(--hx-silk); background: rgba(255, 255, 255, 0.04); border-color: rgba(241, 239, 232, 0.24); }
 .hx-btn.ghost:hover { background: rgba(255, 255, 255, 0.1); }
-.hx-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2.2rem; }
+.hx-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 2.2rem; }
 
 .hx section[id] { scroll-margin-top: 90px; }
 .hx :where(h2, h3, dd, .hx-tile, .hx-tubdia, .hx-term-line) { overflow-wrap: anywhere; }
@@ -119,6 +119,8 @@
 .hx-outline { width: 65%; fill: none; stroke: var(--hx-gold); stroke-dasharray: 5 5; }
 .hx-machine h3 { font-size: clamp(2rem, 4.5vw, 4rem); line-height: 1.05; letter-spacing: -0.04em; margin: 0 0 1rem; }
 .hx-machine p, .hx-run-lead { color: var(--hx-mute); font-size: clamp(1rem, 1.4vw, 1.25rem); line-height: 1.55; max-width: 58ch; margin: 0; }
+.hx-drum { display: inline-block; padding: 12px 0; color: var(--hx-gold); font-weight: 600; text-decoration: none; }
+.hx-drum:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hx-machine dl { margin: 24px 0 0; }
 .hx-machine dl div { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--hx-line); padding: 10px 0; }
 .hx-machine dt { color: var(--hx-mute); }
@@ -267,17 +269,6 @@
 @media (max-width: 860px) { .hx-tubs { grid-template-columns: 1fr; } }
 
 @media (max-width: 560px) { .hx-tubs { padding: 22px 16px; } }
-
-/* ═══════════ 6. DrumNet ═══════════ */
-.hx-end { position: relative; min-height: 65svh; display: grid; align-items: center; text-align: center; overflow: hidden; padding: 120px 0; }
-.hx-end-beam {
-  position: absolute; left: 50%; top: -12%; width: min(1100px, 130vw); height: 100%; transform: translateX(-50%); pointer-events: none;
-  background: radial-gradient(ellipse 24% 60% at 50% 0%, rgba(var(--hx-glow), 0.26), transparent 78%);
-}
-.hx-end-beam::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--hx-glow), 0.12), transparent 70%); clip-path: polygon(45% 0, 55% 0, 70% 100%, 30% 100%); }
-.hx-end-title { position: relative; font-weight: 800; font-size: clamp(2.6rem, 6vw, 6rem); line-height: 0.9; letter-spacing: -0.055em; margin: 0 auto 1.6rem; padding-bottom: 0.06em; max-width: 9em; text-wrap: balance; }
-.hx-end-sub { position: relative; margin: 0 auto; max-width: 34em; font-size: clamp(1.08rem, 1.7vw, 1.4rem); font-weight: 500; line-height: 1.5; letter-spacing: -0.01em; color: var(--hx-mute); }
-.hx-end .hx-actions { justify-content: center; position: relative; }
 
 /* ═══════════ The service dialog ═══════════ */
 .hx-modal-scrim {

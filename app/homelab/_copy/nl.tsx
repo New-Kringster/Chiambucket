@@ -76,6 +76,7 @@ const nl: HomelabCopy = {
   },
 
   machines: {
+    drum: 'Bekijk DrumNet',
     tag: 'Het rack',
     title: 'De machines',
     photoAlt: 'De {name}',
@@ -250,9 +251,6 @@ const nl: HomelabCopy = {
   },
 
   cta: {
-    drum: 'Bekijk DrumNet',
-    title: 'Watermeters aflezen',
-    sub: 'Ik trainde DrumNet op de RTX 3080 in mijn Razer Blade 15. Volg een foto door het model en zie hoe het elk cijfer herkent.',
     projects: 'Mijn projecten',
     contact: 'Contact',
   },

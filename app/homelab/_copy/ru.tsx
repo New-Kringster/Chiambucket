@@ -75,6 +75,7 @@ const ru: HomelabCopy = {
   },
 
   machines: {
+    drum: 'Посмотреть DrumNet',
     tag: 'Стойка',
     title: 'Машины',
     photoAlt: 'Фото: {name}',
@@ -249,9 +250,6 @@ const ru: HomelabCopy = {
   },
 
   cta: {
-    drum: 'Посмотреть DrumNet',
-    title: 'Как читать показания счётчиков',
-    sub: 'Я обучил DrumNet на видеокарте RTX 3080 в моём Razer Blade 15. Проследите путь фотографии через модель и посмотрите, как она распознаёт каждую цифру.',
     projects: 'Мои проекты',
     contact: 'Связаться',
   },
