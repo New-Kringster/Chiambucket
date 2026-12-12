@@ -53,7 +53,7 @@
 .hx-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 2.2rem; }
 
 .hx section[id] { scroll-margin-top: 90px; }
-.hx :where(h2, h3, dd, .hx-tile, .hx-tubdia, .hx-term-line) { overflow-wrap: anywhere; }
+.hx :where(h2, h3, dd, .hx-tile, .hx-term-line) { overflow-wrap: anywhere; }
 .hx #machines, .hx #stack { scroll-margin-top: 20px; }
 .hx-hero {
   min-height: 96svh; box-sizing: border-box; display: grid; grid-template-columns: 44% 56%;
@@ -246,29 +246,35 @@
 }
 
 /* ═══════════ 5. Shebang Tubs ═══════════ */
-.hx-tubs {
-  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 96px); align-items: center;
-  padding: clamp(28px, 5vw, 72px); border-radius: 28px; border: 1px solid var(--hx-line);
-  background: radial-gradient(80% 90% at 100% 50%, rgba(var(--hx-glow), 0.07), transparent 60%), #050505;
+@font-face {
+  font-family: "Tubs Archivo";
+  src: url("/images/homelab/tubs/Archivo-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
 }
-.hx-tubs-lead { margin: 0 0 1rem; font-size: clamp(1.1rem, 1.7vw, 1.4rem); font-weight: 500; line-height: 1.45; letter-spacing: -0.012em; }
-.hx-tubs-p { margin: 0 0 0.8rem; font-size: 0.98rem; line-height: 1.65; color: var(--hx-mute); max-width: 40em; }
-.hx-tubs-status { display: inline-block; margin-top: 0.6rem; font-size: 0.85rem; color: var(--hx-dim); }
-.hx-tubdia { display: flex; flex-direction: column; align-items: center; }
-.hx-tub { box-sizing: border-box; width: 100%; padding: 16px; border-radius: 16px; border: 1px dashed rgba(217, 181, 107, 0.55); background: rgba(217, 181, 107, 0.04); }
-.hx-tub-name { display: block; font-family: var(--hx-mono); font-size: 0.8rem; color: var(--hx-gold); margin-bottom: 12px; }
-.hx-tub-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.hx-tub-parts span { padding: 11px 10px; border-radius: 10px; font-size: 0.88rem; text-align: center; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--hx-line); }
-.hx-tub-arrow { width: 1.5px; height: 30px; background: linear-gradient(var(--hx-gold), rgba(217, 181, 107, 0.3)); position: relative; }
-.hx-tub-arrow::after { content: ''; position: absolute; left: 50%; bottom: -1px; width: 8px; height: 8px; border-right: 1.5px solid var(--hx-gold); border-bottom: 1.5px solid var(--hx-gold); transform: translateX(-50%) rotate(45deg); }
-.hx-tub-out { display: block; padding: 10px 16px; border-radius: 999px; font-size: 0.88rem; text-align: center; color: var(--hx-mute); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--hx-line); }
-.hx-tub-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; margin-top: 28px; position: relative; }
-.hx-tub-split::before { content: ''; position: absolute; top: -20px; left: 25%; right: 25%; height: 20px; border: 1.5px solid rgba(217, 181, 107, 0.45); border-bottom: none; border-radius: 10px 10px 0 0; }
-.hx-tub-split::after { content: ''; position: absolute; top: -28px; left: calc(50% - 0.75px); width: 1.5px; height: 8px; background: rgba(217, 181, 107, 0.45); }
-.hx-tub-split .hx-tub-out { border-radius: 14px; }
-@media (max-width: 860px) { .hx-tubs { grid-template-columns: 1fr; } }
-
-@media (max-width: 560px) { .hx-tubs { padding: 22px 16px; } }
+.hx-tubs {
+  --hx-font: "Tubs Archivo", system-ui, sans-serif;
+  background: linear-gradient(#000, oklch(0.135 0.006 22) 30% 80%, #000);
+  padding-block: clamp(54px, 7vw, 102px);
+}
+.hx-tubs-intro { display: grid; grid-template-columns: 0.95fr 1fr; align-items: center; gap: 8%; }
+.hx-tubs h2 { margin: 0 0 1.6rem; }
+.hx-tubs h2 img { width: min(100%, 490px); aspect-ratio: 706 / 122; object-fit: contain; }
+.hx-tubs-lead { margin: 0; font-size: clamp(1.35rem, 2vw, 2rem); line-height: 1.32; letter-spacing: -0.025em; text-wrap: pretty; }
+.hx-tubs-p { margin: 0 0 0.8rem; font-size: clamp(1rem, 1.25vw, 1.14rem); line-height: 1.6; color: #c9c5c4; }
+.hx-source { display: inline-flex; align-items: center; gap: 9px; padding-block: 10px; color: #faf7f6; font-weight: 600; text-decoration: none; }
+.hx-source:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hx-source svg { width: 20px; height: 20px; }
+.hx-source span { color: #ff604c; }
+.hx-sea, .hx-sea canvas { display: block; width: 100%; height: clamp(400px, 40vw, 540px); }
+.hx-sea { margin: 0; padding: 0; background: none; border: 0; cursor: crosshair; }
+.hx-sea:disabled { cursor: default; }
+.hx .hx-sea:focus-visible { outline-offset: -3px; }
+@media (max-width: 820px) {
+  .hx-tubs-intro { grid-template-columns: 100%; gap: 1.35rem; }
+  .hx-tubs h2 img { max-width: 390px; }
+  .hx-sea, .hx-sea canvas { height: clamp(340px, 68vw, 460px); }
+}
 
 /* ═══════════ The service dialog ═══════════ */
 .hx-modal-scrim {

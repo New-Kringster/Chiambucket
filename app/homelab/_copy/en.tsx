@@ -248,21 +248,13 @@ const en = {
 
   tubs: {
     title: 'Shebang Tubs',
-    status: 'Early, in development',
-    lead: 'I’m building Shebang Tubs to make it easier to move a self-hosted app between machines.',
+    lead: 'I built Tubs so I could move an app to another server and take its database and files with it.',
     body: [
-      'Each app lives in a folder with its Compose file, database, files and secrets. I can export the whole folder as a zip and run it on another Docker host.',
-      'I use the dashboard to start and stop apps. Cloudflare Tunnel gives each published app a web address. Agents can use the same controls through an API.',
+      'Each app lives in a folder called a tub. I can deploy it from GitHub, watch traffic in the dashboard and restore a snapshot if an update goes wrong.',
+      'I’m working on three starters for the command line. One creates a static site, one saves form submissions and one sets up an app with Postgres.',
     ],
-    /** the small diagram of one tub */
-    diagram: {
-      label: 'What a tub holds and where it goes',
-      tub: 'One tub',
-      parts: ['Compose file', 'Database', 'Files', 'Secrets'],
-      zip: 'Exported as one zip',
-      runs: 'Runs on any machine with Docker',
-      publish: 'Published through Cloudflare Tunnel',
-    },
+    source: 'View on GitHub',
+    feed: 'Feed the fish around Tubbie',
   },
 
   cta: {

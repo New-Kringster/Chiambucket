@@ -36,6 +36,18 @@ test('homelab tour', async t => {
       await page.locator('.hx-modal').waitFor({ state: 'hidden' });
       await page.getByRole('button', { name: 'All', exact: true }).click();
       assert.equal(await services.count(), total);
+      const sea = page.locator('.hx-sea');
+      await sea.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelector('.hx-sea canvas').width > 300);
+      await page.locator('.hx-sea:disabled').waitFor();
+      const frame = () => sea.locator('canvas').evaluate(canvas => canvas.toDataURL());
+      const still = await frame();
+      await page.waitForTimeout(250);
+      assert.ok(still === await frame(), 'reduced motion keeps the aquarium still');
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await sea.click({ position: { x: 155, y: 120 } });
+      await page.waitForTimeout(250);
+      assert.ok(still !== await frame(), 'the aquarium resumes when motion is enabled');
       await page.close();
     });
   }

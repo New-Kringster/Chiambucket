@@ -234,20 +234,13 @@ const de: HomelabCopy = {
 
   tubs: {
     title: 'Shebang Tubs',
-    status: 'Früh, in Entwicklung',
-    lead: 'Mit Shebang Tubs möchte ich selbst gehostete Apps leichter von einem Rechner auf einen anderen umziehen.',
+    lead: 'Ich habe Tubs entwickelt, um eine App samt Datenbank und Dateien auf einen anderen Server zu verschieben.',
     body: [
-      'Jede App liegt mit Compose-Datei, Datenbank, Dateien und Zugangsdaten in einem Ordner. Den kann ich als ZIP exportieren und auf einem anderen Docker-Host ausführen.',
-      'Im Dashboard starte und stoppe ich Apps. Cloudflare Tunnel gibt jeder veröffentlichten App eine Webadresse. Agenten nutzen dieselben Funktionen über eine API.',
+      'Jede App liegt in einem Ordner, einem sogenannten Tub. Ich kann sie direkt aus GitHub bereitstellen, im Dashboard den Datenverkehr verfolgen und bei einem fehlerhaften Update einen Snapshot wiederherstellen.',
+      'Für die Kommandozeile arbeite ich an drei Vorlagen. Eine erstellt eine statische Website, eine speichert Formulareingaben und eine richtet eine App mit Postgres ein.',
     ],
-    diagram: {
-      label: 'Was ein Tub enthält und wohin er geht',
-      tub: 'Ein Tub',
-      parts: ['Compose-Datei', 'Datenbank', 'Dateien', 'Secrets'],
-      zip: 'Als eine ZIP exportiert',
-      runs: 'Läuft auf jedem Rechner mit Docker',
-      publish: 'Über Cloudflare Tunnel veröffentlicht',
-    },
+    source: 'Auf GitHub ansehen',
+    feed: 'Die Fische um Tubbie füttern',
   },
 
   cta: {

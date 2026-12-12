@@ -233,20 +233,13 @@ const zh: HomelabCopy = {
 
   tubs: {
     title: 'Shebang Tubs',
-    status: '早期，开发中',
-    lead: '我在开发 Shebang Tubs，方便把自托管应用从一台机器迁移到另一台。',
+    lead: '我开发 Tubs，是为了把应用连同数据库和文件一起搬到另一台服务器上。',
     body: [
-      '每个应用都有自己的文件夹，里面有 Compose 文件、数据库、文件和密钥。我可以把整个文件夹打包成 ZIP，在另一台装有 Docker 的机器上运行。',
-      '我通过控制面板启动和停止应用。Cloudflare Tunnel 为发布的应用提供网址，智能体也可以通过 API 执行同样的操作。',
+      '每个应用都放在一个叫 tub 的文件夹里。我可以直接从 GitHub 部署，在控制面板里查看流量，更新出问题时还能从快照恢复。',
+      '我正在做三套命令行模板，分别用来创建静态网站、保存表单提交的内容，以及搭建使用 Postgres 的应用。',
     ],
-    diagram: {
-      label: '一个 tub 装着什么、去往哪里',
-      tub: '一个 tub',
-      parts: ['Compose 文件', '数据库', '文件', '密钥'],
-      zip: '导出为一个 zip',
-      runs: '能在任何装了 Docker 的机器上运行',
-      publish: '通过 Cloudflare Tunnel 发布',
-    },
+    source: '在 GitHub 上查看',
+    feed: '给 Tubbie 身边的鱼喂食',
   },
 
   cta: {
