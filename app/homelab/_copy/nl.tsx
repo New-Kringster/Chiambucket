@@ -238,6 +238,7 @@ const nl: HomelabCopy = {
     status: 'Shebang Tubs is nog in ontwikkeling. Binnenkort is er een eerste preview beschikbaar.',
     opening: 'Geef je agent een idee en je krijgt een link terug die je meteen met de hele wereld kunt delen.',
     body: 'Tubs is een PaaS die je voor je agents kunt hosten. Het platform is ontworpen om je verzoek met één prompt van begin tot eind uit te voeren. Geef je favoriete programmeeragent een prompt en die regelt de rest, van authenticatie en infrastructuur tot DNS, configuraties met meerdere nodes en meer. Stel Tubs één keer in en je wordt nooit meer lastiggevallen met allerlei gezeik. Geef je agents de beste omgeving om apps te bouwen en online te zetten!',
+    contribution: 'Geef je je agents liever niet de controle? Dan is dit project waarschijnlijk niets voor jou. Ben je nieuwsgierig, probeer het dan eens en steun het project door bij te dragen ❤️',
     source: 'Bekijk op GitHub',
     feed: 'Voer de vissen rond Tubbie',
   },

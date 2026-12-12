@@ -263,6 +263,7 @@
 .hx-tubs-lead { margin: 0; font-size: clamp(1.35rem, 2vw, 2rem); line-height: 1.32; letter-spacing: -0.025em; text-wrap: pretty; }
 .hx-tubs-status { margin: 1.2rem 0 0; color: #ff9787; font-size: 1rem; font-weight: 500; line-height: 1.5; text-wrap: pretty; }
 .hx-tubs-p { margin: 0 0 0.8rem; font-size: clamp(1rem, 1.25vw, 1.14rem); line-height: 1.6; color: #c9c5c4; }
+.hx-tubs-p strong { font-family: inherit; font-weight: 700; color: #faf7f6; }
 .hx-source { display: inline-flex; align-items: center; gap: 9px; padding-block: 10px; color: #faf7f6; font-weight: 600; text-decoration: none; }
 .hx-source:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hx-source svg { width: 20px; height: 20px; }
