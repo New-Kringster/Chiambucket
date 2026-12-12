@@ -36,6 +36,8 @@ test('homelab tour', async t => {
       await page.locator('.hx-modal').waitFor({ state: 'hidden' });
       await page.getByRole('button', { name: 'All', exact: true }).click();
       assert.equal(await services.count(), total);
+      assert.equal(await page.locator('.hx-tubs-p em').textContent(),
+        'Hand your agent an idea, and it returns with a link ready to share with the world.');
       assert.match(await page.locator('.hx-tubs-status').textContent(), /still in development. An early preview will be available soon/);
       const sea = page.locator('.hx-sea');
       await sea.scrollIntoViewIfNeeded();

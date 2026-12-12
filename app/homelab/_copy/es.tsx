@@ -236,10 +236,8 @@ const es: HomelabCopy = {
     title: 'Shebang Tubs',
     lead: 'Que nada te frene. Desarrolla rápido y publica aún más rápido. ¿Lo mejor? Tú lo alojas y es tuyo.',
     status: 'Shebang Tubs sigue en desarrollo. Pronto estará disponible una versión preliminar.',
-    body: [
-      'Tubs es una plataforma PaaS que puedes alojar en tus propias máquinas para tus agentes. Está diseñada para resolver tu petición de principio a fin con un solo prompt. Pasas de una idea a un enlace que puedes compartir con cualquiera, en tu propio dominio y con la aplicación alojada en tus equipos. Tú escribes un prompt y el agente se encarga del resto, incluida la autenticación y la infraestructura. También incluye soporte nativo para configuraciones con varios nodos.',
-      'Si no te sientes a gusto cediendo el control a tus agentes, este proyecto no es para ti. Pero si te interesa, pruébalo y apóyalo con tus contribuciones ❤️',
-    ],
+    opening: 'Dale una idea a tu agente y te devolverá un enlace listo para compartir con todo el mundo.',
+    body: 'Tubs es una plataforma PaaS que puedes alojar para tus agentes. Está diseñada para resolver tu petición de principio a fin con un solo prompt. Escribe a tu agente de programación favorito y se encargará del resto, desde la autenticación y la infraestructura hasta el DNS, las configuraciones con varios nodos y mucho más. Configura Tubs una vez y no volverá a pedirte más chorradas. ¡Dales a tus agentes el mejor entorno para desarrollar y publicar aplicaciones!',
     source: 'Ver en GitHub',
     feed: 'Alimentar a los peces que rodean a Tubbie',
   },

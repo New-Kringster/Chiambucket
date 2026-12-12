@@ -236,10 +236,8 @@ const de: HomelabCopy = {
     title: 'Shebang Tubs',
     lead: 'Lass dich nicht mehr ausbremsen. Entwickle schnell und veröffentliche noch schneller. Und das Beste? Du hostest es selbst und es gehört dir.',
     status: 'Shebang Tubs ist noch in Entwicklung. Eine erste Vorschau ist bald verfügbar.',
-    body: [
-      'Tubs ist eine PaaS, die du für deine Agenten selbst hosten kannst. Sie ist darauf ausgelegt, deinen Auftrag mit einem einzigen Prompt von Anfang bis Ende zu erledigen. Aus deiner Idee wird ein Link, den du mit allen teilen kannst, unter deiner eigenen Domain und auf deinen eigenen Rechnern. Du schreibst einen Prompt, den Rest übernimmt der Agent, auch die Anmeldung und die Infrastruktur. Mehrere Knoten werden direkt unterstützt.',
-      'Wenn du deinen Agenten nicht die Kontrolle überlassen willst, ist das Projekt wohl nichts für dich. Wenn du neugierig bist, probier es aus und unterstütze das Projekt mit einem eigenen Beitrag ❤️',
-    ],
+    opening: 'Gib deinem Agenten eine Idee und du bekommst einen Link zurück, den du mit der ganzen Welt teilen kannst.',
+    body: 'Tubs ist eine PaaS, die du für deine Agenten selbst hosten kannst. Sie ist darauf ausgelegt, deinen Auftrag mit einem einzigen Prompt von Anfang bis Ende zu erledigen. Gib deinem bevorzugten Coding-Agenten den Prompt und er übernimmt den Rest, von der Authentifizierung über die Infrastruktur und DNS bis hin zu Setups mit mehreren Knoten und mehr. Richte Tubs einmal ein und es nervt dich nie wieder mit irgendeinem Scheiß. Gib deinen Agenten die beste Umgebung zum Entwickeln und Veröffentlichen!',
     source: 'Auf GitHub ansehen',
     feed: 'Die Fische um Tubbie füttern',
   },

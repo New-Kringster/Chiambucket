@@ -152,7 +152,7 @@ function HomelabBody({ c }: { c: HomelabCopy }) {
             <p className="hx-tubs-status">{c.tubs.status}</p>
           </div>
           <div>
-            {c.tubs.body.map(p => <p className="hx-tubs-p" key={p}>{p}</p>)}
+            <p className="hx-tubs-p"><em>{c.tubs.opening}</em> {c.tubs.body}</p>
             <a className="hx-source" href="https://github.com/New-Kringster/shebang-tubs">
               <IcGitHub /> {c.tubs.source} <span aria-hidden="true">↗</span>
             </a>
