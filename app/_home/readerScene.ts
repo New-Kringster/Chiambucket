@@ -105,6 +105,7 @@ function bake(mesh: THREE.Mesh) {
 export type Box = { x: number; y: number; w: number; h: number };
 
 export type ReaderScene = {
+  inspect: (spread: number, yaw: number) => void;
   setProgress: (p: number) => void;
   /** Where the model should sit: during the beats, and once settled in the card. */
   setFrames: (f: { beat: Box; card: Box }) => void;
@@ -255,7 +256,34 @@ export async function createReaderScene(host: HTMLElement, opts: { compact: bool
   const R = 34; // mm: about the radius of the closed reader's bounding sphere
   const TAN = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const fitDist = (b: Box) => (2 * R) / (0.88 * Math.min(b.h, b.w * (w / h)) * 2 * TAN);
+  // The design preview lets the viewer operate the assembly directly.
+  let inspection: { spread: number; yaw: number } | undefined;
+  let guides: THREE.LineSegments | undefined;
+  function mountGuides() {
+    const points = [];
+    for (const x of [-11, 11]) for (const y of [-24, 24]) {
+      points.push(new THREE.Vector3(x, y, -36), new THREE.Vector3(x, y, 36));
+    }
+    guides = new THREE.LineSegments(
+      new THREE.BufferGeometry().setFromPoints(points),
+      new THREE.LineDashedMaterial({ color: 0x9b4519, dashSize: 1.25, gapSize: 1, transparent: true, opacity: .76 })
+    );
+    guides.computeLineDistances();
+    content.add(guides);
+    shellMats.forEach(m => { m.transparent = false; });
+  }
   const pose = () => {
+    if (inspection) {
+      const { spread, yaw } = inspection;
+      if (guides) guides.scale.z = spread;
+      rig.rotation.set(-0.38, -0.87 + yaw, -0.62, 'YXZ');
+      bottom.position.z = SHELL_OFFSET[2] + spread * 36;
+      top.position.z = SHELL_OFFSET[2] - spread * 36;
+      const radius = 38 + spread * 30;
+      camera.position.set(0, 0, radius / (TAN * Math.min(1, w / h)));
+      camera.lookAt(0, 0, 0);
+      return;
+    }
     // On phones the title sits where the board would rise through, so the
     // board waits until the title has faded.
     const enter = opts.compact ? seg(p, 0.13, 0.3) : seg(p, 0.1, 0.27);
@@ -319,6 +347,7 @@ export async function createReaderScene(host: HTMLElement, opts: { compact: bool
   request();
 
   return {
+    inspect: (spread, yaw) => { if (!guides) mountGuides(); inspection = { spread, yaw }; request(); },
     setProgress: (v) => { if (Math.abs(v - target) > 1e-5) { target = v; request(); } },
     /** Jump without easing (reduced motion, first frame). */
     jump: (v: number) => { target = p = v; vel = 0; request(); },
@@ -331,6 +360,8 @@ export async function createReaderScene(host: HTMLElement, opts: { compact: bool
         const m = o as THREE.Mesh;
         if (m.isMesh) { m.geometry.dispose(); [m.material].flat().forEach((x) => (x as THREE.Material).dispose()); }
       });
+      guides?.geometry.dispose();
+      if (guides) [guides.material].flat().forEach(m => m.dispose());
       layers.dispose(); ao.dispose(); env.dispose();
       renderer.dispose();
       renderer.forceContextLoss();

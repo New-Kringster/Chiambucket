@@ -6,6 +6,10 @@ Personal portfolio and website for Braven Chiam. Dark-themed ("Dark Sensory / Si
 
 ---
 
+## Homepage previews on this branch
+
+Open `/?draft=ridge`, `/?draft=assembly` or `/?draft=tuner` to compare three concepts with the original at `/`. The preview query makes homepage requests dynamic on this branch. The remaining site routes keep their existing rendering. Run `node --test scripts/check-home-drafts.cjs` with Playwright and Chromium installed. Use `BASE_URL` for a deployed preview.
+
 ## Stack
 
 - **Next.js 15 (App Router) + React 19 + TypeScript** — `app/` directory, server components by default
@@ -15,7 +19,7 @@ Personal portfolio and website for Braven Chiam. Dark-themed ("Dark Sensory / Si
 - **Vercel Analytics + Speed Insights** — loaded in `app/layout.tsx`
 - **Lychee** — self-hosted photo galleries embedded via a remote script (loaded after paint, non-blocking)
 - **No Tailwind, no CSS-in-JS** — one global stylesheet, `public/mainstyle.css`
-- **Vercel** — every route prerenders as static
+- **Vercel** — static article pages and a dynamic homepage for these previews
 
 ## Running locally
 

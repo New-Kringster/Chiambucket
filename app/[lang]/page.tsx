@@ -1,3 +1,4 @@
+import Draft, { type DraftQuery } from '../_home/drafts/Draft';
 import type { Metadata } from 'next';
 import HomeStory from '../_home/HomeStory';
 import { loadHomeCopy } from '../_home/_copy';
@@ -11,9 +12,13 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   return langMeta('/', lang, meta, { keywords: meta.keywords, twitter: { title: meta.twitterTitle, description: meta.twitterDescription } });
 }
 
-export default async function LangHomePage({ params }: { params: Promise<{ lang: Lang }> }) {
+export default async function LangHomePage({ params, searchParams }: DraftQuery & { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;
   const copy = await loadHomeCopy(lang);
+  const { draft } = await searchParams;
+  if (draft === 'ridge' || draft === 'assembly' || draft === 'tuner') {
+    return <Draft mode={draft} c={copy} />;
+  }
   return (
     <>
       <script

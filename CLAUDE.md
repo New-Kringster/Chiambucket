@@ -163,9 +163,13 @@ Pages are recoloured by a single `data-theme` attribute on `<html>` so each rout
 - **`shot.mjs`** (the one screenshot helper) — `node shot.mjs <url> <label> [desktop|mobile|WxH] [full]`. It scrolls the page first so `[data-reveal]` sections animate in and lazy images load. Scroll to a section with `SCROLLY=<px> node shot.mjs <url> <label> desktop`. Saves to `temporary screenshots/screenshot-N-…png` (auto-incremented).
 - Always screenshot from `http://localhost:<port>`, never `file:///`. After capturing, Read the PNG and compare against the homepage / `project-june` reference; fix mismatches and re-shoot (≥2 passes).
 
+## Homepage draft branch
+
+`app/_home/drafts` renders three design studies with the existing project and locale data. Use the `draft` query with `ridge`, `assembly` or `tuner` on the homepage. This branch reads searchParams on the server, so the homepage is dynamic. Remove the selector when integrating a chosen design to restore static rendering.
+
 ## Deployment
 
-- Static-friendly Next.js app on **Vercel** (every route prerenders as static). `npm run build` must pass.
+- Static-friendly Next.js app on **Vercel** (the main site prerenders as static). `npm run build` must pass.
 - `vercel.json` sets security headers. `.vercelignore` keeps dev tooling (`shot.mjs`, `temporary screenshots/`, PDFs, `*.gif`) out of the deploy.
 
 ## Pages still incomplete / placeholders

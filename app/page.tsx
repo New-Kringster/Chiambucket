@@ -1,3 +1,4 @@
+import Draft, { type DraftQuery } from './_home/drafts/Draft';
 import type { Metadata } from 'next';
 import HomeStory from './_home/HomeStory';
 import { loadHomeCopy } from './_home/_copy';
@@ -24,8 +25,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function HomePage() {
+export default async function HomePage({ searchParams }: DraftQuery) {
   const copy = await loadHomeCopy('en');
+  const { draft } = await searchParams;
+  if (draft === 'ridge' || draft === 'assembly' || draft === 'tuner') {
+    return <Draft mode={draft} c={copy} />;
+  }
   return (
     <>
       <script
