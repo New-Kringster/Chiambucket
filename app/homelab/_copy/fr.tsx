@@ -238,11 +238,6 @@ const fr: HomelabCopy = {
     source: 'Voir sur GitHub',
     feed: 'Nourrir les poissons autour de Tubbie',
   },
-
-  cta: {
-    projects: 'Voir mes projets',
-    contact: 'Me contacter',
-  },
 };
 
 export default fr;

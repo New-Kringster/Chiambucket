@@ -44,9 +44,6 @@
 .hx-btn svg { width: 16px; height: 16px; }
 .hx-btn:hover { transform: translateY(-2px); background: #fff; }
 .hx-btn:active { transform: scale(0.98); }
-.hx-btn.ghost { color: var(--hx-silk); background: rgba(255, 255, 255, 0.04); border-color: rgba(241, 239, 232, 0.24); }
-.hx-btn.ghost:hover { background: rgba(255, 255, 255, 0.1); }
-.hx-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 2.2rem; }
 
 .hx section[id] { scroll-margin-top: 90px; }
 .hx :where(h2, h3, dd, .hx-tile, .hx-term-line) { overflow-wrap: anywhere; }

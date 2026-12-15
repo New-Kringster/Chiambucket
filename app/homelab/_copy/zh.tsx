@@ -237,11 +237,6 @@ const zh: HomelabCopy = {
     source: '在 GitHub 上查看',
     feed: '给 Tubbie 身边的鱼喂食',
   },
-
-  cta: {
-    projects: '查看我的项目',
-    contact: '联系我',
-  },
 };
 
 export default zh;

@@ -238,11 +238,6 @@ const de: HomelabCopy = {
     source: 'Auf GitHub ansehen',
     feed: 'Die Fische um Tubbie füttern',
   },
-
-  cta: {
-    projects: 'Meine Projekte',
-    contact: 'Kontakt',
-  },
 };
 
 export default de;

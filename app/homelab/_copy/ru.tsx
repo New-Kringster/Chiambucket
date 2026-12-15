@@ -237,11 +237,6 @@ const ru: HomelabCopy = {
     source: 'Открыть на GitHub',
     feed: 'Покормить рыбок вокруг Tubbie',
   },
-
-  cta: {
-    projects: 'Мои проекты',
-    contact: 'Связаться',
-  },
 };
 
 export default ru;

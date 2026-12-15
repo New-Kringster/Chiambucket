@@ -238,11 +238,6 @@ const nl: HomelabCopy = {
     source: 'Bekijk op GitHub',
     feed: 'Voer de vissen rond Tubbie',
   },
-
-  cta: {
-    projects: 'Mijn projecten',
-    contact: 'Contact',
-  },
 };
 
 export default nl;

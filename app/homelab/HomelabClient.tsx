@@ -7,11 +7,9 @@ import Run from './Run';
 import Fleet from './Fleet';
 import ServiceModal from './ServiceModal';
 import { sans } from './font';
-import { IcGrid, IcMail, IcGitHub } from '../../components/Icons';
+import { IcGitHub } from '../../components/Icons';
 import type { HomelabCopy } from './_copy/en';
 import { HomelabCopyProvider } from './_copy/context';
-import { localize } from '@/lib/i18n';
-import { useLang } from '@/lib/useLang';
 
 /* ── live status of the public services, shown in their dialogs ── */
 type StatusMap = Record<string, 'up' | 'down'>;
@@ -70,7 +68,6 @@ export default function HomelabClient({ copy }: { copy: HomelabCopy }) {
 }
 
 function HomelabBody({ c }: { c: HomelabCopy }) {
-  const lang = useLang();
   const status = useStatus();
   const [machine, setMachine] = useState<MachineId | null>(null);
   const [filter, setFilter] = useState<Category | 'all'>('all');
@@ -146,12 +143,6 @@ function HomelabBody({ c }: { c: HomelabCopy }) {
           </div>
         </div>
         <Aquarium label={c.tubs.feed} />
-        <div className="hx-wrap">
-          <div className="hx-actions">
-            <a className="hx-btn" href={localize('/#projects', lang)}><IcGrid /> {c.cta.projects}</a>
-            <a className="hx-btn ghost" href={localize('/contact', lang)}><IcMail /> {c.cta.contact}</a>
-          </div>
-        </div>
       </section>
 
       <ServiceModal service={openService} status={status} onClose={() => setOpenService(null)} />

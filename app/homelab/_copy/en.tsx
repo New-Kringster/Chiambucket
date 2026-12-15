@@ -244,18 +244,13 @@ const en = {
 
   tubs: {
     title: 'Shebang Tubs',
-    lead: 'Stop getting blocked, Build fast and ship even faster. Best of all? Host it and own it.',
+    lead: 'Stop getting blocked. Let your Agents build fast and ship even faster. Best of all? Host it and own it.',
     status: 'Shebang Tubs is still in development. An early preview will be available soon.',
     opening: 'Hand your agent an idea, and it returns with a link ready to share with the world.',
     body: 'Tubs is a PaaS service you can host for your agents. Optimized to complete you request in just 1 prompt End-to-End. Prompt your preferred coding agent, and it handles the rest, coordinating auth, infra, DNS, multi-node setups and more. Setup tubs once and it never asks for more bullshit. Give your agents the best environment to build and ship!',
     contribution: 'If you are uncomfortable with giving your agents control, this project will be a hard pass for you. But if you are interested, please give it a try, support the project by contributing ❤️',
     source: 'View on GitHub',
     feed: 'Feed the fish around Tubbie',
-  },
-
-  cta: {
-    projects: 'See my projects',
-    contact: 'Contact me',
   },
 };
 

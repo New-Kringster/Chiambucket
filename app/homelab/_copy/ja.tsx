@@ -237,11 +237,6 @@ const ja: HomelabCopy = {
     source: 'GitHub で見る',
     feed: 'Tubbie の周りの魚に餌をあげる',
   },
-
-  cta: {
-    projects: 'プロジェクトを見る',
-    contact: '連絡する',
-  },
 };
 
 export default ja;
