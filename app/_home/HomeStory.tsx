@@ -707,9 +707,8 @@ function Story() {
                 <Sub>{c.flagships['proj-waterslop'].sub}</Sub>
               </div>
               <ol className="hs-beats">
-                {c.flagships['proj-waterslop'].beats.map((b, i) => (
+                {c.flagships['proj-waterslop'].beats.map((b) => (
                   <li className="hs-beat" key={b.title}>
-                    <span className="hs-beat-n">{String(i + 1).padStart(2, '0')}</span>
                     <h3>{b.title}</h3>
                     <p>{b.text}</p>
                   </li>

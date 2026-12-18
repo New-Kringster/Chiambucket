@@ -58,43 +58,43 @@ const en = {
   flagships: {
     'proj-waterslop': {
       badge: 'Flagship project',
-      sub: 'A battery-powered camera that reads a water meter, entirely on the chip.',
+      sub: "A Battery-powered Water meter reader",
       /** one beat per stretch of the pinned scene */
       beats: [
-        { title: 'A four-layer board in KiCad', text: 'It’s built around an ESP32-S3 and an OV2640 camera, with LoRa, battery charging and LED lights on the same board.' },
-        { title: 'A case with no screws', text: 'I modelled it in Onshape, and it snaps shut with side clips and holds the board on posts, so it goes together without a single tool.' },
-        { title: 'DrumNet runs on the chip', text: 'A 693K-parameter neural network finds the drums, reads each digit three times and votes on it, all on the ESP32-S3 in about two seconds.' },
+        { title: "Custom 4-layer PCB Design", text: 'It’s built around an ESP32-S3 and an OV2640 camera, with LoRa, battery charging and LED lights on the same board.' },
+        { title: "A snap fit case", text: 'Modelled in Onshape, the case snaps shut with side clips for a tool-less experience' },
+        { title: 'DrumNet runs on the chip', text: 'A custom 693K-Parameter NN model runs efficiently on the chip reducing energy usage' },
       ],
       kind: 'Personal project',
-      lead: 'I built this water meter reader end to end, from the board and the screwless case to DrumNet, a neural network that reads the drums on the chip, so only the final number goes out over LoRaWAN.',
+      lead: "Efficient water meter reader that runs on an ESP32-S3 microprocessor, paired with a custom built neural network DrumNET, Its able to capture and read meters in under 2 seconds. It transmits Its readings over LoRAWAN to a remote gateway to be stored.",
       stats: [{ v: '693K', l: 'parameter model' }, { v: '~2 s', l: 'per reading' }, { v: '4-layer', l: 'custom PCB' }, { v: 'LoRaWAN', l: 'low-power link' }],
       posterAlt: 'The OCR Reader poster: DrumNet, a fully vertically-integrated OCR water meter solution, and the board',
       extra: 'Open the report',
     },
     'proj-june': {
       badge: 'Highlighted hardware build',
-      sub: 'A 5G rover I can drive anywhere there is signal.',
+      sub: "Remote controlled vehicle that goes wherever there's cellular",
       beats: [
-        { title: 'Three phones for eyes', text: 'Phone 1 looks ahead while phones 2 and 3 watch the left and right, each streaming its view to my console over WebRTC, and two of them double as the rover’s 5G hotspots.' },
-        { title: 'Telemetry from the night run', text: 'While it drives, the ESP32-S3 joins a phone hotspot and sends its GPS, temperature, humidity and light readings back over MQTT about ten times a second.' },
-        { title: 'From a controller to the road', text: 'I drive it with an Xbox controller from my web console, with commands going through my server over MQTT and video coming back through my own TURN server, about a second behind from over 8 km away.' },
+        { title: "Three camera streams", text: "Cameras pointed in 3 directions stream its view to my console over WebRTC, and two of them double as the rover’s 5G Cellular hotspots." },
+        { title: " Comprehensive Telemetry points", text: "GPS, temperature, humidity and light readings are sent over MQTT about ten times a second." },
+        { title: "Controlled using an Xbox controller", text: 'I drive it with an Xbox controller from my web console, with commands going through my server over MQTT and video coming back through my own TURN server, about a second behind from over 8 km away.' },
       ],
       kind: 'Personal project',
-      lead: 'A 5G rover whose three phones stream its view to my console while its sensors report what’s around it, and it went from first concept to first drive in three weeks.',
+      lead: "A Cellular controlled vehicle that I can drive from anywhere in the world, comes with a bunch of cool extras that make it fun to drive",
       stats: [{ v: '3', l: 'live video streams' }, { v: '5G', l: 'cellular link' }, { v: '8+', l: 'onboard sensors' }, { v: '3 weeks', l: 'concept to drive' }],
       posterAlt: 'Project June: the rover kicking up dirt beside its driving console and an Xbox controller',
       extra: 'Watch the build',
     },
     'proj-pip': {
       badge: 'Highlighted software build',
-      sub: 'A desk pet with an AI agent for a brain, built during my internship at M5Stack.',
+      sub: "Deepseek DSH powered desktop agent with plenty of powerful features!",
       beats: [
-        { title: 'It points things out', text: 'Ask Pip to show you something and it takes a screenshot, finds the part you mean and draws a circle, an arrow and a little note right over it.' },
-        { title: 'It builds its own apps', text: 'Pip writes apps when I ask and keeps them in a drawer, either as Lua scripts that run on the tablet or as web apps it serves from my server.' },
-        { title: 'A desktop for every chat', text: 'Pulling down the pill at the top opens a spotlight bar, and every conversation gets its own desktop with its own colour and its own Pip.' },
+        { title: "Draw on screen", text: "Pip can draw and write anywhere on screen to point things out to you." },
+        { title: 'It builds its own apps', text: "Pip can write Lua scripts to run locally on the tablet, or write full stack Web apps that can be streamed to the tablet. A powerful tool set to create anything." },
+        { title: "Organize your agents", text: "Pulling down the pill at the top opens a spotlight bar, swipe to switch between agents, and type to talk to them. You can manage multiple agents at once." },
       ],
       kind: 'Internship project, M5Stack',
-      lead: 'Pip lives on an M5Stack Tab5 and thinks through the DeepSeek Harness on my server, so it can drive a browser, build apps and keep tabs on my other agents.',
+      lead: "Pip works on a M5Stack Tab5 and the companion DeepSeek Harness Allows it to perform crazy tasks like browsing the web with computer use, or create apps that make use of the Tab5's sensors and peripherals.",
       stats: [{ v: '106 s', l: 'to build a timer app' }, { v: 'Lua', l: 'native applets' }, { v: 'Docker', l: 'web applets' }, { v: '1 desktop', l: 'for every chat' }],
       posterAlt: 'Pip, a cyan desk pet with a light bulb, on the M5Stack Tab5',
     },
@@ -117,7 +117,7 @@ const en = {
     live: 'Live',
     /** the telemetry readings' labels, in the order of TELE in SetPieces.tsx */
     tele: ['Latitude', 'Longitude', 'Satellites', 'Temperature', 'Humidity', 'Speed'],
-    place: 'Place',
+    place: "Location",
     placeName: 'Sembawang Park',
     /** the signal path, from the controller to the rover */
     link: [
@@ -280,8 +280,8 @@ const en = {
   lab: {
     tag: 'Infrastructure',
     title: 'HomeLab',
-    sub: 'Five machines at home, run by AI agents.',
-    lead: 'They hold my photo library and files and run the MQTT and TURN servers that Project June and LUMEN use, while the agents on braven-agents manage everything from the containers to the network. Solar export credits cover the power bill, and this site itself is hosted on Vercel.',
+    sub: "Powers my projects that require the cloud.",
+    lead: "It runs everything that keeps my projects going, Its also the home of my AI agents where they have a great environment to build anything I need.",
     facts: [{ v: '5', l: 'machines' }, { v: '24 TB', l: 'usable storage' }, { v: '38', l: 'self-hosted apps' }],
     cta: 'Explore the HomeLab',
   },
@@ -289,7 +289,7 @@ const en = {
   /* ── Photos ── */
   photos: {
     title: 'Photography',
-    sub: 'Frames from New Zealand, China and Europe.',
+    sub: "from New Zealand, China and Europe.",
     alt: 'A photo from the {album} album',
     albums: { nz: 'New Zealand', china: 'China', europe: 'Europe', highlights: 'Highlights' },
     more: 'See every album',
@@ -300,7 +300,7 @@ const en = {
     /** set word by word, split at the spaces */
     title: 'Say hello.',
     email: 'Email me',
-    all: 'All the ways to reach me',
+    all: "Contact me",
   },
 };
 

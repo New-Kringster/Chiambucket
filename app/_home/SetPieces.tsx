@@ -21,7 +21,6 @@ function Captions({ beats }: { beats: Beat[] }) {
     <ol className="hs-sp-caps">
       {beats.map((b, i) => (
         <li key={b.title} className="hs-sp-cap" style={{ '--v': `var(--c${i + 1})` } as CSSProperties}>
-          <span className="hs-beat-n">{String(i + 1).padStart(2, '0')}</span>
           <h3>{b.title}</h3>
           <p>{b.text}</p>
         </li>

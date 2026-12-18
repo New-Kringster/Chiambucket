@@ -52,42 +52,42 @@ const nl: HomeCopy = {
   flagships: {
     'proj-waterslop': {
       badge: 'Topproject',
-      sub: 'Een camera op een batterij die een watermeter afleest, helemaal op de chip.',
+      sub: 'Een watermeterlezer op batterijen',
       beats: [
-        { title: 'Een vierlaags board in KiCad', text: 'Het is gebouwd rond een ESP32-S3 en een OV2640-camera, met LoRa, batterijlading en ledlampjes op hetzelfde board.' },
-        { title: 'Een behuizing zonder schroeven', text: 'Ik heb hem in Onshape gemodelleerd. Hij klikt dicht met clips aan de zijkant en houdt het board op pootjes vast, dus hij gaat in elkaar zonder één stuk gereedschap.' },
-        { title: 'DrumNet draait op de chip', text: 'Een neuraal netwerk met 693K parameters vindt de rollen, leest elk cijfer drie keer en stemt erover, allemaal op de ESP32-S3 in zo’n twee seconden.' },
+        { title: 'Eigen vierlaagse printplaat', text: 'Het is gebouwd rond een ESP32-S3 en een OV2640-camera, met LoRa, batterijlading en ledlampjes op hetzelfde board.' },
+        { title: 'Een behuizing die dichtklikt', text: 'De in Onshape ontworpen behuizing klikt met klemmetjes aan de zijkant dicht, zonder gereedschap.' },
+        { title: 'DrumNet draait op de chip', text: 'Een eigen neuraal netwerk met 693.000 parameters draait efficiënt op de chip en verlaagt zo het energieverbruik.' },
       ],
       kind: 'Eigen project',
-      lead: 'Ik heb deze watermeterlezer van begin tot eind gebouwd, van het board en de behuizing zonder schroeven tot DrumNet, een neuraal netwerk dat de rollen op de chip leest, zodat alleen het uiteindelijke getal via LoRaWAN de deur uit gaat.',
+      lead: 'Deze watermeterlezer draait op een ESP32-S3 met DrumNet, mijn eigen neurale netwerk. Hij fotografeert de meter en leest hem in minder dan twee seconden af. Via LoRaWAN stuurt hij de meetwaarden naar een externe gateway voor opslag.',
       stats: [{ v: '693K', l: 'parameters' }, { v: '~2 s', l: 'per meting' }, { v: '4-laags', l: 'eigen PCB' }, { v: 'LoRaWAN', l: 'zuinige link' }],
       posterAlt: 'De poster van de OCR Reader: DrumNet, een volledig verticaal geïntegreerde OCR-oplossing voor watermeters, en het board',
       extra: 'Open het verslag',
     },
     'proj-june': {
       badge: 'Uitgelicht hardwareproject',
-      sub: 'Een 5G-rover die ik overal kan besturen waar bereik is.',
+      sub: 'Een op afstand bestuurbaar voertuig voor overal waar je mobiel bereik hebt',
       beats: [
-        { title: 'Drie telefoons als ogen', text: 'Telefoon 1 kijkt vooruit terwijl telefoon 2 en 3 links en rechts meekijken. Elk streamt zijn beeld via WebRTC naar mijn console, en twee ervan zijn ook de 5G-hotspots van de rover.' },
-        { title: 'Telemetrie van de nachtrit', text: 'Tijdens het rijden maakt de ESP32-S3 verbinding met een telefoonhotspot en stuurt hij zijn GPS, temperatuur, luchtvochtigheid en lichtmetingen zo’n tien keer per seconde via MQTT terug.' },
-        { title: 'Van controller tot de weg', text: 'Ik bestuur hem met een Xbox-controller vanuit mijn webconsole. De commando’s gaan via MQTT door mijn server en het beeld komt terug via mijn eigen TURN-server, zo’n seconde achter vanaf meer dan 8 km afstand.' },
+        { title: 'Drie camerastreams', text: 'Drie telefoons filmen in verschillende richtingen en streamen de beelden via WebRTC naar mijn console. Twee ervan dienen ook als 5G-hotspots voor de rover.' },
+        { title: 'Uitgebreide telemetrie', text: 'De gps-gegevens, temperatuur, luchtvochtigheid en lichtsterkte worden zo’n tien keer per seconde via MQTT verstuurd.' },
+        { title: 'Besturing met een Xbox-controller', text: 'Ik bestuur hem met een Xbox-controller vanuit mijn webconsole. De commando’s gaan via MQTT door mijn server en het beeld komt terug via mijn eigen TURN-server, zo’n seconde achter vanaf meer dan 8 km afstand.' },
       ],
       kind: 'Eigen project',
-      lead: 'Een 5G-rover waarvan drie telefoons het beeld naar mijn console streamen, terwijl zijn sensoren melden wat er om hem heen is, en van het eerste idee tot de eerste rit duurde het drie weken.',
+      lead: 'Dit voertuig kan ik via het mobiele netwerk overal ter wereld besturen. Het zit vol leuke extra’s die het rijden nog leuker maken.',
       stats: [{ v: '3', l: 'live videostreams' }, { v: '5G', l: 'mobiele link' }, { v: '8+', l: 'boordsensoren' }, { v: '3 weken', l: 'van idee tot rit' }],
       posterAlt: 'Project June: de rover die stof opwerpt naast zijn besturingsconsole en een Xbox-controller',
       extra: 'Bekijk de bouw',
     },
     'proj-pip': {
       badge: 'Uitgelicht softwareproject',
-      sub: 'Een bureauhuisdier met een AI-agent als brein, gebouwd tijdens mijn stage bij M5Stack.',
+      sub: 'Een desktopagent met DeepSeek DSH en allerlei krachtige functies!',
       beats: [
-        { title: 'Het wijst dingen aan', text: 'Vraag Pip je iets te laten zien en het maakt een screenshot, zoekt het stukje dat je bedoelt en tekent er direct een cirkel, een pijl en een kleine notitie overheen.' },
-        { title: 'Het bouwt zijn eigen apps', text: 'Pip schrijft apps als ik erom vraag en bewaart ze in een la, als Lua-scripts die op de tablet draaien of als webapps die het vanaf mijn server aanbiedt.' },
-        { title: 'Een bureaublad per chat', text: 'Als je de pil bovenaan omlaag trekt, opent een spotlightbalk, en elk gesprek krijgt zijn eigen bureaublad met een eigen kleur en een eigen Pip.' },
+        { title: 'Op het scherm tekenen', text: 'Pip kan overal op het scherm tekenen en schrijven om je iets aan te wijzen.' },
+        { title: 'Het bouwt zijn eigen apps', text: 'Pip kan Lua-scripts schrijven die lokaal op de tablet draaien of complete webapps maken die je naar de tablet kunt streamen. Met die tools kun je bijna alles bouwen.' },
+        { title: 'Je agenten beheren', text: 'Trek het balkje bovenaan omlaag om Spotlight te openen. Veeg om van agent te wisselen en typ om te chatten. Je kunt meerdere agenten tegelijk beheren.' },
       ],
       kind: 'Stageproject, M5Stack',
-      lead: 'Pip woont op een M5Stack Tab5 en denkt via de DeepSeek Harness op mijn server, zodat het een browser kan bedienen, apps kan bouwen en een oogje kan houden op mijn andere agents.',
+      lead: 'Pip draait op een M5Stack Tab5. Met DeepSeek Harness kan Pip verrassende dingen doen, zoals de computer bedienen om op internet te surfen of apps maken die de sensoren en randapparatuur van de Tab5 gebruiken.',
       stats: [{ v: '106 s', l: 'voor een timer-app' }, { v: 'Lua', l: 'eigen applets' }, { v: 'Docker', l: 'webapplets' }, { v: '1 bureaublad', l: 'per chat' }],
       posterAlt: 'Pip, een cyaan bureauhuisdier met een gloeilamp, op de M5Stack Tab5',
     },
@@ -107,7 +107,7 @@ const nl: HomeCopy = {
     },
     live: 'Live',
     tele: ['Breedte', 'Lengte', 'Satellieten', 'Temperatuur', 'Vocht', 'Snelheid'],
-    place: 'Plek',
+    place: 'Locatie',
     placeName: 'Sembawang Park',
     link: [
       { label: 'Xbox-controller', sub: 'Bluetooth naar de console' },
@@ -265,8 +265,8 @@ const nl: HomeCopy = {
   lab: {
     tag: 'Infrastructuur',
     title: 'HomeLab',
-    sub: 'Vijf machines thuis, gerund door AI-agents.',
-    lead: 'Ze bewaren mijn fotobibliotheek en bestanden en draaien de MQTT- en TURN-servers die Project June en LUMEN gebruiken, terwijl de agents op braven-agents alles beheren, van de containers tot het netwerk. Het tegoed voor teruggeleverde zonne-energie dekt de stroomrekening, en deze site zelf staat op Vercel.',
+    sub: 'Hier draaien mijn projecten die de cloud nodig hebben.',
+    lead: 'Hier draait alles wat mijn projecten draaiende houdt. Ook mijn AI-agenten hebben hier hun eigen plek met alles wat ze nodig hebben om te bouwen wat ik vraag.',
     facts: [{ v: '5', l: 'machines' }, { v: '24 TB', l: 'netto opslag' }, { v: '38', l: 'zelfgehoste apps' }],
     cta: 'Ontdek het HomeLab',
   },
@@ -274,7 +274,7 @@ const nl: HomeCopy = {
   /* ── Foto’s ── */
   photos: {
     title: 'Fotografie',
-    sub: 'Beelden uit Nieuw-Zeeland, China en Europa.',
+    sub: 'uit Nieuw-Zeeland, China en Europa.',
     alt: 'Een foto uit het album {album}',
     albums: { nz: 'Nieuw-Zeeland', china: 'China', europe: 'Europa', highlights: 'Uitgelicht' },
     more: 'Alle albums',
@@ -284,7 +284,7 @@ const nl: HomeCopy = {
   contact: {
     title: 'Zeg hallo.',
     email: 'Mail me',
-    all: 'Overal waar je me vindt',
+    all: 'Neem contact op',
   },
 };
 

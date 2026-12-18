@@ -53,42 +53,42 @@ const fr: HomeCopy = {
   flagships: {
     'proj-waterslop': {
       badge: 'Projet phare',
-      sub: 'Une caméra sur batterie qui lit un compteur d’eau, entièrement sur la puce.',
+      sub: 'Un lecteur de compteur d’eau sur batterie',
       beats: [
-        { title: 'Une carte à quatre couches dans KiCad', text: 'Elle est construite autour d’un ESP32-S3 et d’une caméra OV2640, avec LoRa, la charge de la batterie et des LED sur la même carte.' },
-        { title: 'Un boîtier sans vis', text: 'Je l’ai modélisé dans Onshape, il se ferme avec des clips latéraux et tient la carte sur des plots, donc il se monte sans un seul outil.' },
-        { title: 'DrumNet tourne sur la puce', text: 'Un réseau de neurones de 693K paramètres trouve les tambours, lit chaque chiffre trois fois et vote, le tout sur l’ESP32-S3 en environ deux secondes.' },
+        { title: 'Conception d’un circuit imprimé à quatre couches', text: 'Elle est construite autour d’un ESP32-S3 et d’une caméra OV2640, avec LoRa, la charge de la batterie et des LED sur la même carte.' },
+        { title: 'Un boîtier à clipser', text: 'Modélisé dans Onshape, le boîtier se ferme sans outil grâce à des clips latéraux.' },
+        { title: 'DrumNet tourne sur la puce', text: 'Un réseau de neurones sur mesure de 693 000 paramètres tourne efficacement sur la puce et réduit la consommation d’énergie.' },
       ],
       kind: 'Projet perso',
-      lead: 'J’ai construit ce lecteur de compteur d’eau de bout en bout, de la carte et du boîtier sans vis jusqu’à DrumNet, un réseau de neurones qui lit les tambours sur la puce, si bien que seul le nombre final part en LoRaWAN.',
+      lead: 'Ce lecteur de compteur d’eau embarque un ESP32-S3 et DrumNet, mon réseau de neurones sur mesure. Il photographie et lit le compteur en moins de deux secondes, puis transmet les relevés par LoRaWAN à une passerelle distante pour les stocker.',
       stats: [{ v: '693K', l: 'paramètres' }, { v: '~2 s', l: 'par lecture' }, { v: '4 couches', l: 'PCB sur mesure' }, { v: 'LoRaWAN', l: 'liaison basse conso' }],
       posterAlt: 'L’affiche de l’OCR Reader : DrumNet, une solution OCR de compteur d’eau entièrement intégrée verticalement, et la carte',
       extra: 'Voir le rapport',
     },
     'proj-june': {
       badge: 'Projet matériel à la une',
-      sub: 'Un rover 5G que je peux piloter partout où il y a du réseau.',
+      sub: 'Un véhicule télécommandé qui va partout où le réseau mobile passe',
       beats: [
-        { title: 'Trois téléphones pour yeux', text: 'Le téléphone 1 regarde devant pendant que les téléphones 2 et 3 surveillent la gauche et la droite, chacun envoyant son image à ma console en WebRTC, et deux d’entre eux servent aussi de hotspots 5G au rover.' },
-        { title: 'La télémétrie de la sortie de nuit', text: 'Pendant qu’il roule, l’ESP32-S3 se connecte à un hotspot de téléphone et renvoie son GPS, sa température, son humidité et sa luminosité en MQTT environ dix fois par seconde.' },
-        { title: 'De la manette à la route', text: 'Je le pilote avec une manette Xbox depuis ma console web, les commandes passant par mon serveur en MQTT et la vidéo revenant par mon propre serveur TURN, avec environ une seconde de retard à plus de 8 km.' },
+        { title: 'Trois flux vidéo', text: 'Trois téléphones filment dans trois directions et transmettent la vidéo à ma console par WebRTC. Deux servent aussi de points d’accès 5G au rover.' },
+        { title: 'Télémétrie détaillée', text: 'Les données GPS et les mesures de température, d’humidité et de luminosité sont envoyées par MQTT environ dix fois par seconde.' },
+        { title: 'Pilotage à la manette Xbox', text: 'Je le pilote avec une manette Xbox depuis ma console web, les commandes passant par mon serveur en MQTT et la vidéo revenant par mon propre serveur TURN, avec environ une seconde de retard à plus de 8 km.' },
       ],
       kind: 'Projet perso',
-      lead: 'Un rover 5G dont les trois téléphones envoient l’image à ma console pendant que ses capteurs décrivent ce qui l’entoure, et il est passé de la première idée au premier trajet en trois semaines.',
+      lead: 'Je peux piloter ce véhicule de partout dans le monde grâce au réseau mobile. Il a plein de petits extras qui le rendent vraiment amusant à conduire.',
       stats: [{ v: '3', l: 'flux vidéo en direct' }, { v: '5G', l: 'liaison cellulaire' }, { v: '8+', l: 'capteurs embarqués' }, { v: '3 semaines', l: 'de l’idée à la route' }],
       posterAlt: 'Project June : le rover qui soulève la poussière à côté de sa console de pilotage et d’une manette Xbox',
       extra: 'Voir la vidéo',
     },
     'proj-pip': {
       badge: 'Projet logiciel à la une',
-      sub: 'Un compagnon de bureau avec un agent IA pour cerveau, construit pendant mon stage chez M5Stack.',
+      sub: 'Un agent de bureau propulsé par DeepSeek DSH, avec plein de fonctions pratiques !',
       beats: [
-        { title: 'Il te montre les choses', text: 'Demande à Pip de te montrer quelque chose, et il fait une capture d’écran, trouve l’élément que tu veux dire et dessine par-dessus un cercle, une flèche et une petite note.' },
-        { title: 'Il crée ses propres applis', text: 'Pip écrit des applis quand je le lui demande et les range dans un tiroir, soit sous forme de scripts Lua qui tournent sur la tablette, soit sous forme d’applis web servies depuis mon serveur.' },
-        { title: 'Un bureau par conversation', text: 'Tirer vers le bas la pilule en haut ouvre une barre spotlight, et chaque conversation a son propre bureau, avec sa couleur et son propre Pip.' },
+        { title: 'Dessiner à l’écran', text: 'Pip peut dessiner et écrire partout sur l’écran pour te montrer quelque chose.' },
+        { title: 'Il crée ses propres applis', text: 'Pip peut écrire des scripts Lua qui tournent sur la tablette ou créer des applications web complètes diffusées sur la tablette. Avec ces outils, on peut créer à peu près tout.' },
+        { title: 'Organise tes agents', text: 'Tire la pastille du haut vers le bas pour ouvrir la barre Spotlight. Balaie pour changer d’agent et écris pour lui parler. Tu peux gérer plusieurs agents à la fois.' },
       ],
       kind: 'Projet de stage, M5Stack',
-      lead: 'Pip vit sur une M5Stack Tab5 et réfléchit grâce au DeepSeek Harness sur mon serveur, ce qui lui permet de piloter un navigateur, de créer des applis et de garder un œil sur mes autres agents.',
+      lead: 'Pip tourne sur une M5Stack Tab5. Avec DeepSeek Harness, Pip peut faire des choses étonnantes, comme piloter un ordinateur pour parcourir le web ou créer des applis qui utilisent les capteurs et les périphériques de la Tab5.',
       stats: [{ v: '106 s', l: 'pour créer une appli minuteur' }, { v: 'Lua', l: 'applets natifs' }, { v: 'Docker', l: 'applets web' }, { v: '1 bureau', l: 'par conversation' }],
       posterAlt: 'Pip, un compagnon de bureau cyan avec une ampoule, sur la M5Stack Tab5',
     },
@@ -266,8 +266,8 @@ const fr: HomeCopy = {
   lab: {
     tag: 'Infrastructure',
     title: 'HomeLab',
-    sub: 'Cinq machines à la maison, gérées par des agents IA.',
-    lead: 'Elles gardent ma photothèque et mes fichiers et font tourner les serveurs MQTT et TURN qu’utilisent Project June et LUMEN, pendant que les agents de braven-agents gèrent tout, des conteneurs jusqu’au réseau. Les crédits de revente solaire couvrent la facture d’électricité, et ce site, lui, est hébergé sur Vercel.',
+    sub: 'Mes projets qui ont besoin du cloud tournent ici.',
+    lead: 'Tout ce qui fait tourner mes projets se trouve ici. Mes agents d’IA y ont aussi élu domicile et disposent de tout pour créer ce dont j’ai besoin.',
     facts: [{ v: '5', l: 'machines' }, { v: '24 To', l: 'de stockage utile' }, { v: '38', l: 'applis auto-hébergées' }],
     cta: 'Explorer le HomeLab',
   },
@@ -275,7 +275,7 @@ const fr: HomeCopy = {
   /* ── Photos ── */
   photos: {
     title: 'Photographie',
-    sub: 'Des images de Nouvelle-Zélande, de Chine et d’Europe.',
+    sub: 'de Nouvelle-Zélande, de Chine et d’Europe.',
     alt: 'Une photo de l’album {album}',
     albums: { nz: 'Nouvelle-Zélande', china: 'Chine', europe: 'Europe', highlights: 'Sélection' },
     more: 'Voir tous les albums',
@@ -285,7 +285,7 @@ const fr: HomeCopy = {
   contact: {
     title: 'Dis bonjour.',
     email: 'Écris-moi',
-    all: 'Tous les moyens de me joindre',
+    all: 'Me contacter',
   },
 };
 
