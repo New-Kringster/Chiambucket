@@ -56,7 +56,7 @@ const es: HomeCopy = {
         { title: 'Una carcasa a presión', text: 'La carcasa, modelada en Onshape, se cierra sin herramientas con clips laterales.' },
         { title: 'DrumNet corre en el chip', text: 'Una red neuronal propia de 693 000 parámetros funciona de forma eficiente en el chip y reduce el consumo de energía.' },
       ],
-      kind: 'Proyecto personal',
+      kind: 'Proyecto escolar',
       lead: 'Este lector de contadores de agua funciona con un ESP32-S3 y DrumNet, una red neuronal que diseñé a medida. Fotografía y lee el contador en menos de dos segundos y envía las lecturas por LoRaWAN a una pasarela remota para almacenarlas.',
       stats: [{ v: '693K', l: 'parámetros' }, { v: '~2 s', l: 'por lectura' }, { v: '4 capas', l: 'PCB propia' }, { v: 'LoRaWAN', l: 'bajo consumo' }],
       posterAlt: 'El póster de OCR Reader: DrumNet, una solución OCR para contadores de agua totalmente integrada en vertical, y la placa',

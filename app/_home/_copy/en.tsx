@@ -65,7 +65,7 @@ const en = {
         { title: "A snap fit case", text: 'Modelled in Onshape, the case snaps shut with side clips for a tool-less experience' },
         { title: 'DrumNet runs on the chip', text: 'A custom 693K-Parameter NN model runs efficiently on the chip reducing energy usage' },
       ],
-      kind: 'Personal project',
+      kind: 'School project',
       lead: "Efficient water meter reader that runs on an ESP32-S3 microprocessor, paired with a custom built neural network DrumNET, Its able to capture and read meters in under 2 seconds. It transmits Its readings over LoRAWAN to a remote gateway to be stored.",
       stats: [{ v: '693K', l: 'parameter model' }, { v: '~2 s', l: 'per reading' }, { v: '4-layer', l: 'custom PCB' }, { v: 'LoRaWAN', l: 'low-power link' }],
       posterAlt: 'The OCR Reader poster: DrumNet, a fully vertically-integrated OCR water meter solution, and the board',

@@ -59,7 +59,7 @@ const fr: HomeCopy = {
         { title: 'Un boîtier à clipser', text: 'Modélisé dans Onshape, le boîtier se ferme sans outil grâce à des clips latéraux.' },
         { title: 'DrumNet tourne sur la puce', text: 'Un réseau de neurones sur mesure de 693 000 paramètres tourne efficacement sur la puce et réduit la consommation d’énergie.' },
       ],
-      kind: 'Projet perso',
+      kind: 'Projet d’école',
       lead: 'Ce lecteur de compteur d’eau embarque un ESP32-S3 et DrumNet, mon réseau de neurones sur mesure. Il photographie et lit le compteur en moins de deux secondes, puis transmet les relevés par LoRaWAN à une passerelle distante pour les stocker.',
       stats: [{ v: '693K', l: 'paramètres' }, { v: '~2 s', l: 'par lecture' }, { v: '4 couches', l: 'PCB sur mesure' }, { v: 'LoRaWAN', l: 'liaison basse conso' }],
       posterAlt: 'L’affiche de l’OCR Reader : DrumNet, une solution OCR de compteur d’eau entièrement intégrée verticalement, et la carte',

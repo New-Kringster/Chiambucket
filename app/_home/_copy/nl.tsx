@@ -58,7 +58,7 @@ const nl: HomeCopy = {
         { title: 'Een behuizing die dichtklikt', text: 'De in Onshape ontworpen behuizing klikt met klemmetjes aan de zijkant dicht, zonder gereedschap.' },
         { title: 'DrumNet draait op de chip', text: 'Een eigen neuraal netwerk met 693.000 parameters draait efficiënt op de chip en verlaagt zo het energieverbruik.' },
       ],
-      kind: 'Eigen project',
+      kind: 'Schoolproject',
       lead: 'Deze watermeterlezer draait op een ESP32-S3 met DrumNet, mijn eigen neurale netwerk. Hij fotografeert de meter en leest hem in minder dan twee seconden af. Via LoRaWAN stuurt hij de meetwaarden naar een externe gateway voor opslag.',
       stats: [{ v: '693K', l: 'parameters' }, { v: '~2 s', l: 'per meting' }, { v: '4-laags', l: 'eigen PCB' }, { v: 'LoRaWAN', l: 'zuinige link' }],
       posterAlt: 'De poster van de OCR Reader: DrumNet, een volledig verticaal geïntegreerde OCR-oplossing voor watermeters, en het board',

@@ -56,7 +56,7 @@ const de: HomeCopy = {
         { title: 'Ein Gehäuse zum Zusammenklipsen', text: 'Das in Onshape modellierte Gehäuse rastet mit seitlichen Clips ein, ganz ohne Werkzeug.' },
         { title: 'DrumNet läuft auf dem Chip', text: 'Ein eigenes neuronales Netz mit 693.000 Parametern läuft effizient auf dem Chip und senkt so den Energieverbrauch.' },
       ],
-      kind: 'Eigenes Projekt',
+      kind: 'Schulprojekt',
       lead: 'Dieser Wasserzählerleser läuft auf einem ESP32-S3. Mit meinem eigenen neuronalen Netz DrumNet fotografiert er den Zähler und liest ihn in unter zwei Sekunden ab. Über LoRaWAN schickt er die Messwerte zur Speicherung an ein entferntes Gateway.',
       stats: [{ v: '693K', l: 'Parameter' }, { v: '~2 s', l: 'pro Messung' }, { v: '4 Lagen', l: 'eigenes PCB' }, { v: 'LoRaWAN', l: 'sparsamer Funk' }],
       posterAlt: 'Das OCR-Reader-Poster: DrumNet, eine komplett vertikal integrierte OCR-Lösung für Wasserzähler, und die Platine',

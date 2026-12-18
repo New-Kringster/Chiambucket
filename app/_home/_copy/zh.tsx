@@ -55,7 +55,7 @@ const zh: HomeCopy = {
         { title: '卡扣式外壳', text: '外壳用 Onshape 建模，两侧的卡扣一按就能合上，无需工具。' },
         { title: 'DrumNet 在芯片上运行', text: '自研的神经网络模型有 69.3 万个参数，能在芯片上高效运行，降低能耗。' },
       ],
-      kind: '个人项目',
+      kind: '学校项目',
       lead: '这款水表读数器搭载 ESP32-S3 和我自己训练的神经网络 DrumNet，从拍照到读出示数只需不到两秒。读数通过 LoRaWAN 发往远端网关保存。',
       stats: [{ v: '693K', l: '参数的模型' }, { v: '~2 秒', l: '每次读数' }, { v: '4 层', l: '定制 PCB' }, { v: 'LoRaWAN', l: '低功耗连接' }],
       posterAlt: 'OCR Reader 的海报：DrumNet，一套完全垂直整合的 OCR 水表方案，以及电路板',
