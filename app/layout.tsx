@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -33,6 +35,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
+/* In production mainstyle.css is served minified under a name that changes with its content, so
+   phones keep it for good; scripts/first-paint.mjs writes that file after the build. */
+const MAIN_CSS = process.env.NODE_ENV === 'production'
+  ? `/_next/static/css/main.${createHash('sha256').update(readFileSync('public/mainstyle.css', 'utf8')).digest('hex').slice(0, 12)}.css`
+  : '/mainstyle.css';
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -43,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `(function(){var m=${JSON.stringify(THEME_MAP)};var p=location.pathname;var d=document.documentElement;var L=${JSON.stringify(HTML_LANG)};var s=p.split('/')[1];if(s&&s!=='en'&&L[s]){d.lang=L[s];p=p.slice(s.length+1)||'/';}if(p.length>1&&p.slice(-1)==='/')p=p.slice(0,-1);var t=m[p]||${JSON.stringify(DEFAULT_THEME)};d.setAttribute('data-theme',t);d.classList.add('sensory-active',${JSON.stringify(NIGHT_THEMES)}.indexOf(t)>=0?'is-night':'is-day');var u=navigator.userAgentData;if(u&&u.brands&&u.brands.some(function(b){return /Chrom/.test(b.brand)}))d.classList.add('lg-refract');})();`,
           }}
         />
-        <link rel="stylesheet" href="/mainstyle.css" />
+        <link rel="stylesheet" href={MAIN_CSS} />
       </head>
       <body>
         <ClientEffects />
