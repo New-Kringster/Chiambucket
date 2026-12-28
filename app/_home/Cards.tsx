@@ -8,6 +8,7 @@ import LazyVideo from '../../components/LazyVideo';
 import ProjectReel, { REEL_SRC } from '../../components/ProjectReel';
 import { IcRead, IcPlay, IcGitHub, IcOut } from '../../components/Icons';
 import { fill } from '@/lib/fill';
+import { pic } from '@/lib/pic';
 import { localize } from '@/lib/i18n';
 import { useLang } from '@/lib/useLang';
 import { PROJECTS, TILES, type Flagship, type Project, type ProjectType, type Tile } from './content';
@@ -37,7 +38,7 @@ export function FlagCard({ p, variant, slot }: { p: Flagship; variant: 'ocr' | '
     <article className={`hs-fc is-${variant}`} aria-label={fill(c.card.label, { name, badge: f.badge })}>
       <div className="hs-fc-frame" aria-hidden="true" />
       <div className="hs-fc-media">
-        {slot ?? <img src={p.poster} alt={f.posterAlt} loading="lazy" />}
+        {slot ?? <img {...pic(p.poster, '(max-width: 900px) 100vw, 60vw')} alt={f.posterAlt} loading="lazy" />}
       </div>
       <div className="hs-fc-body">
         <div className="hs-fc-top">
@@ -55,7 +56,7 @@ export function FlagCard({ p, variant, slot }: { p: Flagship; variant: 'ocr' | '
         <div className="hs-fc-foot">
           <div className="hs-fc-tools" aria-label={c.card.tools}>
             {p.tools.map((t) => <img key={t.src} src={t.src} alt={t.alt} title={t.alt} loading="lazy" />)}
-            {slot && <img className="hs-fc-poster" src={p.poster} alt={f.posterAlt} loading="lazy" />}
+            {slot && <img className="hs-fc-poster" {...pic(p.poster, '120px')} alt={f.posterAlt} loading="lazy" />}
           </div>
           <div className="hs-btns">
             <a className="hs-btn is-primary" href={localize(p.read, lang)}><IcRead /> {c.card.read}</a>
@@ -85,6 +86,12 @@ function bySize(list: Project[]): { p: Project; size: Size; pair?: boolean }[] {
     ...rest.map((p, i) => ({ p, size: 'sm' as Size, pair: odd && i === 0 })),
   ];
 }
+
+/** how wide each card's picture is shown, for its srcset; on phones the small cards without a clip are rows with a small picture */
+const thumbSize = (size: Size, clip: boolean) => {
+  const wide = { xl: '1300px', lg: '640px', md: '860px', sm: '420px' }[size];
+  return size === 'sm' && !clip ? `(max-width: 600px) 34vw, ${wide}` : `(max-width: 900px) 100vw, ${wide}`;
+};
 
 export function ProjectGallery() {
   const { gallery: g, projects: words } = useHomeCopy();
@@ -130,7 +137,7 @@ export function ProjectGallery() {
         {shown.map(({ p, size, pair }, i) => (
           <li key={p.id} data-reel-host className={`hs-pc is-${size}${pair ? ' is-pair' : ''}${REEL_SRC[p.id] ? ' has-reel' : ''}${p.url ? '' : ' is-soon'}`} style={{ '--i': i } as CSSProperties}>
             <div className="hs-pc-thumb">
-              <img src={p.img} alt="" loading="lazy" />
+              <img {...pic(p.img, thumbSize(size, !!REEL_SRC[p.id]))} alt="" loading="lazy" />
               <ProjectReel id={p.id} title={words[p.id].title} />
               <div className="hs-pc-tags">
                 <AiMark project={p.id} lang={lang} />
@@ -183,7 +190,7 @@ export function Bento() {
               <span className="hs-tile-media">
                 {t.video
                   ? <LazyVideo webm={t.video.webm} mp4={t.video.mp4} poster={t.video.poster} />
-                  : <img src={t.img} alt="" loading="lazy" style={{ objectFit: t.fit ?? 'cover', objectPosition: t.pos ?? '50% 50%' }} className={t.fit === 'contain' ? 'is-contain' : ''} />}
+                  : <img {...pic(t.img!, `(max-width: 900px) ${t.size === 'xl' || t.size === 'wide' ? '66' : '33'}vw, ${t.size === 'xl' || t.size === 'wide' ? '46' : '24'}vw`)} alt="" loading="lazy" style={{ objectFit: t.fit ?? 'cover', objectPosition: t.pos ?? '50% 50%' }} className={t.fit === 'contain' ? 'is-contain' : ''} />}
               </span>
               <span className="hs-tile-text"><b>{w.word}</b><span>{w.line}</span></span>
               <span className="hs-tile-plus" aria-hidden="true">+</span>

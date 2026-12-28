@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 
-/* Reusable, accessible detail modal. Keyed on `item` so the exit animation
-   keeps the last content; portaled to <body> so nothing clips it. */
-export default function HlModal<T>({ item, onClose, label, closeLabel, children }: {
+/* Reusable, accessible detail modal, portaled to <body> so nothing clips it.
+   It opens and closes with CSS animations (homelab.css); while it closes it
+   keeps showing the last item. */
+export default function HlModal<T extends object>({ item, onClose, label, closeLabel, children }: {
   item: T | null;
   onClose: () => void;
   label: (item: T) => string;
@@ -13,8 +13,14 @@ export default function HlModal<T>({ item, onClose, label, closeLabel, children 
   children: (item: T) => React.ReactNode;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const [shown, setShown] = useState<T | null>(item);
+  if (item && item !== shown) setShown(item);
+
+  useEffect(() => {
+    if (item || !shown) return;
+    const t = window.setTimeout(() => setShown(null), 250);
+    return () => window.clearTimeout(t);
+  }, [item, shown]);
 
   useEffect(() => {
     if (!item) return;
@@ -30,38 +36,17 @@ export default function HlModal<T>({ item, onClose, label, closeLabel, children 
     };
   }, [item, onClose]);
 
-  if (!mounted) return null;
+  if (!shown) return null;
 
   return createPortal(
-    <AnimatePresence>
-      {item && (
-        <motion.div
-          className="hx-modal-scrim"
-          onClick={onClose}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
-        >
-          <motion.div
-            className="hx-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-label={label(item)}
-            onClick={(e) => e.stopPropagation()}
-            initial={{ opacity: 0, y: 28, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 18, scale: 0.98 }}
-            transition={{ type: 'spring', stiffness: 250, damping: 26 }}
-          >
-            <button ref={closeRef} className="hx-modal-x" onClick={onClose} aria-label={closeLabel}>
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path stroke="currentColor" strokeWidth="2" strokeLinecap="round" d="M6 6l12 12M18 6L6 18" /></svg>
-            </button>
-            {children(item)}
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>,
+    <div className={`hx-modal-scrim${item ? '' : ' is-leaving'}`} onClick={onClose}>
+      <div className="hx-modal" role="dialog" aria-modal="true" aria-label={label(shown)} onClick={(e) => e.stopPropagation()}>
+        <button ref={closeRef} className="hx-modal-x" onClick={onClose} aria-label={closeLabel}>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path stroke="currentColor" strokeWidth="2" strokeLinecap="round" d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        {children(shown)}
+      </div>
+    </div>,
     document.body,
   );
 }

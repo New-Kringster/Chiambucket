@@ -74,7 +74,7 @@
 .hx-part-caca { left: 28%; width: 31%; top: 1%; z-index: 3; }
 .hx-part-agents { top: 25%; z-index: 2; }
 .hx-part-newmain { top: 53%; z-index: 1; }
-.hx-part img { width: 100%; filter: drop-shadow(0 18px 12px #0009); transition: transform 450ms var(--hx-ease); }
+.hx-part img { width: 100%; height: auto; filter: drop-shadow(0 18px 12px #0009); transition: transform 450ms var(--hx-ease); }
 .hx-part span {
   position: absolute; right: -24%; top: 40%; display: flex; align-items: center; gap: 9px;
   font-size: clamp(0.8rem, 1.1vw, 1rem); font-weight: 600; white-space: nowrap; text-shadow: 0 1px 5px #000;
@@ -137,7 +137,7 @@
 .hx-net .on path { stroke: var(--hx-gold); stroke-width: 2; }
 .hx-core-node, .hx-sys { position: absolute; transform: translate(-50%,-50%); }
 .hx-core-node { top: 50%; left: 50%; width: 27%; text-align: center; }
-.hx-core-node img { width: 100%; }
+.hx-core-node img { width: 100%; height: auto; }
 .hx-core-node span { display: block; margin-top: 12px; font-weight: 600; font-size: clamp(0.82rem, 2vw, 1.6rem); }
 .hx-sys {
   display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: 31%; padding: 6px;
@@ -232,14 +232,15 @@
 }
 
 /* ═══════════ 5. Shebang Tubs ═══════════ */
-@font-face {
-  font-family: "Tubs Archivo";
-  src: url("/images/homelab/tubs/Archivo-latin.woff2") format("woff2");
-  font-weight: 400 800;
-  font-display: swap;
-}
+/* built by tools/fonts/build.py */
+@font-face { font-family: 'Tubs Archivo fallback'; font-weight: 400 599; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 98.8%; ascent-override: 88.9%; descent-override: 21.3%; line-gap-override: 0%; unicode-range: U+20-153, U+2009, U+2013-2026, U+2039-2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: 'Tubs Archivo fallback'; font-weight: 400 599; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 98.4%; ascent-override: 89.2%; descent-override: 21.3%; line-gap-override: 0%; unicode-range: U+20-153, U+2009, U+2013-2026, U+2039-2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: 'Tubs Archivo fallback'; font-weight: 600 800; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 104.4%; ascent-override: 84.1%; descent-override: 20.1%; line-gap-override: 0%; unicode-range: U+20-153, U+2009, U+2013-2026, U+2039-2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: 'Tubs Archivo fallback'; font-weight: 600 800; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 97.3%; ascent-override: 90.2%; descent-override: 21.6%; line-gap-override: 0%; unicode-range: U+20-153, U+2009, U+2013-2026, U+2039-2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: 'Tubs Archivo'; font-weight: 400 800; src: url('/fonts/archivo-v2.woff2') format('woff2'); font-display: swap; unicode-range: U+20-22, U+25-29, U+2B-3B, U+3F-5A, U+61-7A, U+A0, U+A9, U+B0, U+B3, U+B7, U+D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+2191, U+2193, U+2212; }
+@font-face { font-family: 'Tubs Archivo'; font-weight: 400 800; src: url('/fonts/archivo-ext-v2.woff2') format('woff2'); font-display: swap; unicode-range: U+23-24, U+2A, U+3C-3E, U+5B-60, U+7B-7E, U+A1-A8, U+AA-AF, U+B1-B2, U+B4-B6, U+B8-D6, U+D8-FF, U+152-153, U+2009, U+201A, U+201E, U+20AC, U+2122; }
 .hx-tubs {
-  --hx-font: "Tubs Archivo", system-ui, sans-serif;
+  --hx-font: "Tubs Archivo", "Tubs Archivo fallback", system-ui, sans-serif;
   background: linear-gradient(#000, oklch(0.135 0.006 22) 30% 80%, #000);
   padding-block: clamp(54px, 7vw, 102px);
 }
@@ -266,7 +267,11 @@
 .hx-modal-scrim {
   position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px;
   background: rgba(0, 0, 0, 0.66); -webkit-backdrop-filter: blur(8px) !important; backdrop-filter: blur(8px) !important;
+  animation: hx-fade 0.25s ease-in-out;
 }
+.hx-modal-scrim.is-leaving { animation: hx-fade-out 0.25s ease-in-out forwards; }
+@keyframes hx-fade { from { opacity: 0; } }
+@keyframes hx-fade-out { to { opacity: 0; } }
 .hx-modal {
   position: relative; width: min(600px, 100%); max-height: 88vh; overflow: auto; border-radius: 24px;
   background: radial-gradient(120% 60% at 50% 0%, rgba(var(--hx-glow), 0.08), transparent 60%), #0a0a0a;
@@ -300,6 +305,14 @@
 @media (max-width: 560px) { .hx-smodal-facts { grid-template-columns: 1fr; } }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* the dialog rises on a soft spring (stiffness 250, damping 26, drawn out as linear() stops) and drops away as it closes */
+  @keyframes hx-rise { from { opacity: 0; transform: translateY(28px) scale(0.97); } }
+  @keyframes hx-drop { to { opacity: 0; transform: translateY(18px) scale(0.98); } }
+  .hx-modal { animation: hx-rise 0.5s cubic-bezier(0.22, 1.1, 0.36, 1); }
+  .is-leaving > .hx-modal { animation: hx-drop 0.3s cubic-bezier(0.3, 0.6, 0.4, 1) forwards; }
+  @supports (animation-timing-function: linear(0, 1)) {
+    .hx-modal { animation-timing-function: linear(0, 0.063 5%, 0.202 10%, 0.365 15%, 0.522 20%, 0.658 25%, 0.768 30%, 0.866 36%, 0.931 42%, 0.981 50%, 1.003 58%, 1.01 66%, 1.01 76%, 1.006 88%, 1); }
+  }
   @keyframes hx-assemble { from { opacity: 0; transform: translateY(-16%); } }
   .hx-part { animation: hx-assemble 800ms var(--hx-ease) backwards; }
   .hx-part-agents { animation-delay: 100ms; }

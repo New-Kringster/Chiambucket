@@ -5,6 +5,7 @@ import { IcOut } from '../../components/Icons';
 import { useHomelabCopy } from './_copy/context';
 import { fill } from '@/lib/fill';
 import { sans } from './font';
+import Pic from './Pic';
 
 type StatusMap = Record<string, 'up' | 'down'>;
 
@@ -21,7 +22,7 @@ export default function ServiceModal({ service, status, onClose }: { service: Se
         return (
           <div className={`hx-smodal ${sans.variable}`}>
             <div className="hx-smodal-top">
-              <span className="hx-smodal-ico"><img src={s.icon} alt="" style={s.iconRound ? { borderRadius: '22%' } : undefined} /></span>
+              <span className="hx-smodal-ico"><Pic src={s.icon} sizes="38px" style={s.iconRound ? { borderRadius: '22%' } : undefined} /></span>
               <div className="hx-smodal-id">
                 <span className="hx-smodal-cat">{category}</span>
                 <h3>{s.name}</h3>

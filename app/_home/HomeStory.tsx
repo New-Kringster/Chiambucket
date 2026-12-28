@@ -30,8 +30,9 @@
    opacity and filter animate. With prefers-reduced-motion none of this is
    set up and story.css shows every state finished.
    ──────────────────────────────────────────────────────────────── */
-import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react';
-import Link from 'next/link';
+import { Fragment, memo, useEffect, useRef, useState, type CSSProperties } from 'react';
+import PageLink from '../../components/PageLink';
+import { pickClip } from '../../components/clips';
 import { homeSans, homeSerif } from '../fonts';
 import { BENCH, SHOW_BENCH, PHOTOS, OCR_CARD, JUNE_CARD, PIP_CARD } from './content';
 import { FlagCard, ProjectGallery, Bento, Crown, Star } from './Cards';
@@ -40,6 +41,8 @@ import { createPipStage } from './pipStage';
 import AsciiLab from './AsciiLab';
 import AutoplayNote from '../../components/AutoplayNote';
 import { noteRefused } from '@/lib/autoplay';
+import { slowNet } from '@/lib/net';
+import { pic, picUrl } from '@/lib/pic';
 import type { Box } from './readerScene';
 import { IcGitHub, IcMail, IcServer, IcPhotos } from '../../components/Icons';
 import { VERSIONS } from '../archive/versions';
@@ -123,9 +126,15 @@ function GlassWord({ children }: { children: string }) {
 /* A torn paper edge, drawn as real torn paper is: the coloured surface tears
    short of a pale fibrous core, loose fibres stick out of the core, the
    paper has a grain, and the torn lip casts a soft shadow on what is below.
-   `at` is the edge of the paper section it sits on. Seeded, so the server
-   and the browser draw the same tear. */
-function Tear({ at, seed }: { at: 'top' | 'bottom'; seed: number }) {
+   `at` is the edge of the paper section it sits on. Drawn in the browser only
+   (its 32 KB of points would sit in the page's HTML), and seeded, so every
+   visit sees the same tear. */
+function Tear(p: { at: 'top' | 'bottom'; seed: number }) {
+  const [here, setHere] = useState(false);
+  useEffect(() => setHere(true), []);
+  return here ? <TornEdge {...p} /> : null;
+}
+const TornEdge = memo(function TornEdge({ at, seed }: { at: 'top' | 'bottom'; seed: number }) {
   let s = seed * 9973 + 1;
   const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
   const W = 1600, base = 24;
@@ -179,7 +188,18 @@ function Tear({ at, seed }: { at: 'top' | 'bottom'; seed: number }) {
       <polyline className="hs-tear-lip" points={pts(skin, -0.6)} />
     </svg>
   );
-}
+});
+
+/* The painting. Wide screens take the copy that fits (it covers the screen, so
+   it is as wide as the screen or 1.6 times its height); phones start with the
+   828 px one, and on a good connection HomeStory swaps in the 1280 px one
+   while the opening is still soft. */
+const TALL = '/images/home/morning-tall.webp';
+const WIDE = '/images/home/morning-wide.webp';
+const DUSK_TALL = '/images/home/dusk-tall.webp';
+const DUSK_WIDE = '/images/home/dusk-wide.webp';
+/** a wide painting's AVIF copies, with two larger ones than lib/pic.ts makes, then the original */
+const wideSet = (src: string, w: number) => [828, 1280, 1920, 2880].map((x) => `/r${src.replace('.webp', '')}.${x}.avif ${x}w`).join(', ') + `, ${src} ${w}w`;
 
 /** The line under a section title: led by a short gold trace that ends in
     a pad, the same motif as the "From the chip to the cloud" timeline. */
@@ -299,6 +319,7 @@ function Story() {
       let gone = false;
       let dispose: (() => void) | undefined;
       const host = el.querySelector<HTMLElement>('.hs-reader-gl');
+      if (slowNet()) { el.classList.add('hs-no-gl'); return; }
       if (host) import('./readerScene').then(({ createReaderScene }) => createReaderScene(host, { compact: innerWidth < 760 }))
         .then((s) => { if (gone) return s.dispose(); s.setFrames(framesFor(readerStage)); s.jump(0.97); dispose = s.dispose; host.classList.add('is-ready'); })
         .catch(() => el.classList.add('hs-no-gl'));
@@ -335,10 +356,20 @@ function Story() {
           if (fx) requestFx();
           else art.style.opacity = String(1 - dp); // without WebGL the painting simply fades
         });
+        // a phone on a good connection gets the painting at its screen's full sharpness
+        const sharper = (async () => {
+          const small = art.currentSrc;
+          if (!small.includes('morning-tall.828') || slowNet()) return;
+          const im = new Image();
+          im.src = small.replace('.828.', '.1280.');
+          try { await im.decode(); } catch { return; }
+          if (!cancelled) hero.querySelector<HTMLSourceElement>('.hs-art source')!.srcset = im.src;
+        })();
         const startDissolve = async () => {
           const { Dissolve, loadImage } = await import('../../components/dissolve');
-          const portrait = innerHeight > innerWidth;
-          const img = await loadImage(portrait ? '/images/home/morning-tall.webp' : '/images/home/morning-wide.webp');
+          if (!art.complete) await new Promise((r) => { art.addEventListener('load', r, { once: true }); art.addEventListener('error', r, { once: true }); });
+          await sharper;
+          const img = await loadImage(art.currentSrc || WIDE); // the very file on screen
           if (cancelled) return;
           // At the screen's own pixel ratio: it takes over from the sharp <img>, so a
           // lower-resolution canvas made the painting visibly soften as the dissolve began.
@@ -424,6 +455,7 @@ function Story() {
         const near = new IntersectionObserver(async ([e]) => {
           if (!e.isIntersecting || scene) return;
           near.disconnect();
+          if (slowNet()) { el.classList.add('hs-no-gl'); return; } // the board in 3D is 2 MB: its picture stands in
           try {
             const { createReaderScene } = await import('./readerScene');
             const s = await createReaderScene(host, { compact: phone() });
@@ -441,13 +473,13 @@ function Story() {
            scene steps back into the card. Each value eases toward the scroll. ── */
         gsap.utils.toArray<HTMLElement>('.hs-fl').forEach((fl) => {
           const counters = Array.from(fl.querySelectorAll<HTMLElement>('[data-to]'));
-          const videos = Array.from(fl.querySelectorAll<HTMLVideoElement>('video[data-src]'));
+          const videos = Array.from(fl.querySelectorAll<HTMLVideoElement>('video[data-clip]'));
           let active = false, playing = false;
           const setPlay = (on: boolean) => {
-            if (on === playing) return;
+            if (on === playing || (on && !videos.some((v) => v.src) && slowNet())) return; // a poor connection keeps the stills
             playing = on;
             for (const v of videos) {
-              if (on) { if (!v.src) v.src = v.dataset.src!; v.play().catch(noteRefused); } else v.pause();
+              if (on) { if (!v.src) v.src = pickClip(v.dataset.clip!); v.play().catch(noteRefused); } else v.pause();
             }
           };
           const set = (k: string, v: number) => fl.style.setProperty(k, v.toFixed(4));
@@ -618,14 +650,13 @@ function Story() {
             </div>
             <div className="hs-art">
               <picture>
-                <source media="(orientation: portrait)" srcSet="/images/home/morning-tall.webp" />
-                <img className="hs-art-img" src="/images/home/morning-wide.webp" alt={c.hero.artAlt} fetchPriority="high" />
+                <source media="(orientation: portrait)" type="image/avif" srcSet={`${picUrl(TALL, 828)} 828w, ${picUrl(TALL, 1280)} 1280w`} sizes="(max-width: 700px) 66vw, 100vw" />
+                <source media="(orientation: portrait)" srcSet={TALL} />
+                <source type="image/avif" srcSet={wideSet(WIDE, 3200)} sizes="max(100vw, 160vh)" />
+                <img className="hs-art-img" src={WIDE} alt={c.hero.artAlt} fetchPriority="high" />
               </picture>
-              {/* the same painting, soft and bright: it fades as the eye adjusts */}
-              <picture className="hs-art-soft" aria-hidden="true">
-                <source media="(orientation: portrait)" srcSet="/images/home/morning-tall.webp" />
-                <img src="/images/home/morning-wide.webp" alt="" />
-              </picture>
+              {/* the same painting, soft and bright: it fades as the eye adjusts (a 230-byte copy in story.css, there from the first paint) */}
+              <div className="hs-art-soft" aria-hidden="true"><i /></div>
               <div className="hs-flare" aria-hidden="true" />
               <canvas className="hs-dissolve" aria-hidden="true" />
             </div>
@@ -640,16 +671,16 @@ function Story() {
             </div>
             {/* two years of the site: a small card on the painting that opens every earlier design (/archive) */}
             <div className="hs-anniv-wrap">
-              <Link href={localize('/archive', lang)} className="hs-anniv">
+              <PageLink href={localize('/archive', lang)} className="hs-anniv">
                 <span className="hs-anniv-stack" aria-hidden="true">
-                  {[1, 4, 7].map((n) => <img key={n} src={`/images/archive/v${n}-thumb.webp`} alt="" width={160} height={100} />)}
+                  {[1, 4, 7].map((n) => <img key={n} src={`/images/archive/v${n}-thumb.webp`} alt="" width={160} height={100} fetchPriority="low" decoding="async" />)}
                 </span>
                 <span className="hs-anniv-text">
                   <b>{c.hero.annivTitle}</b>
                   <span>{c.hero.annivLine}</span>
                   <span className="hs-anniv-go">{c.hero.annivGo}</span>
                 </span>
-              </Link>
+              </PageLink>
             </div>
           </div>
         </section>
@@ -676,8 +707,8 @@ function Story() {
                   {/* my chibi Sukuna, who climbs up from behind the line once it reaches the end, and turns smug when pointed at */}
                   <span className="hs-suk" aria-hidden="true">
                     <span className="hs-suk-fig">
-                      <img src="/images/home/sukuna.webp" alt="" width={323} height={634} loading="lazy" />
-                      <img className="hs-suk-smug" src="/images/home/sukuna-smug.webp" alt="" width={323} height={634} loading="lazy" />
+                      <img {...pic('/images/home/sukuna.webp', '160px')} alt="" width={323} height={634} loading="lazy" />
+                      <img className="hs-suk-smug" {...pic('/images/home/sukuna-smug.webp', '160px')} alt="" width={323} height={634} loading="lazy" />
                     </span>
                   </span>
                   <span className="hs-layer-pad" aria-hidden="true" />
@@ -695,10 +726,10 @@ function Story() {
             <div className="hs-reader-stage">
               <div className="hs-reader-scene">
                 <div className="hs-reader-meters" aria-hidden="true">
-                  <img src="/images/home/meters-key.webp" alt="" loading="lazy" />
+                  <img {...pic('/images/home/meters-key.webp', '(max-width: 900px) 100vw, max(60vw, 100vh)')} alt="" loading="lazy" />
                 </div>
                 <div className="hs-reader-gl" aria-hidden="true">
-                  <img className="hs-reader-fallback" src="/images/ocr-reader-flagship.webp" alt="" />
+                  <img className="hs-reader-fallback" {...pic('/images/ocr-reader-flagship.webp', '(max-width: 900px) 100vw, 1100px')} alt="" loading="lazy" />
                 </div>
               </div>
               <div className="hs-reader-intro">
@@ -725,7 +756,7 @@ function Story() {
           <section className="hs-fl is-june" id="june" data-tone="dark">
             <div className="hs-fl-stage">
               <div className="hs-fl-scene" aria-hidden="true">
-                <img className="hs-fl-photo" src="/images/home/june-night.webp" alt="" loading="lazy" />
+                <img className="hs-fl-photo" {...pic('/images/home/june-night.webp', '(max-width: 900px) 100vw, 112vw')} alt="" loading="lazy" />
               </div>
               <div className="hs-fl-head">
                 <p className="hs-tag"><Star />{c.flagships['proj-june'].badge}</p>
@@ -744,7 +775,7 @@ function Story() {
             <div className="hs-fl-stage">
               <div className="hs-fl-scene" aria-hidden="true">
                 {/* the 3D Tab5 (pipStage.ts); the still is its render, for reduced motion and no WebGL */}
-                <img className="hs-pt-still" src="/images/pip-pf-context.webp" alt="" loading="lazy" />
+                <img className="hs-pt-still" {...pic('/images/pip-pf-context.webp', '(max-width: 900px) 100vw, 58vw')} alt="" loading="lazy" />
                 <div className="hs-pt-gl" />
               </div>
               <div className="hs-fl-head">
@@ -754,7 +785,7 @@ function Story() {
               </div>
               <PipTab />
               <div className="hs-fl-card hs-stagecard">
-                <FlagCard p={PIP_CARD} variant="pip" slot={<img className="hs-fc-slot hs-pt-cardstill" src={PIP_CARD.poster} alt={c.flagships['proj-pip'].posterAlt} loading="lazy" />} />
+                <FlagCard p={PIP_CARD} variant="pip" slot={<img className="hs-fc-slot hs-pt-cardstill" {...pic(PIP_CARD.poster, '(max-width: 900px) 100vw, 60vw')} alt={c.flagships['proj-pip'].posterAlt} loading="lazy" />} />
               </div>
             </div>
           </section>
@@ -834,7 +865,7 @@ function Story() {
               <div className="hs-mcol" key={ci}>
                 {col.map((p) => (
                   <figure className="hs-mph" key={p.src}>
-                    <img src={p.src} alt={fill(c.photos.alt, { album: c.photos.albums[p.album] })} loading="lazy" width={p.w} height={p.h} />
+                    <img {...pic(p.src, '(max-width: 1100px) 34vw, 25vw')} alt={fill(c.photos.alt, { album: c.photos.albums[p.album] })} loading="lazy" width={p.w} height={p.h} />
                     <figcaption>{c.photos.albums[p.album]}</figcaption>
                   </figure>
                 ))}
@@ -848,8 +879,10 @@ function Story() {
         <section className="hs-contact" id="contact" data-tone="dark">
           <div className="hs-dusk" aria-hidden="true">
             <picture>
-              <source media="(max-aspect-ratio: 4/5)" srcSet="/images/home/dusk-tall.webp" />
-              <img src="/images/home/dusk-wide.webp" alt="" loading="lazy" />
+              <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcSet={pic(DUSK_TALL).srcSet} sizes="(max-width: 700px) 66vw, 100vw" />
+              <source media="(max-aspect-ratio: 4/5)" srcSet={DUSK_TALL} />
+              <source type="image/avif" srcSet={wideSet(DUSK_WIDE, 5400)} sizes="max(100vw, 240vh)" />
+              <img src={DUSK_WIDE} alt="" loading="lazy" decoding="async" />
             </picture>
           </div>
           <div className="hs-contact-in">

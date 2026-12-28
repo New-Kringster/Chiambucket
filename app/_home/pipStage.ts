@@ -11,11 +11,13 @@
   card's picture band (.hs-fc-media), so the card's picture is the live
   tablet. HomeStory hands it the section's scroll progress with set(p).
   The scene and its videos load only once the section comes near, and it
-  renders only while the section is on screen. Without WebGL the section gets
-  .hs-pt-flat and CSS shows still pictures instead.
+  renders only while the section is on screen. Without WebGL, or on a poor
+  connection, the section gets .hs-pt-flat and CSS shows still pictures instead.
 */
 import type { Tab5Scene, Rect } from '../pip/tab5Scene';
 import { autoplayBlocked, noteRefused, onAutoplayBlocked } from '@/lib/autoplay';
+import { slowNet } from '@/lib/net';
+import { pickClip } from '../../components/clips';
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const ramp = (v: number, a: number, b: number) => clamp01((v - a) / (b - a));
@@ -154,9 +156,10 @@ export function createPipStage(section: HTMLElement) {
 
   const load = () => {
     if (scene || !alive) return;
-    // the H.264 copy: smaller than the WebM, and decoded in hardware on iPhones
-    layer = video('/videos/pip/pip-layer.mp4');
-    clips = CLIPS.map((k) => video(`/videos/pip/${k}.mp4`));
+    if (slowNet()) { section.classList.add('hs-pt-flat'); return; } // the recordings' stills instead
+    // H.264: it is decoded in hardware on iPhones
+    layer = video(pickClip('/videos/pip/pip-layer', false));
+    clips = CLIPS.map((k) => video(pickClip(`/videos/pip/${k}`, false)));
     import('../pip/tab5Scene').then(({ createTab5Scene }) => {
       if (!alive) return;
       try {

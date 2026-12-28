@@ -1,9 +1,13 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import InfoModal, { type InfoItem } from '../../components/InfoModal';
-import LazyVideo from '../../components/LazyVideo';
 import { IcPhotos, IcPlay } from '../../components/Icons';
+import { clipSources, type ClipSource } from '../../components/clips';
 import { fill } from '@/lib/fill';
+import Embed from '../../components/Embed';
+import { pic } from '@/lib/pic';
+import { slowNet } from '@/lib/net';
+import { whenIdle } from '@/lib/idle';
 import type { PhotographyCopy } from './_copy';
 
 /* Icons, album ids and URLs live here; every word comes from the copy (./_copy), keyed by these ids. */
@@ -26,39 +30,78 @@ const galleries: { id: keyof PhotographyCopy['galleries']['albums']; albumId: st
   { id: 'general',   albumId: 'X1sod6pbc0khZPykFISHCjzg', galleryUrl: 'https://photos.chiambucket.com/gallery/X1sod6pbc0khZPykFISHCjzg' },
 ];
 
+/* The hero's picture. A still goes out with the page; the montage it stands in
+   for (1.4 MB, 0.3 MB on phones) fades in over it once the page has settled,
+   and only on a connection that can carry it. It plays only while on screen. */
+function HeroMontage() {
+  const video = useRef<HTMLVideoElement>(null);
+  const [clip, setClip] = useState<ClipSource[] | null>(null);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    return whenIdle(() => { if (!slowNet()) setClip(clipSources('/images/index-photos-gif')); });
+  }, []);
+
+  useEffect(() => {
+    const el = video.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) el.play().catch(() => {});
+      else el.pause();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [clip]);
+
+  return (
+    <div className="ph-hero-media" aria-hidden="true">
+      <img {...pic('/images/abm-lr.webp', '(max-width: 760px) 60vw, 46vw')} alt="" width={1920} height={1280} fetchPriority="high" />
+      {clip && (
+        <video ref={video} style={{ opacity: playing ? 1 : 0 }} muted loop playsInline preload="auto" onPlaying={() => setPlaying(true)}>
+          {clip.map((s) => <source key={s.src} src={s.src} type={s.type} />)}
+        </video>
+      )}
+    </div>
+  );
+}
+
+/* One album's frame, closed to a strip until "Show all". The grid inside
+   (./Gallery) and its album load when the frame comes near the screen; the
+   strip's height is fixed, so nothing moves when they arrive. */
+function GalleryFrame({ id, albumId, showAll }: { id: string; albumId: string; showAll: string }) {
+  const frame = useRef<HTMLDivElement>(null);
+  const [Grid, setGrid] = useState<{ C: typeof import('./Gallery').default } | null>(null);
+  const [open, setOpen] = useState(false);
+  const [soon, setSoon] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    let timer = 0;
+    const load = () => import('./Gallery').then(
+      (m) => { if (live) setGrid({ C: m.default }); },
+      () => { if (live) timer = window.setTimeout(load, 4000); }, // a dropped connection: try again
+    );
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '60% 0px' });
+    io.observe(frame.current!);
+    return () => { live = false; io.disconnect(); window.clearTimeout(timer); };
+  }, []);
+
+  return (
+    <div className="ph-gallery-frame" ref={frame}>
+      <div id={`photography-${id}`} className={open ? undefined : 'photography-restrict'}>
+        {Grid && <Grid.C albumId={albumId} open={open} soon={soon} />}
+      </div>
+      <div className={`expand-photography${open ? ' loader-hide' : ''}`} id={`expand-${id}`}>
+        <button onPointerEnter={() => setSoon(true)} onPointerDown={() => setSoon(true)} onFocus={() => setSoon(true)} onClick={() => setOpen(true)}>{showAll}</button>
+      </div>
+    </div>
+  );
+}
+
 /* The server page loads the copy for its language and passes it in. */
 export default function PhotographyClient({ copy: c }: { copy: PhotographyCopy }) {
   const [openTool, setOpenTool] = useState<InfoItem | null>(null);
-
-  const expandPhoto = (albumId: string) => {
-    const el = document.getElementById('photography-' + albumId);
-    if (el) el.classList.remove('photography-restrict');
-    const exp = document.getElementById('expand-' + albumId);
-    if (exp) exp.classList.add('loader-hide');
-  };
-
-  /* Re-inject Lychee embed script on every mount so it re-scans the DOM
-     after client-side navigation (Next.js Script only runs once globally) */
-  useEffect(() => {
-    const LYCHEE_JS = 'https://photos.chiambucket.com/embed/lychee-embed.js?v=1.0.0';
-    // Load Lychee's cross-origin stylesheet after paint so it never render-blocks on the homelab server
-    if (!document.querySelector('link[data-lychee-css]')) {
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = 'https://photos.chiambucket.com/embed/lychee-embed.css?v=1.0.0';
-      link.setAttribute('data-lychee-css', '');
-      document.head.appendChild(link);
-    }
-    // Remove any previously injected copy so it executes fresh
-    document.querySelectorAll(`script[data-lychee-script]`).forEach(s => s.remove());
-    const script = document.createElement('script');
-    script.src = LYCHEE_JS;
-    script.setAttribute('data-lychee-script', '');
-    document.body.appendChild(script);
-    return () => {
-      document.querySelectorAll(`script[data-lychee-script]`).forEach(s => s.remove());
-    };
-  }, []);
 
   /* data-reveal IntersectionObserver */
   useEffect(() => {
@@ -77,9 +120,7 @@ export default function PhotographyClient({ copy: c }: { copy: PhotographyCopy }
       <main>
       {/* ── HERO ── */}
       <section className="ct-wrap ph-hero">
-        <div className="ph-hero-media" aria-hidden="true">
-          <LazyVideo webm="/images/index-photos-gif.webm" mp4="/images/index-photos-gif.mp4" poster="/images/abm-lr.webp" />
-        </div>
+        <HeroMontage />
         <div className="ph-hero-scrim" aria-hidden="true"></div>
         <div className="ct-aura"></div>
         <span className="ct-kicker">{c.hero.kicker}</span>
@@ -125,7 +166,7 @@ export default function PhotographyClient({ copy: c }: { copy: PhotographyCopy }
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenTool(item); } }}>
                   <span className="ph-tool-plus" aria-hidden="true">+</span>
                   <div className="ph-tool-card-inner">
-                    <img src={t.img} alt={fill(c.tools.iconAlt, { name: tc.name })} className="ph-tool-icon" />
+                    <img {...pic(t.img, '54px')} alt={fill(c.tools.iconAlt, { name: tc.name })} className="ph-tool-icon" width={54} height={54} loading="lazy" />
                     <div>
                       <h3 className="ph-tool-name">{tc.name}</h3>
                       <p className="ph-tool-desc">{tc.desc}</p>
@@ -148,12 +189,11 @@ export default function PhotographyClient({ copy: c }: { copy: PhotographyCopy }
               </a>
             </div>
             <div className="ph-figma-frame">
-              <iframe
+              <Embed
                 title={c.figma.frameTitle}
                 src="https://embed.figma.com/design/yRQ5bjI3xm7b5Ovg1svmxt/Random-board?node-id=0-1&embed-host=share"
-                loading="lazy"
                 allowFullScreen
-              ></iframe>
+              />
             </div>
             <p className="ph-figma-cap">{c.figma.caption}</p>
           </div>
@@ -188,26 +228,7 @@ export default function PhotographyClient({ copy: c }: { copy: PhotographyCopy }
                     </svg>
                   </a>
                 </div>
-                <div className="ph-gallery-frame">
-                  <div
-                    id={`photography-${id}`}
-                    className="photography-restrict"
-                    data-lychee-embed=""
-                    data-api-url="https://photos.chiambucket.com"
-                    data-mode="album"
-                    data-album-id={albumId}
-                    data-layout="masonry"
-                    data-spacing="8"
-                    data-target-row-height="150"
-                    data-target-column-width="150"
-                    data-max-photos="none"
-                    data-sort-order="desc"
-                    data-header-placement="none"
-                  ></div>
-                  <div className="expand-photography" id={`expand-${id}`}>
-                    <button onClick={() => expandPhoto(id)}>{c.galleries.showAll}</button>
-                  </div>
-                </div>
+                <GalleryFrame id={id} albumId={albumId} showAll={c.galleries.showAll} />
               </div>
             );
           })}
@@ -230,12 +251,11 @@ export default function PhotographyClient({ copy: c }: { copy: PhotographyCopy }
         .ph-hero > .ct-sub { margin-left: 0; margin-right: 0; }
         .ph-hero > .ph-hero-media,
         .ph-hero > .ph-hero-scrim { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-        .ph-hero-media video {
+        .ph-hero-media > img, .ph-hero-media > video {
+          position: absolute; inset: 0;
           width: 100%; height: 100%; object-fit: cover;
-          opacity: 0.5;
-          -webkit-mask-image: radial-gradient(ellipse 120% 105% at 50% 34%, #000 60%, transparent 100%);
-          mask-image: radial-gradient(ellipse 120% 105% at 50% 34%, #000 60%, transparent 100%);
         }
+        .ph-hero-media > video { transition: opacity 0.6s ease; }
         .ph-hero-scrim {
           background:
             linear-gradient(180deg, rgba(6,6,9,0.42) 0%, rgba(6,6,9,0.06) 26%, rgba(6,6,9,0) 46%, rgba(6,6,9,0.6) 82%, rgba(6,6,9,0.82) 100%),

@@ -1,6 +1,7 @@
 'use client';
 import { useHomelabCopy } from './_copy/context';
 import { Glyph } from './Constellation';
+import Pic from './Pic';
 
 /* the systems' small pictures, by the name each step is "at" */
 const PIC: Record<string, string> = {
@@ -27,7 +28,7 @@ export default function Run() {
           {c.prompt.steps.map((s, i) => (
             <li key={i} className="hx-stop">
               <span className="hx-stop-dot" aria-hidden="true" />
-              <span className="hx-stop-pic" aria-hidden="true">{PIC[s.at] ? <img src={PIC[s.at]} alt="" /> : s.at === 'UniFi' && <Glyph id="unifi" />}</span>
+              <span className="hx-stop-pic" aria-hidden="true">{PIC[s.at] ? <Pic src={PIC[s.at]} sizes="52px" /> : s.at === 'UniFi' && <Glyph id="unifi" />}</span>
               <span className="hx-stop-text">
                 <b>{s.at}</b>
                 <span>{s.t}</span>

@@ -28,8 +28,7 @@ export default function AsciiLab() {
     let lum = new Float32Array(0);
     let cols = 0, rows = 0, cw = 0, ch = 0, dpr = 1, ox = 0;
     let raf = 0, last = 0, t = 0, visible = false, dead = false;
-    const img = new Image();
-    img.src = SRC;
+    const img = new Image(); // its src is set when the chapter comes near
 
     const sample = () => {
       if (!img.complete || !img.naturalWidth) return;
@@ -103,11 +102,13 @@ export default function AsciiLab() {
     img.onload = () => { sample(); draw(); };
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }, { rootMargin: '10% 0px' });
     io.observe(box);
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); img.src = SRC; } }, { rootMargin: '150% 0px' });
+    near.observe(box);
     const onVis = () => { if (!document.hidden) start(); };
     document.addEventListener('visibilitychange', onVis);
     const ro = new ResizeObserver(() => { sample(); draw(); });
     ro.observe(box);
-    return () => { dead = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); document.removeEventListener('visibilitychange', onVis); };
+    return () => { dead = true; cancelAnimationFrame(raf); io.disconnect(); near.disconnect(); ro.disconnect(); document.removeEventListener('visibilitychange', onVis); };
   }, []);
 
   return (
