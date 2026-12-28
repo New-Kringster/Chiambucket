@@ -16,7 +16,7 @@ export function slowNet(): boolean {
   const c = (navigator as Navigator & { connection?: Conn }).connection;
   if (c?.saveData) return true;
   if (c?.effectiveType && c.effectiveType !== '4g') return true;
-  if (c?.downlink && c.downlink < 1.5) return true;
+  if (c?.downlink && c.downlink < 1.2) return true; // before it has measured anything, Chrome says 1.6 give or take 0.2
   if (known !== null) return known;
   const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
   if (!nav) return false;

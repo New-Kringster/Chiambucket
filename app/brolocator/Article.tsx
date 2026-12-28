@@ -1,5 +1,8 @@
 /* The LoRA Messenger article, rendered in any language: the English page (page.tsx) and
    app/[lang]/brolocator/page.tsx both render it. Its words come from ./_copy. */
+import ArtImg from '../../components/ArtImg';
+import ArtCover from '../../components/ArtCover';
+import Embed from '../../components/Embed';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
 import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import ArticleLinks from '../../components/ArticleLinks';
@@ -42,7 +45,7 @@ export default async function BrolocatorArticle({ lang }: { lang: Lang }) {
 
       {/* Feature hero */}
       <header className="art-hero">
-        <div className="art-hero-bg"><img src="/images/covers/lora.webp" alt={c.hero.alt} /></div>
+        <ArtCover src="/images/covers/lora.webp" alt={c.hero.alt} />
         <div className="art-hero-scrim"></div>
         <div className="art-hero-inner hp-section">
           <a className="art-back" href={localize('/#projects', lang)}><BackArrow /> {c.hero.back}</a>
@@ -55,12 +58,12 @@ export default async function BrolocatorArticle({ lang }: { lang: Lang }) {
           <div className="art-toolrow">
             <span className="hp-key">{c.hero.builtWith}</span>
             <div className="icon-stack">
-              <img src="/images/ps-pf-icon.webp" alt="Photoshop" />
-              <img src="/images/vscode-icon.webp" alt="VS Code" />
-              <img src="/images/onshape-icon.webp" alt="Onshape" />
-              <img src="/images/Kicad-icon.webp" alt="KiCAD" />
-              <img src="/images/esp-icon.webp" alt="ESP32" />
-              <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" />
+              <img src="/images/ps-pf-icon.webp" alt="Photoshop" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/vscode-icon.webp" alt="VS Code" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/onshape-icon.webp" alt="Onshape" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/Kicad-icon.webp" alt="KiCAD" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/esp-icon.webp" alt="ESP32" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" width={30} height={30} loading="lazy" decoding="async" />
             </div>
           </div>
           <ArticleLinks
@@ -88,14 +91,15 @@ export default async function BrolocatorArticle({ lang }: { lang: Lang }) {
           <section id="Demo" className="art-section" data-reveal>
             <h2>{c.demo.h}</h2>
             <div className="art-video">
-              <iframe
+              <Embed
                 src="https://www.youtube.com/embed/1nbiYCAtGPA?si=DX0zrik6DufUva5P"
+                poster="/images/posters/yt-brolocator.webp"
                 title={c.demo.video}
                 loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
-              ></iframe>
+               />
             </div>
           </section>
 
@@ -109,7 +113,7 @@ export default async function BrolocatorArticle({ lang }: { lang: Lang }) {
             <LinkDemo t={c.demoWidget} />
 
             <div className="art-grid">
-              {c.features.alts.map((alt, i) => <img key={i} src={`/images/Brolocator${i + 1}.webp`} alt={alt} loading="lazy" />)}
+              {c.features.alts.map((alt, i) => <ArtImg key={i} fit={false} sizes="(max-width: 560px) 100vw, (max-width: 900px) 48vw, 440px" src={`/images/Brolocator${i + 1}.webp`} w={690} h={1392} alt={alt} />)}
             </div>
           </section>
 
@@ -117,7 +121,7 @@ export default async function BrolocatorArticle({ lang }: { lang: Lang }) {
             <h2>{c.dev.h}</h2>
             <p>{c.dev.p}</p>
             <figure className="art-fig">
-              <img src="/images/Brolocator7.webp" alt={c.dev.alt} loading="lazy" />
+              <ArtImg src="/images/Brolocator7.webp" w={1150} h={744} alt={c.dev.alt} />
               <figcaption>{c.dev.caption}</figcaption>
             </figure>
           </section>
@@ -125,7 +129,7 @@ export default async function BrolocatorArticle({ lang }: { lang: Lang }) {
           <section id="Code" className="art-section" data-reveal>
             <h2>{c.code.h}</h2>
             <p>{c.code.p}</p>
-            <img src="/images/Brolocator8.webp" alt={c.code.alt} loading="lazy" />
+            <ArtImg src="/images/Brolocator8.webp" w={1920} h={1187} alt={c.code.alt} />
             <div className="art-repo">
               <div className="art-repo-text">
                 <strong>{c.code.project.title}</strong>
@@ -146,14 +150,14 @@ export default async function BrolocatorArticle({ lang }: { lang: Lang }) {
             <h2>{c.pcb.h}</h2>
             <p>{c.pcb.p}</p>
             <figure className="art-fig">
-              <img src="/images/Brolocator9.webp" alt={c.pcb.schematicAlt} loading="lazy" />
+              <ArtImg src="/images/Brolocator9.webp" w={1920} h={1330} alt={c.pcb.schematicAlt} />
               <figcaption>{c.pcb.schematicCaption}</figcaption>
             </figure>
             <figure className="art-fig">
-              <img src="/images/Brolocator10.webp" alt={c.pcb.layoutAlt} loading="lazy" />
+              <ArtImg src="/images/Brolocator10.webp" w={1920} h={1328} alt={c.pcb.layoutAlt} />
               <figcaption>{c.pcb.layoutCaption}</figcaption>
             </figure>
-            <img src="/images/Brolocator11.webp" alt={c.pcb.finishedAlt} loading="lazy" />
+            <ArtImg src="/images/Brolocator11.webp" w={1920} h={1506} alt={c.pcb.finishedAlt} />
             <div className="art-repo">
               <div className="art-repo-text">
                 <strong>{c.pcb.files.title}</strong>
@@ -166,9 +170,9 @@ export default async function BrolocatorArticle({ lang }: { lang: Lang }) {
           <section id="threeDDesign" className="art-section" data-reveal>
             <h2>{c.case.h}</h2>
             <p>{c.case.p}</p>
-            {CASE_IMGS.map((src, i) => (
+            {CASE_IMGS.map(([src, w, h], i) => (
               <figure key={src} className="art-fig">
-                <img src={src} alt={c.case.figs[i].alt} loading="lazy" />
+                <ArtImg src={src} w={w} h={h} alt={c.case.figs[i].alt} />
                 <figcaption>{c.case.figs[i].caption}</figcaption>
               </figure>
             ))}
@@ -183,9 +187,9 @@ export default async function BrolocatorArticle({ lang }: { lang: Lang }) {
 
           <section id="Assembly" className="art-section" data-reveal>
             <h2>{c.assembly.h}</h2>
-            {ASSEMBLY_IMGS.map((src, i) => (
+            {ASSEMBLY_IMGS.map(([src, w, h], i) => (
               <figure key={src} className="art-fig">
-                <img src={src} alt={c.assembly.figs[i].alt} loading="lazy" />
+                <ArtImg src={src} w={w} h={h} alt={c.assembly.figs[i].alt} />
                 <figcaption>{c.assembly.figs[i].caption}</figcaption>
               </figure>
             ))}
@@ -193,11 +197,11 @@ export default async function BrolocatorArticle({ lang }: { lang: Lang }) {
 
         </div>
       </div>
-      <ArticleRecommendations exclude="proj-lora" />
+      <ArticleRecommendations exclude="proj-lora" lang={lang} />
     </main>
   );
 }
 
 /* the figures' images; their alt text and captions are in the copy, in the same order */
-const CASE_IMGS = ['/images/Brolocator12.webp', '/images/Brolocator16.webp', '/images/Brolocator17.webp'];
-const ASSEMBLY_IMGS = ['/images/Brolocator13.webp', '/images/Brolocator14.webp', '/images/Brolocator15.webp'];
+const CASE_IMGS = [['/images/Brolocator12.webp', 1920, 1256], ['/images/Brolocator16.webp', 1920, 1440], ['/images/Brolocator17.webp', 1150, 709]] as const;
+const ASSEMBLY_IMGS = [['/images/Brolocator13.webp', 1080, 1920], ['/images/Brolocator14.webp', 1080, 1920], ['/images/Brolocator15.webp', 1920, 1440]] as const;

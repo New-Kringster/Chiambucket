@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'framer-motion';
+import Swap, { useReducedMotion } from '@/components/Swap';
 import { fill } from '@/lib/fill';
 import type { CsdpCopy } from './_copy/en';
 
@@ -31,6 +31,7 @@ const NODES: SpokeNode[] = [
 
 const N = NODES.length;
 const FIRE: NodeId = 'kitchen';
+const FIRE_I = NODES.findIndex((n) => n.id === FIRE);
 
 /* Angle for node i, clockwise from 12 o'clock. Nodes sit on the diagonals
  * (top right first) so the node cards have room inside the square. */
@@ -94,7 +95,13 @@ const nodeCentre = (i: number) => {
   return { nx: r4(50 + RADIUS_PCT * Math.sin(rad)), ny: r4(50 - RADIUS_PCT * Math.cos(rad)) };
 };
 const spokeRotation = (i: number) => `${angleFor(i) - 90}deg`;
-const lerp = (from: number, to: number, t: number) => r4(from + (to - from) * t);
+/* How far a dot at node i sits from the hub, as a share of the square */
+const offset = (i: number, share = 1) => {
+  const { nx, ny } = nodeCentre(i);
+  return `translate(${r4((nx - 50) * share)}%, ${r4((ny - 50) * share)}%)`;
+};
+/* The longest of a set of strings, for the fire node's unseen card */
+const longest = (xs: string[]) => xs.reduce((a, x) => (x.length > a.length ? x : a), '');
 
 type AlertPhase = 'idle' | 'arming' | 'travelling' | 'received';
 
@@ -171,10 +178,8 @@ export default function NodeMap({ t }: { t: CsdpCopy['nodeMap'] }) {
   const isAlerting = alert !== 'idle';
   const allSounding = alert === 'received';
   const nodeAlarm = (id: NodeId) => (isAlerting && id === FIRE) || allSounding;
-  const alertDuration = reduceMotion ? 0.05 : 1.35;
 
   return (
-    <LazyMotion features={domAnimation}>
     <div ref={rootRef} className="cs-nm" data-no-zoom>
       <div className="cs-nm-inner">
         {/* ── Diagram ── */}
@@ -197,36 +202,26 @@ export default function NodeMap({ t }: { t: CsdpCopy['nodeMap'] }) {
               );
             })}
 
-            {/* Layer 2: telemetry dots travelling node → hub in plain percentage
-                coordinates (no motion-path needed, broad browser support). */}
+            {/* Layer 2: telemetry dots travelling node → hub. Each is a layer the
+                size of the square with the dot at its centre, moved by transform. */}
             {running && NODES.map((n, i) => {
               if (isAlerting && n.id === FIRE) return null;
-              const { nx, ny } = nodeCentre(i);
-              const isHot = n.id === active;
               return (
-                <m.span
+                <span
                   key={`pulse-${n.id}-${tick}`}
-                  className={`cs-nm-pulse${isHot ? ' is-hot' : ''}`}
-                  initial={{ left: `${nx}%`, top: `${ny}%`, opacity: 0 }}
-                  animate={{ left: [`${nx}%`, '50%'], top: [`${ny}%`, '50%'], opacity: [0, 1, 1, 0] }}
-                  transition={{ duration: 1.9, ease: [0.16, 1, 0.3, 1], times: [0, 0.12, 0.8, 1] }}
+                  className={`cs-nm-pulse${n.id === active ? ' is-hot' : ''}`}
+                  style={{ '--from': offset(i) } as CSSProperties}
+                  aria-hidden="true"
                 />
               );
             })}
-            {isAlerting && (alert === 'travelling' || alert === 'received') && (() => {
-              const flameIdx = NODES.findIndex((n) => n.id === FIRE);
-              const { nx, ny } = nodeCentre(flameIdx);
-              const tx = alert === 'received' ? 50 : lerp(nx, 50, 0.9);
-              const ty = alert === 'received' ? 50 : lerp(ny, 50, 0.9);
-              return (
-                <m.span
-                  className="cs-nm-pulse is-alarm"
-                  initial={{ left: `${nx}%`, top: `${ny}%`, opacity: 0 }}
-                  animate={{ left: `${tx}%`, top: `${ty}%`, opacity: 1 }}
-                  transition={{ duration: alertDuration, ease: [0.16, 1, 0.3, 1] }}
-                />
-              );
-            })()}
+            {(alert === 'travelling' || alert === 'received') && (
+              <span
+                className="cs-nm-pulse is-alarm"
+                style={{ '--from': offset(FIRE_I), '--to': alert === 'received' ? 'none' : offset(FIRE_I, 0.1) } as CSSProperties}
+                aria-hidden="true"
+              />
+            )}
 
             {/* Layer 3: controller hub, dead centre. Its subtitle crossfades
                 to the alert line on arrival, no floating label to collide
@@ -236,31 +231,9 @@ export default function NodeMap({ t }: { t: CsdpCopy['nodeMap'] }) {
               <span className="cs-nm-hub-icon"><NodeGlyph kind="controller" /></span>
               <span className="cs-nm-hub-label">{t.hub.label}</span>
               <span className="cs-nm-hub-sub-slot">
-                <AnimatePresence mode="wait">
-                  {alert === 'received' ? (
-                    <m.span
-                      key="alert"
-                      className="cs-nm-hub-sub is-alarm"
-                      initial={{ opacity: 0, y: 5 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                      {t.hub.alarm}
-                    </m.span>
-                  ) : (
-                    <m.span
-                      key="idle"
-                      className="cs-nm-hub-sub"
-                      initial={{ opacity: 0, y: 5 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                      {t.hub.idle}
-                    </m.span>
-                  )}
-                </AnimatePresence>
+                <Swap id={allSounding ? 'alert' : 'idle'} ms={280}>
+                  <span className={`cs-nm-hub-sub${allSounding ? ' is-alarm' : ''}`}>{allSounding ? t.hub.alarm : t.hub.idle}</span>
+                </Swap>
               </span>
             </div>
 
@@ -311,46 +284,59 @@ export default function NodeMap({ t }: { t: CsdpCopy['nodeMap'] }) {
             </div>
           </div>
 
-          <AnimatePresence mode="wait">
-            <m.div
-              key={node.id + (nodeAlarm(node.id) ? '-alarm' : '')}
-              className="cs-nm-card"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <div className="cs-nm-card-top">
-                <span className="cs-nm-card-icon"><NodeGlyph kind={node.icon} /></span>
-                <div>
-                  <h4>{fill(t.cardTitle, { name: t.nodes[node.id].name })}</h4>
-                  <span className="cs-nm-card-kicker">{t.nodes[node.id].short}</span>
+          {/* the card over unseen copies of all of them, so the slot is always as tall as the tallest and the tour never moves the page */}
+          <div className="cs-nm-slot">
+            {NODES.map(({ id }) => (
+              <div key={id} className="cs-nm-card cs-nm-sz" aria-hidden="true">
+                <div className="cs-nm-card-top">
+                  <span className="cs-nm-card-icon" />
+                  <div>
+                    <h4 data-t={fill(t.cardTitle, { name: t.nodes[id].name })} />
+                    <span className="cs-nm-card-kicker" data-t={t.nodes[id].short} />
+                  </div>
+                </div>
+                <dl className="cs-nm-deflist">
+                  <div><dt data-t={t.terms.does} /><dd data-t={t.nodes[id].does} /></div>
+                  <div><dt data-t={t.terms.hardware} /><dd data-t={t.nodes[id].hardware} /></div>
+                  <div><dt data-t={t.terms.buzzer} /><dd data-t={t.nodes[id].alarm} /></div>
+                </dl>
+                <div className="cs-nm-status"><span className="cs-nm-status-dot" /><span data-t={id === FIRE ? longest(Object.values(t.status)) : t.status.idle} /></div>
+              </div>
+            ))}
+            <Swap id={node.id + (nodeAlarm(node.id) ? '-alarm' : '')} ms={320}>
+              <div className="cs-nm-card">
+                <div className="cs-nm-card-top">
+                  <span className="cs-nm-card-icon"><NodeGlyph kind={node.icon} /></span>
+                  <div>
+                    <h4>{fill(t.cardTitle, { name: t.nodes[node.id].name })}</h4>
+                    <span className="cs-nm-card-kicker">{t.nodes[node.id].short}</span>
+                  </div>
+                </div>
+
+                <dl className="cs-nm-deflist">
+                  <div>
+                    <dt>{t.terms.does}</dt>
+                    <dd>{t.nodes[node.id].does}</dd>
+                  </div>
+                  <div>
+                    <dt>{t.terms.hardware}</dt>
+                    <dd>{t.nodes[node.id].hardware}</dd>
+                  </div>
+                  <div>
+                    <dt>{t.terms.buzzer}</dt>
+                    <dd>{t.nodes[node.id].alarm}</dd>
+                  </div>
+                </dl>
+
+                <div className={`cs-nm-status${alert !== 'idle' && node.id === FIRE ? ' is-alarm' : ''}`}>
+                  <span className="cs-nm-status-dot" />
+                  {alert !== 'idle' && node.id === FIRE
+                    ? t.status[alert]
+                    : t.status.idle}
                 </div>
               </div>
-
-              <dl className="cs-nm-deflist">
-                <div>
-                  <dt>{t.terms.does}</dt>
-                  <dd>{t.nodes[node.id].does}</dd>
-                </div>
-                <div>
-                  <dt>{t.terms.hardware}</dt>
-                  <dd>{t.nodes[node.id].hardware}</dd>
-                </div>
-                <div>
-                  <dt>{t.terms.buzzer}</dt>
-                  <dd>{t.nodes[node.id].alarm}</dd>
-                </div>
-              </dl>
-
-              <div className={`cs-nm-status${alert !== 'idle' && node.id === FIRE ? ' is-alarm' : ''}`}>
-                <span className="cs-nm-status-dot" />
-                {alert !== 'idle' && node.id === FIRE
-                  ? t.status[alert]
-                  : t.status.idle}
-              </div>
-            </m.div>
-          </AnimatePresence>
+            </Swap>
+          </div>
 
           <div className="cs-nm-actions">
             <button
@@ -425,16 +411,24 @@ export default function NodeMap({ t }: { t: CsdpCopy['nodeMap'] }) {
         }
         @keyframes csNmAlarmLine { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
 
-        /* Pulses are positioned by their own centre point (left/top set inline
-           as plain percentages of the square grid) and recentred with translate. */
+        /* A pulse is a layer the size of the square with a dot in its middle: --from
+           puts the dot on its node, and it travels to the hub at the centre. */
         .cs-nm-pulse {
-          position: absolute; width: 7px; height: 7px; border-radius: 50%;
+          position: absolute; inset: 0; pointer-events: none;
+          animation: csNmTravel 1.9s cubic-bezier(0.16, 1, 0.3, 1) both, csNmBlink 1.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @keyframes csNmTravel { from { transform: var(--from); } to { transform: none; } }
+        @keyframes csNmBlink { 0%, 100% { opacity: 0; } 12%, 80% { opacity: 1; } }
+        .cs-nm-pulse::before {
+          content: ''; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 50%;
           transform: translate(-50%, -50%);
-          background: var(--hp-sky); pointer-events: none;
+          background: var(--hp-sky);
           box-shadow: 0 0 0 3px color-mix(in srgb, var(--hp-sky) 22%, transparent), 0 0 12px 1px var(--glow);
         }
-        .cs-nm-pulse.is-hot { background: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--hp-sky) 32%, transparent), 0 0 16px 2px var(--glow); }
-        .cs-nm-pulse.is-alarm {
+        .cs-nm-pulse.is-hot::before { background: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--hp-sky) 32%, transparent), 0 0 16px 2px var(--glow); }
+        .cs-nm-pulse.is-alarm { animation: none; transform: var(--to); transition: transform 1.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.35s cubic-bezier(0.16, 1, 0.3, 1); }
+        @starting-style { .cs-nm-pulse.is-alarm { transform: var(--from); opacity: 0; } }
+        .cs-nm-pulse.is-alarm::before {
           width: 9px; height: 9px;
           background: var(--alarm);
           box-shadow: 0 0 0 4px rgba(255,90,77,0.28), 0 0 18px 3px rgba(255,90,77,0.6);
@@ -468,6 +462,9 @@ export default function NodeMap({ t }: { t: CsdpCopy['nodeMap'] }) {
           color: var(--hp-ink-dim, rgba(232,232,232,0.56));
           max-width: 13ch; margin: 0 auto;
         }
+        .cs-nm-hub-sub[data-swap] { transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+        @starting-style { .cs-nm-hub-sub[data-swap] { opacity: 0; transform: translateY(5px); } }
+        .cs-nm-hub-sub[data-swap="out"] { opacity: 0; transform: translateY(-4px); }
         .cs-nm-hub-sub.is-alarm { color: #ffb4ac; font-weight: 600; letter-spacing: 0.04em; max-width: 12ch; }
         .cs-nm-hub.is-alert { border-color: rgba(255,90,77,0.5); box-shadow: 0 18px 50px -20px rgba(255,90,77,0.35), inset 0 1px 0 rgba(255,255,255,0.07); }
         .cs-nm-hub.is-hit .cs-nm-hub-ping { animation: csNmHubPing 0.85s cubic-bezier(0.16,1,0.3,1) 1; border-color: rgba(255,90,77,0.65); }
@@ -546,6 +543,13 @@ export default function NodeMap({ t }: { t: CsdpCopy['nodeMap'] }) {
           background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
           display: flex; flex-direction: column; gap: 13px;
         }
+        .cs-nm-card[data-swap] { transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
+        @starting-style { .cs-nm-card[data-swap] { opacity: 0; transform: translateY(10px); } }
+        .cs-nm-card[data-swap="out"] { opacity: 0; transform: translateY(-8px); }
+        .cs-nm-slot { display: grid; align-items: start; }
+        .cs-nm-slot > * { grid-area: 1 / 1; min-width: 0; }
+        .cs-nm-sz { visibility: hidden; pointer-events: none; }
+        .cs-nm-sz [data-t]::before { content: attr(data-t); }
         .cs-nm-card-top { display: flex; align-items: center; gap: 12px; }
         .cs-nm-card-icon {
           display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
@@ -612,15 +616,9 @@ export default function NodeMap({ t }: { t: CsdpCopy['nodeMap'] }) {
           .cs-nm-status.is-alarm .cs-nm-status-dot,
           .cs-nm-sim.is-busy .cs-nm-sim-dot { animation: none; }
           .cs-nm-hub-ping { animation: none; opacity: 0; }
-        }
-
-        /* Fallback for browsers without CSS motion-path support: keep the
-           pulse centred on the spoke so nothing renders off-position. */
-        @supports not (offset-path: path('M 0 0')) {
-          .cs-nm-pulse { display: none; }
+          .cs-nm-pulse.is-alarm { transition-duration: 0.05s; }
         }
       `}</style>
     </div>
-    </LazyMotion>
   );
 }

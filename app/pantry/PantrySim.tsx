@@ -102,7 +102,7 @@ const Bin = () => (
   <svg viewBox="0 0 20 22" aria-hidden="true"><path d="M2 5h16M7 5V2.5h6V5M4.5 5l1 15h9l1-15M8.5 9v7M11.5 9v7" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 const Thumb = ({ p, big }: { p: Prod; big?: boolean }) => (
-  <span className={`pxs-thumb${big ? ' big' : ''}`}>{p.img ? <img src={p.img} alt="" draggable={false} /> : null}</span>
+  <span className={`pxs-thumb${big ? ' big' : ''}`}>{p.img ? <img src={p.img} alt="" loading="lazy" draggable={false} /> : null}</span>
 );
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

@@ -1,10 +1,12 @@
 'use client';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { useLang } from '@/lib/useLang';
 import { ARTICLE_SHELL } from '@/lib/articleShell';
+import { slowNet } from '@/lib/net';
 
-type Pic = { src: string; alt: string; lit: boolean };
+/** `small` is the copy already on the page, shown until the full picture (`src`) is in; `box` gives it the full one's size */
+type Pic = { src: string; small: string; box?: CSSProperties; alt: string; lit: boolean };
 
 /* Click-to-zoom for article images. A single delegated listener opens any
    image inside `.art-body` in a full-screen viewer; a floating magnifier cue
@@ -16,6 +18,7 @@ export default function ArticleLightbox() {
   const [pic, setPic] = useState<Pic | null>(null);
   const [open, setOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
+  const [full, setFull] = useState('');
   const imgRef = useRef<HTMLImageElement>(null);
   const closeT = useRef<number | undefined>(undefined);
 
@@ -38,12 +41,25 @@ export default function ArticleLightbox() {
       e.preventDefault();
       window.clearTimeout(closeT.current);
       setZoomed(false);
-      setPic({ src: img.currentSrc || img.src, alt: img.alt || '', lit: img.classList.contains('art-diagram') });
+      const small = img.currentSrc || img.src;
+      const ratio = img.naturalWidth / img.naturalHeight || 1;
+      const box = small === img.src ? undefined
+        : { width: `min(100%, ${img.getAttribute('width') || 1600}px, calc((100vh - 2 * clamp(16px, 4vw, 60px)) * ${ratio.toFixed(4)}))`, height: 'auto' };
+      setPic({ src: img.src, small, box, alt: img.alt || '', lit: img.classList.contains('art-diagram') });
       requestAnimationFrame(() => setOpen(true));
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
   }, []);
+
+  // Fetch the full picture behind its small copy; on a poor connection, only once the reader zooms in
+  useEffect(() => {
+    if (!pic || pic.small === pic.src || full === pic.src || (!zoomed && slowNet())) return;
+    const im = new Image();
+    im.onload = () => setFull(pic.src);
+    im.src = pic.src;
+    return () => { im.onload = null; };
+  }, [pic, zoomed, full]);
 
   // ESC to close + lock body scroll while the viewer is up
   useEffect(() => {
@@ -135,7 +151,8 @@ export default function ArticleLightbox() {
       <img
         ref={imgRef}
         className={`art-lb-img${zoomed ? ' zoomed' : ''}${pic.lit ? ' lit' : ''}`}
-        src={pic.src}
+        src={full === pic.src ? pic.src : pic.small}
+        style={pic.box}
         alt={pic.alt}
         onClick={toggleZoom}
         onMouseMove={zoomed ? (e) => setOrigin(e.clientX, e.clientY) : undefined}

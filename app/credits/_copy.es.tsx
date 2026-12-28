@@ -29,7 +29,6 @@ const es: CreditsCopy = {
     title: 'Software y tipografías',
     list: [
       <><b>Next.js y React</b>, escrito en TypeScript</>,
-      <><b>Framer Motion</b> para la página del homelab y las demos de los proyectos</>,
       <><b>Lychee</b>, la galería de fotos que alojo para la página de fotografía</>,
       <><b>Oswald, Inter y DM Sans</b>, las tipografías principales</>,
       <><b>Canvas</b> para los cielos, nubes, hierba y mar pintados detrás de cada página, dibujados una sola vez y movidos solo con CSS</>,

@@ -42,7 +42,7 @@
 .sr-screens figcaption { font-family: 'inter'; font-size: 0.78rem; color: rgba(232, 232, 232, 0.55); text-align: center; margin-top: 8px; }
 .sr-feat-media > .sr-atom { max-width: 240px; margin: 0 auto; }
 .sr-photo { margin: 0; }
-.sr-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; display: block; border: 1px solid rgba(255, 255, 255, 0.08); }
+.sr-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; display: block; border: 1px solid rgba(255, 255, 255, 0.08); }
 .sr-photo figcaption { font-family: 'inter'; font-size: 0.78rem; color: rgba(232, 232, 232, 0.5); margin-top: 8px; }
 
 /* ───────────── The working ruler (RulerSim) ───────────── */

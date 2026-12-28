@@ -39,7 +39,7 @@ export default function AiMark({ project, className, lang = 'en' }: { project: s
   const label = fill(t.aiUse, { n: level, short: t.aiShort[level - 1] });
   return (
     <a className={`ai-mark${className ? ` ${className}` : ''}`} href={localize(`/ai-use#l${level}`, lang)} aria-label={label} title={label}>
-      <img src={`/images/ai-use/L${level}-label.svg`} alt="" width={84} height={94} />
+      <img src={`/images/ai-use/L${level}-label.svg`} alt="" width={84} height={94} loading="lazy" decoding="async" />
     </a>
   );
 }

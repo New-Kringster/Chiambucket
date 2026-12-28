@@ -29,7 +29,6 @@ const fr: CreditsCopy = {
     title: 'Logiciels et polices',
     list: [
       <><b>Next.js et React</b>, écrits en TypeScript</>,
-      <><b>Framer Motion</b> pour la page homelab et les démos de projets</>,
       <><b>Lychee</b>, la galerie photo que j’héberge pour la page photographie</>,
       <><b>Oswald, Inter et DM Sans</b>, les polices principales</>,
       <><b>Canvas</b> pour les ciels, les nuages, l’herbe et la mer peints derrière chaque page, dessinés une seule fois et animés uniquement en CSS</>,

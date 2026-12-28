@@ -1,5 +1,8 @@
 /* The Pandus Dispenser article, rendered in any language: the English page (page.tsx) and
    app/[lang]/pandus/page.tsx both render it. Its words come from ./_copy. */
+import ArtImg from '../../components/ArtImg';
+import ArtCover from '../../components/ArtCover';
+import Embed from '../../components/Embed';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
 import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import ArticleLinks from '../../components/ArticleLinks';
@@ -14,7 +17,7 @@ const CAD = 'https://cad.onshape.com/documents/5010f3da2be8b0cad10575b0/w/c1baff
 /* the chapter rail, by section id */
 const RAIL = ['PromotionalVideo', 'ProjectBackground', 'DesignProcess', 'ControlnFunction', 'Coverimg'] as const;
 /* the pictures under the demo, in the order of control.alts */
-const CONTROL_IMG = ['pandus4', 'pandus5', 'pandus6', 'pandus7'];
+const CONTROL_IMG = [['pandus4', 947, 850], ['pandus5', 1274, 682], ['pandus6', 1440, 1920], ['pandus7', 1440, 1920]] as const;
 
 const BackArrow = () => (
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -41,23 +44,25 @@ export default async function PandusArticle({ lang }: { lang: Lang }) {
 
       {/* Feature hero */}
       <header className="art-hero">
-        <div className="art-hero-bg"><img src="/images/covers/pandus.webp" alt={c.hero.alt} /></div>
+        <ArtCover phone="33vw" src="/images/covers/pandus.webp" alt={c.hero.alt} />
         <div className="art-hero-scrim"></div>
         <div className="art-hero-inner hp-section">
           <a className="art-back" href={localize('/#projects', lang)}><BackArrow /> {c.hero.back}</a>
           <div className="art-tags">
             <span className="hp-md-tag school">{c.hero.tag}</span>
           </div>
+          {/* from 373 px the title fits on one line; its stand-in font is 12 px wider and would break it in two, then jump back */}
+          {['en', 'nl', 'fr', 'es'].includes(lang) && <style>{'@media (min-width: 373px) { .art-title { margin-inline-end: -16px; } }'}</style>}
           <h1 className="art-title">{c.hero.title}</h1>
           <p className="art-lead">{c.hero.lead}</p>
           <div className="art-toolrow">
             <span className="hp-key">{c.hero.builtWith}</span>
             <div className="icon-stack">
-              <img src="/images/resolve-icon.webp" alt="DaVinci Resolve" />
-              <img src="/images/ps-pf-icon.webp" alt="Photoshop" />
-              <img src="/images/powerpoint-icon.webp" alt="PowerPoint" />
-              <img src="/images/vscode-icon.webp" alt="VS Code" />
-              <img src="/images/onshape-icon.webp" alt="Onshape" />
+              <img src="/images/resolve-icon.webp" alt="DaVinci Resolve" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/ps-pf-icon.webp" alt="Photoshop" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/powerpoint-icon.webp" alt="PowerPoint" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/vscode-icon.webp" alt="VS Code" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/onshape-icon.webp" alt="Onshape" width={30} height={30} loading="lazy" decoding="async" />
             </div>
           </div>
           <ArticleLinks
@@ -84,14 +89,15 @@ export default async function PandusArticle({ lang }: { lang: Lang }) {
           <section id="PromotionalVideo" className="art-section" data-reveal>
             <h2>{c.video.h}</h2>
             <div className="art-video">
-              <iframe
+              <Embed
                 src="https://www.youtube.com/embed/fIJQzOhCKQU?si=UcWGUds-d79Ghaad"
+                poster="/images/posters/yt-pandus.webp"
                 title={c.video.title}
                 loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
-              ></iframe>
+               />
             </div>
           </section>
 
@@ -100,7 +106,7 @@ export default async function PandusArticle({ lang }: { lang: Lang }) {
             <p>{c.background.p[0]}</p>
             <p>{c.background.p[1]}</p>
             <figure className="art-fig">
-              <img src="/images/pandus-article-img1.webp" alt={c.background.alt} loading="lazy" />
+              <ArtImg late src="/images/pandus-article-img1.webp" w={1920} h={1440} alt={c.background.alt} />
               <figcaption>{c.background.caption}</figcaption>
             </figure>
           </section>
@@ -108,8 +114,8 @@ export default async function PandusArticle({ lang }: { lang: Lang }) {
           <section id="DesignProcess" className="art-section" data-reveal>
             <h2>{c.design.h}</h2>
             <p>{c.design.p}</p>
-            <img src="/images/pandus2.webp" alt={c.design.explodedAlt} loading="lazy" />
-            <img src="/images/pandus3.webp" alt={c.design.assembledAlt} loading="lazy" />
+            <ArtImg src="/images/pandus2.webp" w={580} h={771} alt={c.design.explodedAlt} />
+            <ArtImg src="/images/pandus3.webp" w={768} h={723} alt={c.design.assembledAlt} />
             <div className="art-repo">
               <div className="art-repo-text">
                 <strong>{c.design.cadTitle}</strong>
@@ -126,7 +132,7 @@ export default async function PandusArticle({ lang }: { lang: Lang }) {
 
             <DispenseDemo t={c.demo} />
 
-            {CONTROL_IMG.map((img, i) => <img key={img} src={`/images/${img}.webp`} alt={c.control.alts[i]} loading="lazy" />)}
+            {CONTROL_IMG.map(([img, w, h], i) => <ArtImg key={img} src={`/images/${img}.webp`} w={w} h={h} alt={c.control.alts[i]} />)}
           </section>
 
           <section id="Coverimg" className="art-section" data-reveal>
@@ -140,7 +146,7 @@ export default async function PandusArticle({ lang }: { lang: Lang }) {
 
         </div>
       </div>
-      <ArticleRecommendations exclude="proj-pandus" />
+      <ArticleRecommendations exclude="proj-pandus" lang={lang} />
     </main>
   );
 }

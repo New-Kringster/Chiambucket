@@ -1,6 +1,6 @@
 /* The coming-soon placeholder in any language: app/comingsoon/page.tsx and
    app/[lang]/comingsoon/page.tsx both render it. Its words come from ./_copy. */
-import Link from 'next/link';
+import PageLink from '@/components/PageLink';
 import { IcGrid, IcHome } from '../../components/Icons';
 import { localize, type Lang } from '@/lib/i18n';
 import { comingSoonCopy } from './_copy';
@@ -18,8 +18,8 @@ export default function ComingSoon({ lang }: { lang: Lang }) {
         <p className="ct-sub cw-sub">{c.sub}</p>
 
         <div className="cw-btns">
-          <Link href={localize('/#projects', lang)} className="hp-btn"><IcGrid /> {c.all}</Link>
-          <Link href={localize('/', lang)} className="hp-btn hp-btn-ghost"><IcHome /> {c.home}</Link>
+          <PageLink href={localize('/#projects', lang)} className="hp-btn"><IcGrid /> {c.all}</PageLink>
+          <PageLink href={localize('/', lang)} className="hp-btn hp-btn-ghost"><IcHome /> {c.home}</PageLink>
         </div>
       </section>
 

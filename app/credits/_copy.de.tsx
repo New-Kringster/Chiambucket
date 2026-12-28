@@ -29,7 +29,6 @@ const de: CreditsCopy = {
     title: 'Software und Schriften',
     list: [
       <><b>Next.js und React</b>, geschrieben in TypeScript</>,
-      <><b>Framer Motion</b> für die Homelab-Seite und die Projektdemos</>,
       <><b>Lychee</b>, die Fotogalerie, die ich für die Fotografie-Seite hoste</>,
       <><b>Oswald, Inter und DM Sans</b>, die wichtigsten Schriften</>,
       <><b>Canvas</b> für die gemalten Himmel, Wolken, Gräser und das Meer hinter jeder Seite, einmal gezeichnet und nur per CSS bewegt</>,

@@ -1,10 +1,11 @@
 import type { CSSProperties } from 'react';
-import Link from 'next/link';
+import PageLink from '@/components/PageLink';
 import { archiveSans, archiveSerif } from '../fonts';
 import { VERSIONS, FIRST_LAUNCH, archiveUrl, archiveHost } from './versions';
 import type { ArchiveCopy } from './_copy/en';
 import { HTML_LANG, SITE, localize, type Lang } from '@/lib/i18n';
 import { fill } from '@/lib/fill';
+import { pic } from '@/lib/pic';
 import './archive.css';
 
 const sans = archiveSans;
@@ -69,7 +70,7 @@ export default function Archive({ lang, c }: { lang: Lang; c: ArchiveCopy }) {
                 <span className="ar-seg-band" />
                 <span className="ar-seg-n">v{v.n}</span>
                 <span className="ar-tip" aria-hidden="true">
-                  <img src={`${I}v${v.n}-thumb.webp`} alt="" width={160} height={100} loading="lazy" />
+                  <img {...pic(`${I}v${v.n}-thumb.webp`, '160px')} alt="" width={160} height={100} loading="lazy" />
                   <b>{w.name}</b>
                   <span>{w.when}</span>
                 </span>
@@ -94,7 +95,7 @@ export default function Archive({ lang, c }: { lang: Lang; c: ArchiveCopy }) {
                 <p className="ar-v-built">{fill(c.builtWith, { built: w.built })}</p>
                 <div className="ar-v-actions">
                   {isNow ? (
-                    <Link className="ar-btn is-primary" href={localize('/', lang)}>{c.backHome}</Link>
+                    <PageLink className="ar-btn is-primary" href={localize('/', lang)}>{c.backHome}</PageLink>
                   ) : (
                     <>
                       <a className="ar-btn is-primary" href={archiveUrl(v.n)} target="_blank" rel="noopener">{fill(c.open, { n: v.n })}<Out /></a>
@@ -107,16 +108,16 @@ export default function Archive({ lang, c }: { lang: Lang; c: ArchiveCopy }) {
               <div className="ar-v-shots">
                 <figure className="ar-shot is-desk">
                   <figcaption className="ar-bar"><span>{isNow ? 'www.chiambucket.com' : archiveHost(v.n)}</span></figcaption>
-                  <img src={`${I}v${v.n}-desktop.webp`} alt={w.desktopAlt} width={1600} height={1000} loading={v.n === 1 ? 'eager' : 'lazy'} />
+                  <img {...pic(`${I}v${v.n}-desktop.webp`, '(max-width: 900px) 100vw, 55vw')} alt={w.desktopAlt} width={1600} height={1000} loading={v.n === 1 ? 'eager' : 'lazy'} />
                 </figure>
                 <div className={`ar-v-row${v.detail ? '' : ' is-solo'}`}>
                   {v.detail && (
                     <figure className="ar-shot is-detail">
-                      <img src={`${I}v${v.n}-detail.webp`} alt={w.detailAlt} width={1600} height={1000} loading="lazy" />
+                      <img {...pic(`${I}v${v.n}-detail.webp`, '(max-width: 900px) 40vw, 42vw')} alt={w.detailAlt} width={1600} height={1000} loading="lazy" />
                     </figure>
                   )}
                   <figure className="ar-shot is-phone">
-                    <img src={`${I}v${v.n}-phone.webp`} alt={w.phoneAlt} width={520} height={1125} loading="lazy" />
+                    <img {...pic(`${I}v${v.n}-phone.webp`, '(max-width: 900px) 25vw, 220px')} alt={w.phoneAlt} width={520} height={1125} loading="lazy" />
                   </figure>
                 </div>
               </div>

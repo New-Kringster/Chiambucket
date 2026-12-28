@@ -14,7 +14,7 @@ export default function Footer() {
   return (
     <div className="footer" data-nosnippet>
       <button onClick={() => { window.location.href = localize('/', lang); }} className="footer-left">
-        <img src="/images/logo.webp" alt="Chiambucket logo" className="footer-left-img" />
+        <img src="/images/logo-small.webp" alt="Chiambucket logo" className="footer-left-img" width={144} height={101} loading="lazy" />
         <span className="footer-left-text">{t.footerHome}</span>
       </button>
 

@@ -1,6 +1,6 @@
 'use client';
-import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Swap, { useLoop, usePresence, useReducedMotion } from '@/components/Swap';
 import { fill } from '@/lib/fill';
 import type { LumenConsoleCopy } from './_copy/en';
 
@@ -101,6 +101,8 @@ const SCRIPT: Step[] = [
 // idle = -1, then 0..3 light up, 4 = executed on device
 const STAGE_AT = { listen: 0, stt: 1, llm: 2, exec: 3 };
 
+const TURN = [{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }];
+
 export default function LumenConsole({ t }: { t: LumenConsoleCopy }) {
   const reduce = useReducedMotion();
   const [idx, setIdx] = useState(0);
@@ -157,9 +159,11 @@ export default function LumenConsole({ t }: { t: LumenConsoleCopy }) {
     phase === 'done' || phase === 'exec' ? STAGE_AT.exec :
     STAGE_AT[phase];
   const rgbCss = `rgb(${room.rgb.r}, ${room.rgb.g}, ${room.rgb.b})`;
+  const parsed = activeStage >= STAGE_AT.exec;
+  const timerChip = usePresence(room.timer, 300);
+  const fan = useLoop<HTMLDivElement>(room.fan && !reduce, TURN, 1100, 300);
 
   return (
-    <LazyMotion features={domAnimation}>
       <div ref={rootRef} className="lm-cl" data-no-zoom>
         {/* ── Console: what was heard → what was parsed ── */}
         <div className="lm-cl-console">
@@ -187,18 +191,9 @@ export default function LumenConsole({ t }: { t: LumenConsoleCopy }) {
             {/* the reserve: every phrase stacked unseen in the same grid cell, so the line is always as tall as the longest one in this language */}
             <div className="lm-cl-saidbox">
               {t.steps.map((s, i) => <span key={i} className="lm-cl-said lm-cl-sz" aria-hidden="true" data-t={fill(t.quote, { said: s.said })} />)}
-              <AnimatePresence mode="wait">
-                <m.p
-                  key={idx + '-said'}
-                  className="lm-cl-said"
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  {fill(t.quote, { said })}
-                </m.p>
-              </AnimatePresence>
+              <Swap id={`${idx}`} ms={350}>
+                <p className="lm-cl-said">{fill(t.quote, { said })}</p>
+              </Swap>
             </div>
           </div>
 
@@ -206,35 +201,16 @@ export default function LumenConsole({ t }: { t: LumenConsoleCopy }) {
           <div className="lm-cl-line">
             <span className="lm-cl-k">{t.parsed}</span>
             <div className="lm-cl-jsonwrap">
-              <AnimatePresence mode="wait">
-                {activeStage >= STAGE_AT.exec ? (
-                  <m.pre
-                    key={idx + '-json'}
-                    className="lm-cl-json"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    {step.json}
-                  </m.pre>
-                ) : (
-                  <m.div key={idx + '-think'} className="lm-cl-think" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                    <span /><span /><span />
-                  </m.div>
-                )}
-              </AnimatePresence>
+              <Swap id={`${idx}${parsed ? '-json' : '-think'}`} ms={300}>
+                {parsed ? <pre className="lm-cl-json">{step.json}</pre> : <div className="lm-cl-think"><span /><span /><span /></div>}
+              </Swap>
             </div>
           </div>
 
           {/* spoken reply */}
           <div className="lm-cl-reply">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></svg>
-            <AnimatePresence mode="wait">
-              <m.span key={room.reply} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-                {room.reply}
-              </m.span>
-            </AnimatePresence>
+            <Swap id={room.reply} ms={250}><span>{room.reply}</span></Swap>
           </div>
         </div>
 
@@ -265,9 +241,9 @@ export default function LumenConsole({ t }: { t: LumenConsoleCopy }) {
 
             {/* fan */}
             <div className={`lm-cl-dev${room.fan ? ' on' : ''}`}>
-              <m.div className="lm-cl-dev-ico" animate={room.fan && !reduce ? { rotate: 360 } : { rotate: 0 }} transition={room.fan && !reduce ? { duration: 1.1, repeat: Infinity, ease: 'linear' } : { duration: 0.3 }}>
+              <div ref={fan} className="lm-cl-dev-ico">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M12 12c0-3 1-5 3-5s3 2 1 4m-4 1c3 0 5 1 5 3s-2 3-4 1m-1-4c0 3-1 5-3 5s-3-2-1-4m4-1c-3 0-5-1-5-3s2-3 4-1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /><circle cx="12" cy="12" r="1.6" fill="currentColor" /></svg>
-              </m.div>
+              </div>
               <span className="lm-cl-dev-n">{t.devices.fan}</span>
               <span className="lm-cl-dev-v">{room.fan ? t.on : t.off}</span>
             </div>
@@ -277,7 +253,7 @@ export default function LumenConsole({ t }: { t: LumenConsoleCopy }) {
               <div className="lm-cl-dev-ico">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
                   <path d="M4 18h16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                  <m.line x1="12" y1="18" x2="12" y2="7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" style={{ originX: '12px', originY: '18px' }} animate={{ rotate: room.servo - 90 }} transition={{ type: reduce ? 'tween' : 'spring', stiffness: 120, damping: 12 }} />
+                  <line x1="12" y1="18" x2="12" y2="7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                   <circle cx="12" cy="18" r="2" fill="currentColor" />
                 </svg>
               </div>
@@ -297,13 +273,7 @@ export default function LumenConsole({ t }: { t: LumenConsoleCopy }) {
               <span className="lm-cl-chip">{SENSORS.humidity}% RH</span>
               <span className={`lm-cl-chip${SENSORS.motion ? ' hot' : ''}`}>{SENSORS.motion ? t.motion : t.still}</span>
               <span className={`lm-cl-chip${SENSORS.dark ? ' hot' : ''}`}>{SENSORS.dark ? t.dark : t.lit}</span>
-              <AnimatePresence>
-                {room.timer && (
-                  <m.span className="lm-cl-chip timer" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}>
-                    {t.timer}
-                  </m.span>
-                )}
-              </AnimatePresence>
+              {timerChip && <span className="lm-cl-chip timer" data-swap={timerChip}>{t.timer}</span>}
             </div>
           </div>
         </div>
@@ -355,6 +325,18 @@ export default function LumenConsole({ t }: { t: LumenConsoleCopy }) {
           .lm-cl-saidbox > *, .lm-cl-sensbox > * { grid-area: 1 / 1; }
           .lm-cl-sz { visibility: hidden; pointer-events: none; }
           .lm-cl-sz[data-t]::before, .lm-cl-sz [data-t]::before { content: attr(data-t); }
+          .lm-cl-said[data-swap] { transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+          .lm-cl-jsonwrap > [data-swap] { transition: opacity 0.3s ease; }
+          .lm-cl-reply [data-swap] { transition: opacity 0.25s ease; }
+          .lm-cl-chip[data-swap] { transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1); }
+          @starting-style {
+            .lm-cl [data-swap] { opacity: 0; }
+            .lm-cl-said[data-swap] { transform: translateY(6px); }
+            .lm-cl-chip[data-swap] { transform: scale(0.8); }
+          }
+          .lm-cl [data-swap="out"] { opacity: 0; }
+          .lm-cl-said[data-swap="out"] { transform: translateY(-6px); }
+          .lm-cl-chip[data-swap="out"] { transform: scale(0.8); }
           .lm-cl-jsonwrap { height: 206px; }
           .lm-cl-json { margin: 0; height: 100%; box-sizing: border-box; overflow: auto; -webkit-overflow-scrolling: touch;
             font-family: var(--font-ddt, ui-monospace, monospace); font-size: 0.74rem; line-height: 1.5; color: #b7e3c8; white-space: pre-wrap; word-break: break-word;
@@ -408,6 +390,5 @@ export default function LumenConsole({ t }: { t: LumenConsoleCopy }) {
           }
         `}</style>
       </div>
-    </LazyMotion>
   );
 }

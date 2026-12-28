@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
-import Link from 'next/link';
+import PageLink from './PageLink';
 import { usePathname } from 'next/navigation';
 import { isEmbed } from '../lib/embed';
 import { splitLang, localize } from '../lib/i18n';
@@ -397,7 +397,7 @@ export default function Nav() {
   }, [pathname]);
 
   const link = (l: { key: Key; href: string }, extra = '') => (
-      <Link
+      <PageLink
         key={l.key}
         href={localize(l.href, lang)}
         data-key={l.key}
@@ -406,7 +406,7 @@ export default function Nav() {
         onClick={l.key === 'home' || l.key === 'work' ? (e) => scrollTo(e, l.key as 'home' | 'work') : close}
       >
         {t[l.key]}
-      </Link>
+      </PageLink>
   );
 
   if (isEmbed(pathname)) return null;
@@ -450,9 +450,9 @@ export default function Nav() {
         </svg>
       </div>
 
-      <Link href={localize('/', lang)} className="pnav-logo" onClick={(e) => scrollTo(e, 'home')} ref={logoRef}>
-        <img src="/images/logo.webp" alt={t.logoAlt} />
-      </Link>
+      <PageLink href={localize('/', lang)} className="pnav-logo" onClick={(e) => scrollTo(e, 'home')} ref={logoRef}>
+        <img src="/images/logo-small.webp" alt={t.logoAlt} width={144} height={101} />
+      </PageLink>
 
       <nav className="pnav-pill pnav-links" aria-label="Main" ref={linksRef}>
         <span className="pnav-mark" ref={markRef} aria-hidden="true" />

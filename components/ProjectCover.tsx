@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { homeSans, homeSerif } from '../app/fonts';
 import { localize, type Lang } from '../lib/i18n';
+import { pic } from '../lib/pic';
 import AiMark from './AiMark';
 import ArticleLinks, { type ArtLink } from './ArticleLinks';
 import './project-cover.css';
@@ -54,7 +55,7 @@ export function HardwarePlate({ device, alt, parts }: {
     : [[230, 157], [335, 308], [320, 414]];
   return (
     <div className="pc-plate">
-      <img src={`/images/${device}/cover.webp`} alt={alt} fetchPriority="high" />
+      <img {...pic(`/images/${device}/cover.webp`, '(max-width: 900px) 190px, 34vw')} alt={alt} fetchPriority="high" />
       <svg viewBox="0 0 560 540" aria-hidden="true">
         {points.map(([x, y], i) => {
           const end = [[138, 66], [462, 475], [150, 475]][i];

@@ -9,11 +9,12 @@
   --u (one of the panel's 320 pixels across).
 */
 import type { ReactNode } from 'react';
+import { pic } from '@/lib/pic';
 
 export function Core({ children, className, label }: { children: ReactNode; className?: string; label?: string }) {
   return (
     <div className={`pt-core${className ? ` ${className}` : ''}`} data-no-zoom role={label ? 'img' : undefined} aria-label={label}>
-      <img className="pt-core-frame" src="/images/pantry/cores3-front.webp" alt="" aria-hidden="true" draggable={false} />
+      <img className="pt-core-frame" {...pic('/images/pantry/cores3-front.webp', '(max-width: 900px) 200px, 330px')} width={476} height={475} loading="lazy" alt="" aria-hidden="true" draggable={false} />
       <div className="pt-core-screen">{children}</div>
     </div>
   );
@@ -23,7 +24,7 @@ export function Core({ children, className, label }: { children: ReactNode; clas
 export function Screen({ src, alt }: { src: string; alt: string }) {
   return (
     <Core>
-      <img className="pt-shot" src={src} alt={alt} loading="lazy" decoding="async" />
+      <img className="pt-shot" {...pic(src, '(max-width: 900px) 170px, 270px')} alt={alt} loading="lazy" />
     </Core>
   );
 }

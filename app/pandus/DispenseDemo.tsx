@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'framer-motion';
+import Swap, { useLoop, usePresence, useReducedMotion } from '@/components/Swap';
 import { fill } from '@/lib/fill';
 import type { PandusCopy } from './_copy/en';
 
@@ -13,7 +13,9 @@ type Level = 1 | 2 | 3;
 type Phase = 'idle' | 'wake' | 'select' | 'pour' | 'done';
 type Led = 'red' | 'yellow' | 'green';
 
-const SPRING = [0.16, 1, 0.3, 1] as const;
+/* the water's surface while the pump runs, and the signal running along the schematic (its pulse is 26% of the line) */
+const WOBBLE = ['scale(1, 1)', 'scale(0.97, 1.35)', 'scale(1.02, 0.85)', 'scale(0.99, 1.18)', 'scale(1, 1)'].map((transform) => ({ transform }));
+const SIGNAL = [{ transform: 'translateX(0%)' }, { transform: `translateX(${(100 / 26) * 100}%)` }];
 
 /* The words (level labels, step blurbs, component names and states) are copy, `t`, from the article. */
 const LEVELS: Record<Level, { fill: number; pumpS: number; leds: Led[] }> = {
@@ -46,7 +48,7 @@ const COMP_STATE: Record<Phase, Record<CompKey, [CompState, StateWord]>> = {
 
 export default function DispenseDemo({ t }: { t: PandusCopy['demo'] }) {
   // false on the server and the first client render, so hydration matches
-  const reduceMotion = !!useReducedMotion();
+  const reduceMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [level, setLevel] = useState<Level>(2);
@@ -62,14 +64,15 @@ export default function DispenseDemo({ t }: { t: PandusCopy['demo'] }) {
   );
   const lv = LEVELS[level];
   const comp = COMP_STATE[phase];
-  const ledOn = comp.led[0] === 'active';
   const pouring = phase === 'pour';
   const filling = pouring || phase === 'done';
   const fillTarget = filling ? lv.fill : 0;
-  const doorOpen = phase === 'wake' || phase === 'select' || phase === 'pour';
+  const open = phase === 'wake' || phase === 'select' || phase === 'pour'; // the door is up and the high-power LED is on
   const ledsLit: Led[] = phase === 'select' || phase === 'pour' ? lv.leds : phase === 'wake' ? ['red'] : [];
-  const instant = reduceMotion ? 0 : undefined; // framer-motion treats `duration: 0` as a snap, no tween
   const live = inView && !reduceMotion;
+  const stream = usePresence(pouring, reduceMotion ? 0 : 300);
+  const wobble = useLoop<HTMLSpanElement>(live && pouring, WOBBLE, 1600, 400, 'ease-in-out');
+  const signal = useLoop<HTMLSpanElement>(live && phase !== 'idle', SIGNAL, 1400, 300);
 
   // Only run while on screen
   useEffect(() => {
@@ -113,36 +116,20 @@ export default function DispenseDemo({ t }: { t: PandusCopy['demo'] }) {
   const status = fill(reduceMotion ? t.status.reduced : auto ? t.status.auto : t.status.pick, { level: label, s: lv.pumpS });
 
   return (
-    <LazyMotion features={domAnimation}>
-    <div ref={rootRef} className={`pd-dd pd-dd-${phase}`} data-no-zoom data-live={live ? 'on' : 'off'}>
+    <div ref={rootRef} className={`pd-dd pd-dd-${phase}${open ? ' is-open' : ''}`} data-no-zoom data-live={live ? 'on' : 'off'}>
       <div className="pd-dd-glass">
         <div className="pd-dd-glow" aria-hidden="true" />
 
         {/* IR beam, sweeps when a cup arrives */}
         <div className="pd-dd-beam-track" aria-hidden="true">
-          <AnimatePresence>
-            {phase === 'wake' && (
-              <m.span
-                className="pd-dd-beam"
-                initial={{ opacity: 0, scaleX: 0.2 }}
-                animate={{ opacity: [0, 1, 1, 0], scaleX: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 1.05, times: [0, 0.25, 0.8, 1], ease: SPRING }}
-              />
-            )}
-          </AnimatePresence>
+          {phase === 'wake' && <span className="pd-dd-beam" />}
         </div>
 
         <div className="pd-dd-machine">
           {/* Dispenser head: body, high-power LED, the servo door over the panel, spout below */}
           <div className="pd-dd-head">
             <span className="pd-dd-head-vent" aria-hidden="true" />
-            <m.span
-              className="pd-dd-head-led"
-              aria-hidden="true"
-              animate={{ opacity: ledOn ? 1 : 0.16, boxShadow: ledOn ? '0 0 14px 3px rgba(255,207,138,0.7)' : '0 0 0 0 rgba(255,207,138,0)' }}
-              transition={{ duration: instant ?? 0.4, ease: SPRING }}
-            />
+            <span className="pd-dd-head-led" aria-hidden="true" />
             <div className="pd-dd-panel">
               <span className="pd-dd-btns" aria-hidden="true">
                 <span className="pd-dd-inds">
@@ -153,12 +140,7 @@ export default function DispenseDemo({ t }: { t: PandusCopy['demo'] }) {
                 <span className={`pd-dd-pbtn${phase === 'select' ? ' is-pressed' : ''}`} />
                 <span className={`pd-dd-pbtn${phase === 'pour' ? ' is-pressed' : ''}`} />
               </span>
-              <m.span
-                className="pd-dd-door"
-                aria-hidden="true"
-                animate={{ y: doorOpen ? '-104%' : '0%' }}
-                transition={{ duration: instant ?? 0.55, ease: SPRING, delay: reduceMotion ? 0 : phase === 'done' ? 0.15 : phase === 'wake' ? 0.1 : 0 }}
-              />
+              <span className="pd-dd-door" aria-hidden="true" />
             </div>
             <div className="pd-dd-spout">
               <span className="pd-dd-spout-mouth" aria-hidden="true" />
@@ -167,43 +149,19 @@ export default function DispenseDemo({ t }: { t: PandusCopy['demo'] }) {
 
           {/* Pour stream bridging head and cup */}
           <div className="pd-dd-stream-track" aria-hidden="true">
-            <AnimatePresence>
-              {pouring && (
-                <m.span
-                  className="pd-dd-stream"
-                  initial={{ opacity: 0, scaleY: 0.3 }}
-                  animate={{ opacity: 1, scaleY: 1 }}
-                  exit={{ opacity: 0, scaleY: 0.4 }}
-                  transition={{ duration: 0.3, ease: SPRING }}
-                />
-              )}
-            </AnimatePresence>
+            {stream && <span className="pd-dd-stream" data-swap={stream} />}
           </div>
 
           {/* High-power LED light over the cup */}
-          <m.div
-            className="pd-dd-led-pool"
-            aria-hidden="true"
-            animate={{ opacity: ledOn ? 1 : 0, scale: ledOn ? 1 : 0.8 }}
-            transition={{ duration: instant ?? 0.6, ease: SPRING }}
-          />
+          <div className="pd-dd-led-pool" aria-hidden="true" />
 
           {/* The cup, sitting in the dispensing area */}
           <div className="pd-dd-cup" role="img" aria-label={fill(phase === 'idle' ? t.cup.idle : phase === 'done' ? t.cup.filled : pouring ? t.cup.filling : t.cup.empty, { n: level })}>
             <span className="pd-dd-cup-rim" aria-hidden="true" />
-            <m.div
-              className="pd-dd-water"
-              animate={{ height: `${fillTarget * 100}%` }}
-              transition={{ duration: instant ?? (pouring ? lv.pumpS : 0.5), ease: pouring ? 'linear' : SPRING }}
-            >
-              <m.span
-                className="pd-dd-wobble"
-                aria-hidden="true"
-                animate={live && pouring ? { scaleY: [1, 1.35, 0.85, 1.18, 1], scaleX: [1, 0.97, 1.02, 0.99, 1] } : { scaleY: 1, scaleX: 1 }}
-                transition={live && pouring ? { duration: 1.6, repeat: Infinity, ease: 'easeInOut' } : { duration: instant ?? 0.4 }}
-              />
+            <div className="pd-dd-water" style={{ height: `${fillTarget * 100}%`, ...(pouring && { transitionDuration: `${lv.pumpS}s`, transitionTimingFunction: 'linear' }) }}>
+              <span ref={wobble} className="pd-dd-wobble" aria-hidden="true" />
               <span className="pd-dd-shine" aria-hidden="true" />
-            </m.div>
+            </div>
             <span className="pd-dd-cup-base" aria-hidden="true" />
           </div>
           <span className="pd-dd-shelf" aria-hidden="true" />
@@ -238,11 +196,7 @@ export default function DispenseDemo({ t }: { t: PandusCopy['demo'] }) {
         {/* Phase rail: a horizontal thread the cycle travels along */}
         <div className="pd-dd-rail" aria-label={t.railAria}>
           <div className="pd-dd-rail-track" aria-hidden="true">
-            <m.div
-              className="pd-dd-rail-fill"
-              animate={{ width: `${(phaseIndex / (PHASES.length - 1)) * 100}%` }}
-              transition={{ duration: instant ?? 0.5, ease: SPRING }}
-            />
+            <div className="pd-dd-rail-fill" style={{ width: `${(phaseIndex / (PHASES.length - 1)) * 100}%` }} />
           </div>
           <div className="pd-dd-rail-steps">
             {PHASES.map((p, n) => (
@@ -256,18 +210,7 @@ export default function DispenseDemo({ t }: { t: PandusCopy['demo'] }) {
 
         <div className="pd-dd-desc-wrap" role="status" aria-live="polite">
           <p className="pd-dd-desc pd-dd-sizer" aria-hidden="true">{longestBlurb}</p>
-          <AnimatePresence mode="wait">
-            <m.p
-              key={phase}
-              className="pd-dd-desc"
-              initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: instant ?? 0.32, ease: SPRING }}
-            >
-              {phaseText(t, phase, level)}
-            </m.p>
-          </AnimatePresence>
+          <Swap id={phase} ms={reduceMotion ? 0 : 320}><p className="pd-dd-desc">{phaseText(t, phase, level)}</p></Swap>
         </div>
 
         <div className="pd-dd-again-slot">
@@ -281,11 +224,7 @@ export default function DispenseDemo({ t }: { t: PandusCopy['demo'] }) {
         {/* Mini schematic: signal line through the four components */}
         <div className="pd-dd-schema" aria-label={t.schemaAria}>
           <span className="pd-dd-schema-line" aria-hidden="true">
-            <m.span
-              className="pd-dd-schema-pulse"
-              animate={live && phase !== 'idle' ? { left: ['0%', '100%'] } : { left: '0%', opacity: reduceMotion && phase !== 'idle' ? 1 : undefined }}
-              transition={live && phase !== 'idle' ? { duration: 1.4, repeat: Infinity, ease: 'linear' } : { duration: instant ?? 0.3 }}
-            />
+            <span ref={signal} className="pd-dd-schema-pulse" />
           </span>
           {COMPONENTS.map((c) => (
             <div key={c} className={`pd-dd-node st-${comp[c][0]}`} title={t.comps[c].full}>
@@ -299,7 +238,6 @@ export default function DispenseDemo({ t }: { t: PandusCopy['demo'] }) {
 
       <PdStyles />
     </div>
-    </LazyMotion>
   );
 }
 
@@ -323,6 +261,7 @@ function PdStyles() {
   return (
     <style>{`
       .pd-dd {
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
         --water: #e0a24a; --water-deep: #a3601c; --warm: #ffcf8a; /* syrup */
         display: grid; grid-template-columns: 0.78fr 1.22fr; gap: clamp(22px, 3.4vw, 44px);
         align-items: stretch; margin: 1.5rem 0 0.6rem;
@@ -352,7 +291,10 @@ function PdStyles() {
         position: absolute; inset: 0; transform-origin: left center; border-radius: 999px;
         background: linear-gradient(90deg, color-mix(in srgb, var(--hp-sky) 75%, transparent), color-mix(in srgb, var(--hp-sky) 18%, transparent));
         box-shadow: 0 0 14px 2px color-mix(in srgb, var(--hp-sky) 55%, transparent);
+        animation: pdSweep 1.05s var(--ease) both, pdBeam 1.05s var(--ease) both;
       }
+      @keyframes pdSweep { from { transform: scaleX(0.2); } }
+      @keyframes pdBeam { 0%, 100% { opacity: 0; } 25%, 80% { opacity: 1; } }
 
       /* The whole machine: head unit above, cup below, on a shelf */
       .pd-dd-machine { position: relative; display: flex; flex-direction: column; align-items: center; z-index: 1; }
@@ -371,8 +313,9 @@ function PdStyles() {
       }
       .pd-dd-head-led {
         position: absolute; top: 13px; right: 18px; width: 8px; height: 8px; border-radius: 50%;
-        background: var(--warm); transition: opacity 0.4s ease, box-shadow 0.4s ease;
+        background: var(--warm); opacity: 0.16; box-shadow: 0 0 0 0 rgba(255,207,138,0); transition: opacity 0.4s var(--ease), box-shadow 0.4s var(--ease);
       }
+      .pd-dd.is-open .pd-dd-head-led { opacity: 1; box-shadow: 0 0 14px 3px rgba(255,207,138,0.7); }
       /* Control panel: the level buttons sit here; the self-closing door slides over them */
       .pd-dd-panel {
         position: relative; width: 86px; height: 30px; border-radius: 8px; overflow: hidden;
@@ -404,7 +347,11 @@ function PdStyles() {
         background: linear-gradient(180deg, #d7e0ea, #9aabbf);
         border: 1px solid rgba(255,255,255,0.4);
         box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 4px 12px -6px rgba(0,0,0,0.5);
+        transition: transform 0.55s var(--ease);
       }
+      .pd-dd.is-open .pd-dd-door { transform: translateY(-104%); }
+      .pd-dd-wake .pd-dd-door { transition-delay: 0.1s; }
+      .pd-dd-done .pd-dd-door { transition-delay: 0.15s; }
       .pd-dd-door::after {
         content: ''; position: absolute; left: 50%; bottom: 5px; width: 28px; height: 3px; margin-left: -14px;
         border-radius: 999px; background: rgba(0,0,0,0.18);
@@ -426,14 +373,18 @@ function PdStyles() {
         position: absolute; top: 0; width: 5px; height: 30px; transform-origin: top center; border-radius: 999px;
         background: linear-gradient(180deg, color-mix(in srgb, var(--water) 65%, transparent), var(--water));
         box-shadow: 0 0 10px 1px color-mix(in srgb, var(--water) 50%, transparent);
+        transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
       }
+      @starting-style { .pd-dd-stream { opacity: 0; transform: scaleY(0.3); } }
+      .pd-dd-stream[data-swap="out"] { opacity: 0; transform: scaleY(0.4); }
 
       .pd-dd-led-pool {
         position: absolute; left: 50%; bottom: 18%; width: 220px; height: 220px; margin-left: -110px; margin-bottom: -90px;
         border-radius: 50%; pointer-events: none;
         background: radial-gradient(circle, color-mix(in srgb, var(--warm) 55%, transparent), transparent 68%);
-        filter: blur(26px);
+        filter: blur(26px); opacity: 0; transform: scale(0.8); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
       }
+      .pd-dd.is-open .pd-dd-led-pool { opacity: 1; transform: none; }
 
       /* The cup */
       .pd-dd-cup {
@@ -458,7 +409,7 @@ function PdStyles() {
       .pd-dd-water {
         position: absolute; left: 0; right: 0; bottom: 0; min-height: 0;
         background: linear-gradient(180deg, color-mix(in srgb, var(--water) 78%, transparent), var(--water-deep));
-        overflow: hidden;
+        overflow: hidden; transition: height 0.5s var(--ease);
       }
       .pd-dd-wobble {
         position: absolute; left: -12%; right: -12%; top: -7px; height: 14px; transform-origin: 50% 100%;
@@ -512,7 +463,7 @@ function PdStyles() {
       /* phase rail */
       .pd-dd-rail { margin-bottom: 0.95rem; }
       .pd-dd-rail-track { position: relative; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-bottom: 11px; }
-      .pd-dd-rail-fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: linear-gradient(90deg, var(--hp-blue), var(--hp-sky)); }
+      .pd-dd-rail-fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: linear-gradient(90deg, var(--hp-blue), var(--hp-sky)); transition: width 0.5s var(--ease); }
       .pd-dd-rail-steps { display: flex; justify-content: space-between; gap: 4px; }
       .pd-dd-rail-step { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; min-width: 0; }
       .pd-dd-rail-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.18); transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease; }
@@ -529,6 +480,9 @@ function PdStyles() {
       .pd-dd-desc-wrap > * { grid-area: 1 / 1; }
       .pd-dd-desc { font-family: 'dmsans'; font-size: 0.92rem; line-height: 1.62; color: rgba(232,232,232,0.66); margin: 0; }
       .pd-dd-sizer { visibility: hidden; }
+      .pd-dd-desc[data-swap] { transition: opacity 0.32s var(--ease), transform 0.32s var(--ease); }
+      @starting-style { .pd-dd-desc[data-swap] { opacity: 0; transform: translateY(6px); } }
+      .pd-dd-desc[data-swap="out"] { opacity: 0; transform: translateY(-6px); }
       /* Fixed slot, so the button appearing never moves the schematic */
       .pd-dd-again-slot { min-height: 40px; margin-bottom: 0.4rem; }
       .pd-dd-again {
@@ -586,6 +540,7 @@ function PdStyles() {
       .pd-dd[data-live="off"] .pd-dd-node-dot { animation-play-state: paused; }
       @media (prefers-reduced-motion: reduce) {
         .pd-dd-node.st-active .pd-dd-node-dot { animation: none; }
+        .pd-dd-head-led, .pd-dd-door, .pd-dd-led-pool, .pd-dd-water, .pd-dd-rail-fill, .pd-dd-desc[data-swap] { transition: none !important; }
       }
     `}</style>
   );

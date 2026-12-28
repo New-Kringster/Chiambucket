@@ -28,8 +28,8 @@
 .pc-june .pc-copy h1 { font-size: clamp(72px, 8.8vw, 126px); }
 .pc-pantry .pc-copy h1 { font-size: clamp(46px, 5.3vw, 78px); }
 .pc-beadreader .pc-copy h1, .pc-ruler .pc-copy h1 { font-size: clamp(50px, 6.2vw, 88px); }
-.pc-beadreader .pc-copy h1 em { font: italic 400 1.09em/.9 var(--hs-serif), Georgia,serif; }
-.pc-copy p { margin: 24px 0 30px; color: #e1e1dc; font: 400 clamp(17px, 1.45vw, 21px)/1.55 var(--hs-sans),sans-serif; max-width: 45ch; text-wrap: pretty; }
+.pc-beadreader .pc-copy h1 em { font: italic 400 1.09em/.9 'newsreader title', var(--hs-serif), Georgia,serif; }
+.pc-copy p { margin: 24px 0 30px; color: #e1e1dc; font: 400 clamp(17px, 1.45vw, 21px)/1.55 var(--hs-sans),sans-serif; max-width: 28.84em; text-wrap: pretty; }
 .pc-actions, .pc-actions .art-links { flex-wrap: wrap; gap: 4px 18px; }
 .pc-actions .art-links { display: flex; margin: 0; }
 .pc-resource, .pc-jump {
@@ -67,7 +67,7 @@
 .pc-label-1 { top: 90%; right: 3%; max-width: 46%; text-align: right; }
 .pc-label-2 { top: 90%; left: 3%; max-width: 46%; }
 .pc-pages { position: relative; width: 100%; aspect-ratio: 1.08; }
-.pc-pages img { position: absolute; width: 47%; border-radius: 4% / 2.5%; box-shadow: 0 24px 44px -12px #10090699; }
+.pc-pages img { position: absolute; width: 47%; height: auto; border-radius: 4% / 2.5%; box-shadow: 0 24px 44px -12px #10090699; }
 .pc-pages img:first-child { left: 2%; top: 11%; transform: rotate(-9deg); }
 .pc-pages img:nth-child(2) { left: 26.5%; top: 6%; z-index: 1; }
 .pc-pages img:last-child { right: 0; top: 40%; width: 39%; z-index: 2; transform: rotate(7deg); }
@@ -80,6 +80,7 @@
   .pc-copy h1, .pc-june .pc-copy h1, .pc-beadreader .pc-copy h1, .pc-ruler .pc-copy h1 { font-size: clamp(42px, 13vw, 76px); }
   .pc-pantry .pc-copy h1 { font-size: clamp(36px, 10.2vw, 64px); }
   .pc-actions, .pc-actions .art-links { gap: 4px 11px; }
+  .pc-actions .art-links { margin-inline-end: -4px; } /* so the links wrap alike before and after the web font: Pantry's row fills a 390 px phone to the pixel */
   .pc-resource, .pc-jump { font-size: .82rem; }
   .pc-jump { padding-inline: 14px; gap: 10px; }
   .pc-credits { flex-wrap: wrap; gap: 12px; }

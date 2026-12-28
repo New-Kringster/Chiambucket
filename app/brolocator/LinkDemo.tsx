@@ -1,14 +1,12 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'framer-motion';
+import { usePresence, useReducedMotion } from '@/components/Swap';
 import type { BrolocatorCopy } from './_copy/en';
 
 type T = BrolocatorCopy['demoWidget'];
 
 type Radio = 'lora' | 'espnow';
 type Phase = 'idle' | 'sending' | 'arrived';
-
-const SPRING = [0.16, 1, 0.3, 1] as const;
 
 /* The radios' structure; their words (and the messages to send) come from the article's copy (`t`). */
 const GLYPH: Record<Radio, 'wave' | 'bolt'> = { lora: 'wave', espnow: 'bolt' };
@@ -142,9 +140,9 @@ export default function LinkDemo({ t }: { t: T }) {
 
   const path = radio === 'lora' ? LORA_PATH : ESPNOW_PATH;
   const linkActive = phase === 'sending' || (radio === 'espnow' && talking);
+  const drawn = usePresence(linkActive && radio === 'lora', reduceMotion ? 500 : 1500);
 
   return (
-    <LazyMotion features={domAnimation}>
     <div ref={rootRef} className={`bl-ld bl-ld-${radio}`} data-no-zoom>
       <div className="bl-ld-head">
         <div className="bl-ld-modes" role="tablist" aria-label={t.modesAria}>
@@ -188,34 +186,10 @@ export default function LinkDemo({ t }: { t: T }) {
         <div className="bl-ld-link" aria-hidden="true">
           <svg viewBox="0 0 520 150" className="bl-ld-link-svg" preserveAspectRatio="none">
             <path d={path} className="bl-ld-link-track" />
-            <AnimatePresence>
-              {linkActive && radio === 'lora' && (
-                <m.path
-                  key="lora-draw"
-                  d={path}
-                  className="bl-ld-link-draw"
-                  initial={{ pathLength: 0, opacity: 0.9 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: reduceMotion ? 0.5 : 1.5, ease: SPRING }}
-                />
-              )}
-            </AnimatePresence>
-            {linkActive && radio === 'espnow' && !reduceMotion && (
-              <>
-                <m.path d={path} className="bl-ld-link-draw fast" initial={{ opacity: 0.55 }} animate={{ opacity: [0.25, 0.85, 0.25] }} transition={{ duration: 0.6, repeat: Infinity, ease: 'easeInOut' }} />
-              </>
-            )}
+            {drawn && <path d={LORA_PATH} pathLength={1} className="bl-ld-link-draw slow" data-swap={drawn} />}
+            {linkActive && radio === 'espnow' && !reduceMotion && <path d={path} className="bl-ld-link-draw fast" />}
             {linkActive && radio === 'lora' && !reduceMotion && (
-              <m.circle
-                key={`packet-${textIdx}`}
-                r={5.5}
-                className="bl-ld-packet"
-                initial={{ offsetDistance: '0%', opacity: 0 }}
-                animate={{ offsetDistance: '100%', opacity: [0, 1, 1, 0] }}
-                transition={{ duration: 1.6, ease: SPRING, times: [0, 0.08, 0.86, 1] }}
-                style={{ offsetPath: `path('${path}')` } as React.CSSProperties}
-              />
+              <circle key={`packet-${textIdx}`} r={5.5} className="bl-ld-packet" style={{ offsetPath: `path('${path}')` }} />
             )}
           </svg>
           <span className={`bl-ld-link-label${linkActive ? ' is-on' : ''}`}>
@@ -392,8 +366,19 @@ export default function LinkDemo({ t }: { t: T }) {
         .bl-ld-link-svg { width: 100%; max-width: 280px; height: auto; overflow: visible; }
         .bl-ld-link-track { fill: none; stroke: rgba(255,255,255,0.1); stroke-width: 1.6; stroke-dasharray: 3 7; stroke-linecap: round; }
         .bl-ld-link-draw { fill: none; stroke: var(--acc); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--acc) 65%, transparent)); }
-        .bl-ld-link-draw.fast { stroke-width: 2.6; }
-        .bl-ld-packet { fill: var(--acc); filter: drop-shadow(0 0 7px color-mix(in srgb, var(--acc) 80%, transparent)); }
+        /* LoRa: the arc draws itself once and fades after the packet lands. ESP-NOW: a steady flicker.
+           They fade by stroke- and fill-opacity: animating opacity gives the arc its own layer, which Chrome draws over the friend's card */
+        .bl-ld-link-draw.slow { --d: 1.5s; stroke-dasharray: 1 1; animation: blDraw var(--d) cubic-bezier(0.16, 1, 0.3, 1) backwards; transition: stroke-opacity var(--d) cubic-bezier(0.16, 1, 0.3, 1); }
+        .bl-ld-link-draw.slow[data-swap="out"] { stroke-opacity: 0; }
+        @keyframes blDraw { from { stroke-dasharray: 0 1; stroke-opacity: 0.9; } }
+        .bl-ld-link-draw.fast { stroke-width: 2.6; stroke-opacity: 0.25; animation: blFlicker 0.6s ease-in-out infinite; }
+        @keyframes blFlicker { 50% { stroke-opacity: 0.85; } }
+        .bl-ld-packet {
+          fill: var(--acc); filter: drop-shadow(0 0 7px color-mix(in srgb, var(--acc) 80%, transparent));
+          animation: blPacket 1.6s cubic-bezier(0.16, 1, 0.3, 1) both, blPacketFade 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @keyframes blPacket { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+        @keyframes blPacketFade { 0%, 100% { fill-opacity: 0; } 8%, 86% { fill-opacity: 1; } }
         .bl-ld-link-label { font-family: 'inter'; font-size: 0.64rem; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(232,232,232,0.34); transition: color 0.35s ease; text-align: center; }
         .bl-ld-link-label.is-on { color: var(--acc); }
 
@@ -464,10 +449,10 @@ export default function LinkDemo({ t }: { t: T }) {
         }
         @media (prefers-reduced-motion: reduce) {
           .bl-ld-screen-cursor, .bl-ld-handset-led.is-blink { animation: none; }
+          .bl-ld-link-draw.slow { --d: 0.5s; }
         }
       `}</style>
     </div>
-    </LazyMotion>
   );
 }
 

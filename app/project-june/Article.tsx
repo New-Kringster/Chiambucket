@@ -1,5 +1,8 @@
 /* The Project June article, rendered in any language: the English page (page.tsx) and
    app/[lang]/project-june/page.tsx both render it. Its words come from ./_copy. */
+import ArtImg from '../../components/ArtImg';
+import Embed from '../../components/Embed';
+import { pic } from '@/lib/pic';
 import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import ProjectCover from '../../components/ProjectCover';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
@@ -53,19 +56,19 @@ export default async function ProjectJuneArticle({ lang }: { lang: Lang }) {
       <ProjectCover project="june" lang={lang} hero={c.hero}
         jump={{ href: '#Livestr', label: c.hero.action }}
         visual={
-          <img src="/images/home/june-night.webp" alt={c.hero.alt} fetchPriority="high" />
+          <img {...pic('/images/home/june-night.webp', '(max-width: 900px) 100vw, 77vw')} alt={c.hero.alt} fetchPriority="high" />
         }
         links={[
           { type: 'github', label: c.hero.links[0], url: REPO },
           { type: 'video', label: c.hero.links[1], url: 'https://youtu.be/MnkJsx-nwoE' },
         ]}
       >
-        <img src="/images/ps-pf-icon.webp" alt="Photoshop" />
-        <img src="/images/vscode-icon.webp" alt="VS Code" />
-        <img src="/images/onshape-icon.webp" alt="Onshape" />
-        <img src="/images/Kicad-icon.webp" alt="KiCAD" />
-        <img src="/images/esp-icon.webp" alt="ESP32" />
-        <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" />
+        <img src="/images/ps-pf-icon.webp" alt="Photoshop" width={30} height={30} loading="lazy" decoding="async" />
+        <img src="/images/vscode-icon.webp" alt="VS Code" width={30} height={30} loading="lazy" decoding="async" />
+        <img src="/images/onshape-icon.webp" alt="Onshape" width={30} height={30} loading="lazy" decoding="async" />
+        <img src="/images/Kicad-icon.webp" alt="KiCAD" width={30} height={30} loading="lazy" decoding="async" />
+        <img src="/images/esp-icon.webp" alt="ESP32" width={30} height={30} loading="lazy" decoding="async" />
+        <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" width={30} height={30} loading="lazy" decoding="async" />
       </ProjectCover>
 
       {/* ── Body ── */}
@@ -83,7 +86,7 @@ export default async function ProjectJuneArticle({ lang }: { lang: Lang }) {
           <section id="Demo" className="art-section" data-reveal>
             <h2>{c.demo.h}</h2>
             <div className="art-video">
-              <iframe src="https://www.youtube.com/embed/MnkJsx-nwoE?si=NvIvJadJ0R4rWWwO" title={c.demo.video} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+              <Embed src="https://www.youtube.com/embed/MnkJsx-nwoE?si=NvIvJadJ0R4rWWwO" poster="/images/posters/yt-june.webp" title={c.demo.video} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
             </div>
           </section>
 
@@ -91,7 +94,7 @@ export default async function ProjectJuneArticle({ lang }: { lang: Lang }) {
             <h2>{c.overview.h}</h2>
             <p>{c.overview.p}</p>
             <figure className="art-fig">
-              <img src="/images/ProjJune1.webp" width="4608" height="3072" alt={c.overview.alt} loading="lazy" />
+              <ArtImg src="/images/ProjJune1.webp" w={4608} h={3072} alt={c.overview.alt} />
               <figcaption>{c.overview.caption}</figcaption>
             </figure>
           </section>
@@ -99,7 +102,7 @@ export default async function ProjectJuneArticle({ lang }: { lang: Lang }) {
           <section id="OnboardSys" className="art-section" data-reveal>
             <h2>{c.onboard.h}</h2>
             <p>{c.onboard.p}</p>
-            <img src="/images/ProjJune2.webp" width="3520" height="6960" alt={c.onboard.alt} loading="lazy" />
+            <ArtImg late src="/images/ProjJune2.webp" w={3520} h={6960} alt={c.onboard.alt} />
           </section>
 
           {SENSORS.map(({ id, img, vid }) => {
@@ -108,7 +111,7 @@ export default async function ProjectJuneArticle({ lang }: { lang: Lang }) {
               <section key={id} id={id} className="art-section" data-reveal>
                 <h2>{w.h}</h2>
                 <p>{w.p}</p>
-                <img src={`/images/ProjJune${img}.webp`} width="3520" height="1012" alt={w.alt} loading="lazy" />
+                <ArtImg src={`/images/ProjJune${img}.webp`} w={3520} h={1012} alt={w.alt} />
                 {vid !== undefined && <LazyVideo {...clip(vid)} className="pj-sensor-clip" />}
               </section>
             );
@@ -117,7 +120,7 @@ export default async function ProjectJuneArticle({ lang }: { lang: Lang }) {
           <section id="TechArch" className="art-section" data-reveal>
             <h2>{c.arch.h}</h2>
             <p>{c.arch.p}</p>
-            <img src="/images/ProjJuneArchi.webp" width="3840" height="2160" alt={c.arch.alt} loading="lazy" />
+            <ArtImg src="/images/ProjJuneArchi.webp" w={3840} h={2160} alt={c.arch.alt} />
           </section>
 
           <section id="Livestr" className="art-section" data-reveal>
@@ -125,36 +128,36 @@ export default async function ProjectJuneArticle({ lang }: { lang: Lang }) {
             <p>{c.video.p1}</p>
             <p>{c.video.p2}</p>
             <CommandLink t={c.console} />
-            <img src="/images/ProjJune13.webp" alt={c.video.systemAlt} loading="lazy" />
-            <img src="/images/ProjJune16.webp" alt={c.video.routingAlt} loading="lazy" />
+            <ArtImg src="/images/ProjJune13.webp" w={3520} h={4948} alt={c.video.systemAlt} />
+            <ArtImg src="/images/ProjJune16.webp" w={3520} h={1736} alt={c.video.routingAlt} />
           </section>
 
           <section id="ctrlntelm" className="art-section" data-reveal>
             <h2>{c.control.h}</h2>
             <p>{c.control.p1}</p>
-            <img src="/images/ProjJune14.webp" alt={c.control.alt1} loading="lazy" />
+            <ArtImg src="/images/ProjJune14.webp" w={3520} h={2160} alt={c.control.alt1} />
             <h3>{c.control.packetsH}</h3>
             <p>{c.control.p2}</p>
-            <img src="/images/ProjJune15.webp" alt={c.control.alt2} loading="lazy" />
+            <ArtImg src="/images/ProjJune15.webp" w={3520} h={632} alt={c.control.alt2} />
           </section>
 
           <section id="Software" className="art-section" data-reveal>
             <h2>{c.software.h}</h2>
             <p>{c.software.p}</p>
-            <img src="/images/ProjJune17.webp" alt={c.software.alts[0]} loading="lazy" />
-            <img src="/images/ProjJune18.webp" alt={c.software.alts[1]} loading="lazy" />
+            <ArtImg src="/images/ProjJune17.webp" w={3520} h={1580} alt={c.software.alts[0]} />
+            <ArtImg src="/images/ProjJune18.webp" w={3520} h={1752} alt={c.software.alts[1]} />
           </section>
 
           <section id="softD" className="art-section" data-reveal>
             <h2>{c.design.h}</h2>
             <p>{c.design.p}</p>
             <div className="art-embed">
-              <iframe src="https://embed.figma.com/design/mcnJbSAA9XGrY8XuUzH60Y/Project-June?node-id=0-1&embed-host=share" title={c.design.embed} loading="lazy" allowFullScreen></iframe>
+              <Embed src="https://embed.figma.com/design/mcnJbSAA9XGrY8XuUzH60Y/Project-June?node-id=0-1&embed-host=share" title={c.design.embed} loading="lazy" allowFullScreen />
             </div>
             <h3>{c.design.splineH}</h3>
             <p>{c.design.splineP}</p>
             <figure className="art-fig">
-              <img src="/images/ProjJune19.webp" alt={c.design.modelAlt} loading="lazy" />
+              <ArtImg src="/images/ProjJune19.webp" w={3607} h={2098} alt={c.design.modelAlt} />
               <figcaption>{c.design.modelCaption}</figcaption>
             </figure>
             <figure className="art-fig">
@@ -178,7 +181,7 @@ export default async function ProjectJuneArticle({ lang }: { lang: Lang }) {
 
         </div>
       </div>
-      <ArticleRecommendations exclude="proj-june" />
+      <ArticleRecommendations exclude="proj-june" lang={lang} />
     </main>
   );
 }

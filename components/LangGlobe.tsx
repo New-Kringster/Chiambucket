@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { LANGS, LANG_COOKIE, NATIVE_NAME, HTML_LANG, localize, type Lang } from '../lib/i18n';
 import { SHELL } from '../lib/shell';
+import { slowNet } from '../lib/net';
 
 /*
   Choosing the site's language. Picking one remembers it (the `lang` cookie,
@@ -23,7 +24,9 @@ function useChooseLang(base: string) {
   return (l: Lang) => {
     document.cookie = `${LANG_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
     const target = localize(base, l);
-    if (target !== window.location.pathname) router.push(target + window.location.hash);
+    if (target === window.location.pathname) return;
+    if (slowNet()) window.location.assign(target + window.location.hash); // see PageTransition
+    else router.push(target + window.location.hash);
   };
 }
 

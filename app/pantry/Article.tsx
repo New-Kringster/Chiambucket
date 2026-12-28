@@ -1,5 +1,6 @@
 /* The Pantry Expiry Tracker article, rendered in any language: the English page (page.tsx) and
    app/[lang]/pantry/page.tsx both render it. Its words come from ./_copy. */
+import ArtImg from '../../components/ArtImg';
 import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import ProjectCover, { HardwarePlate } from '../../components/ProjectCover';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
@@ -65,11 +66,11 @@ export default async function PantryArticle({ lang }: { lang: Lang }) {
           { type: 'download', label: c.hero.links[2], url: REPO + '/releases/latest' },
         ]}
       >
-        <img src="/images/esp-icon.webp" alt="ESP32-S3" />
-        <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" />
-        <img src="/images/python-icon.webp" alt="Python" />
-        <img src="/images/docker-icon.webp" alt="Docker" />
-        <img src="/images/mosquitto-icon.svg" alt="Mosquitto MQTT" />
+        <img src="/images/esp-icon.webp" alt="ESP32-S3" width={30} height={30} loading="lazy" decoding="async" />
+        <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" width={30} height={30} loading="lazy" decoding="async" />
+        <img src="/images/python-icon.webp" alt="Python" width={30} height={30} loading="lazy" decoding="async" />
+        <img src="/images/docker-icon.webp" alt="Docker" width={30} height={30} loading="lazy" decoding="async" />
+        <img src="/images/mosquitto-icon.svg" alt="Mosquitto MQTT" width={30} height={30} loading="lazy" decoding="async" />
       </ProjectCover>
 
       <div className="art-body hp-section">
@@ -136,7 +137,7 @@ export default async function PantryArticle({ lang }: { lang: Lang }) {
             <h3>{c.web.h}</h3>
             <p>{c.web.p}</p>
             <figure className="art-fig">
-              <img src={I + 'web-list.webp'} alt={c.web.alt} loading="lazy" />
+              <ArtImg src={I + 'web-list.webp'} w={1640} h={1310} alt={c.web.alt} />
               <figcaption>{c.web.caption}</figcaption>
             </figure>
           </section>
@@ -145,7 +146,7 @@ export default async function PantryArticle({ lang }: { lang: Lang }) {
             <h3>{c.ha.h}</h3>
             <p>{c.ha.p}</p>
             <figure className="art-fig">
-              <img src={I + 'ha-devices.webp'} alt={c.ha.alt} loading="lazy" />
+              <ArtImg src={I + 'ha-devices.webp'} w={1274} h={340} alt={c.ha.alt} />
               <figcaption>{c.ha.caption}</figcaption>
             </figure>
           </section>
@@ -154,11 +155,11 @@ export default async function PantryArticle({ lang }: { lang: Lang }) {
             <h2>{c.how.h}</h2>
             <p>{c.how.p}</p>
             <figure className="art-fig">
-              <img src={I + 'diagram-system-overview.webp'} alt={c.how.overviewAlt} loading="lazy" />
+              <ArtImg src={I + 'diagram-system-overview.webp'} w={1800} h={948} alt={c.how.overviewAlt} />
               <figcaption>{c.how.overviewCaption}</figcaption>
             </figure>
             <figure className="art-fig">
-              <img src={I + 'diagram-scan-flow.webp'} alt={c.how.flowAlt} loading="lazy" />
+              <ArtImg src={I + 'diagram-scan-flow.webp'} w={1600} h={1261} alt={c.how.flowAlt} />
               <figcaption>{c.how.flowCaption}</figcaption>
             </figure>
           </section>
@@ -172,7 +173,7 @@ export default async function PantryArticle({ lang }: { lang: Lang }) {
                 ))}
               </ul>
               <figure className="pt-fridge">
-                <img src={I + 'fridge.webp'} alt={c.hardware.fridgeAlt} loading="lazy" />
+                <ArtImg fit={false} sizes="(max-width: 900px) 200px, 340px" src={I + 'fridge.webp'} w={1400} h={1867} alt={c.hardware.fridgeAlt} />
                 <figcaption>{c.hardware.fridgeCaption}</figcaption>
               </figure>
             </div>
@@ -185,7 +186,7 @@ export default async function PantryArticle({ lang }: { lang: Lang }) {
             <ol className="pt-steps">
               <li>
                 <p>{s.steps[0]}</p>
-                <figure className="art-fig"><img src={I + 'diagram-hardware-setup.webp'} alt={s.hardwareAlt} loading="lazy" /></figure>
+                <figure className="art-fig"><ArtImg src={I + 'diagram-hardware-setup.webp'} w={1800} h={982} alt={s.hardwareAlt} /></figure>
               </li>
               <li>
                 <p>{s.steps[1]}</p>
@@ -194,11 +195,11 @@ export default async function PantryArticle({ lang }: { lang: Lang }) {
               <li><p>{s.steps[2]}</p></li>
               <li>
                 <p>{s.steps[3]}</p>
-                <figure className="art-fig"><img src={I + 'diagram-first-boot.webp'} alt={s.bootAlt} loading="lazy" /></figure>
+                <figure className="art-fig"><ArtImg src={I + 'diagram-first-boot.webp'} w={1800} h={862} alt={s.bootAlt} /></figure>
               </li>
               <li>
                 <p>{s.steps[4]}</p>
-                <figure className="pt-code"><img src={I + 'serial-mode-code.webp'} alt={s.codeAlt} loading="lazy" /></figure>
+                <figure className="pt-code"><ArtImg fit={false} sizes="(max-width: 900px) 160px, 240px" src={I + 'serial-mode-code.webp'} w={533} h={420} alt={s.codeAlt} /></figure>
               </li>
               <li><p>{s.steps[5]}</p></li>
               <li><p>{s.steps[6]}</p></li>
@@ -208,7 +209,7 @@ export default async function PantryArticle({ lang }: { lang: Lang }) {
           </section>
         </div>
       </div>
-      <ArticleRecommendations exclude="proj-pantry" />
+      <ArticleRecommendations exclude="proj-pantry" lang={lang} />
     </main>
   );
 }
