@@ -10,22 +10,25 @@ const checks = {
     await video.scrollIntoViewIfNeeded();
     await video.evaluate(v => { v.currentTime = 3; });
     await page.waitForFunction(() => document.querySelector('.pj-frame video').readyState >= 2);
+    // phones play the phone copies of a clip (.m.mp4 or .m.av1.mp4)
+    const plays = name => page.waitForFunction(n => {
+      const v = document.querySelector('.pj-frame video');
+      return new RegExp(n + '(\\.m(\\.av1)?)?\\.mp4$').test(v.currentSrc) && v.readyState >= 2;
+    }, name);
     const angle = page.locator('.pj-angles button');
     await angle.first().click();
-    await page.waitForFunction(() => {
-      const v = document.querySelector('.pj-frame video');
-      return v.currentSrc.endsWith('rover-left-day.mp4') && v.readyState >= 2;
-    });
+    await plays('rover-left-day');
     assert.equal(await video.evaluate(v => v.paused), true);
     assert.ok(Math.abs(await video.evaluate(v => v.currentTime) - 3) < .1);
     await video.evaluate(v => v.play());
     await angle.last().click();
+    await plays('rover-right-day');
     await page.waitForFunction(() => {
       const v = document.querySelector('.pj-frame video');
-      return v.currentSrc.endsWith('rover-right-day.mp4') && v.currentTime >= 3 && !v.paused;
+      return v.currentTime >= 3 && !v.paused;
     });
     await page.locator('.pj-run button').last().click();
-    await page.waitForFunction(() => document.querySelector('.pj-frame video').currentSrc.endsWith('rover-right-night.mp4'));
+    await plays('rover-right-night');
     await page.locator('.pj-cl summary').first().click();
     assert.equal(await page.locator('.pj-cl dd').first().innerText(), '3 km/h');
     await page.locator('.pj-cl summary').last().click();
@@ -94,10 +97,6 @@ test('project articles', async t => {
         await page.evaluate(() => document.fonts.ready);
         const jump = page.locator('.project-cover .pc-jump');
         assert.equal(await jump.getAttribute('href'), hash);
-        const images = page.locator('.pc-visual img');
-        assert.ok(await images.count() > 0);
-        await images.evaluateAll(images => Promise.all(images.map(image => image.decode())));
-        assert.ok(await page.locator('.project-cover h1').evaluate(el => el.scrollWidth <= el.clientWidth));
         // Check the original deep link, then follow the same link from the cover.
         const headingInView = hash => {
           const top = document.querySelector(hash + ' h2').getBoundingClientRect().top;
@@ -105,6 +104,11 @@ test('project articles', async t => {
         };
         await page.waitForFunction(headingInView, hash);
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        // the cover's pictures wait until it is on screen when a link lands further down
+        const images = page.locator('.pc-visual img');
+        assert.ok(await images.count() > 0);
+        await images.evaluateAll(images => Promise.all(images.map(image => image.decode())));
+        assert.ok(await page.locator('.project-cover h1').evaluate(el => el.scrollWidth <= el.clientWidth));
         await jump.click();
         await page.waitForFunction(headingInView, hash);
         await check(page);

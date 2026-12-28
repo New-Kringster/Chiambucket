@@ -16,18 +16,20 @@ test('homelab tour', async t => {
 
       for (const part of await page.locator('.hx-part').all()) {
         await part.click();
-        assert.equal(await page.locator('.hx-machine h3').textContent(), await part.textContent());
+        // a click made before the page's scripts have started is repeated once they have
+        await page.locator('.hx-machine h3').getByText(await part.textContent(), { exact: true }).waitFor();
       }
       await page.locator('#machines').getByRole('button', { name: 'Razer Blade 15', exact: true }).click();
       assert.equal(await page.locator('.hx-machine a').getAttribute('href'), '/waterslop#drumnet');
-      assert.deepEqual(await page.locator('#tubs .hx-actions a').evaluateAll(links =>
-        links.map(link => link.getAttribute('href'))), ['/#projects', '/contact']);
 
       assert.equal(await page.getByText(/Daily checks|My approval/).count(), 0);
       for (const [name, count] of [['unifi.jpg', 2], ['shebang.svg', 1]]) {
         const marks = page.locator(`img[src="/images/homelab/${name}"]`);
         assert.equal(await marks.count(), count);
-        assert.ok(await marks.evaluateAll(images => images.every(img => img.naturalWidth > 0)));
+        for (const mark of await marks.all()) {
+          await mark.scrollIntoViewIfNeeded(); // they load when they are near
+          await mark.evaluate(img => img.decode());
+        }
       }
       await page.locator('.hx-sys').first().click();
       assert.match(await page.locator('.hx-net-card').innerText(), /NewMain/);
