@@ -1,6 +1,7 @@
-// Makes the phone-sized AVIF copies lib/pic.ts points at: public/images/a/b.webp -> public/r/images/a/b.{480,828,1280}.avif
-// Only new or changed pictures are encoded. `--check` (run by prebuild) fails when a picture used through pic() has no copies.
-//   node scripts/gen-pics.mjs [--check] [path prefix, e.g. public/images/pip]
+// Makes the phone-sized AVIF copies lib/pic.ts points at, for every picture in public/images and every still in
+// public/videos: public/images/a/b.webp -> public/r/images/a/b.{480,828,1280}.avif
+//   node scripts/gen-pics.mjs [path prefix, e.g. public/images/pip]   encodes new and changed pictures (npm run pics)
+//   node scripts/gen-pics.mjs --missing                               only pictures with no copies yet (prebuild)
 import { readdirSync, statSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { cpus } from 'node:os';
@@ -10,29 +11,26 @@ const args = process.argv.slice(2);
 const walk = (d, ok) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (e.name === 'node_modules' ? [] : walk(join(d, e.name), ok)) : ok.test(e.name) ? [join(d, e.name)] : []));
 const out = (f, w) => f.replace(/^public\//, 'public/r/').replace(/\.(webp|png|jpe?g)$/i, `.${w}.avif`);
 
-if (args.includes('--check')) {
-  const missing = new Set();
-  for (const f of ['app', 'components', 'lib'].flatMap((d) => walk(d, /\.tsx?$/)))
-    if (f !== 'lib/pic.ts') for (const m of readFileSync(f, 'utf8').matchAll(/\bpic(?:Url)?\(\s*['"](\/[^'"]+)['"]/g))
-      if (!existsSync(out('public' + m[1], W[0]))) missing.add(`${m[1]} (${f})`);
-  if (missing.size) { console.error('Pictures without phone-sized copies, run `npm run pics`:\n  ' + [...missing].join('\n  ')); process.exit(1); }
-  process.exit(0);
-}
+const root = args.find((a) => !a.startsWith('--'));
+const files = (root ? [root] : ['public/images', 'public/videos']).flatMap((r) => (statSync(r).isDirectory() ? walk(r, /\.(webp|png|jpe?g)$/i) : [r]));
+// a fresh checkout gives every file the same date, so a build only asks whether the copies exist
+const upToDate = (f, w) => existsSync(out(f, w)) && (args.includes('--missing') || statSync(out(f, w)).mtimeMs >= statSync(f).mtimeMs);
+const todo = files.filter((f) => !W.every((w) => upToDate(f, w)));
+if (!todo.length) process.exit(0);
+if (args.includes('--missing')) console.log(`${todo.length} pictures have no phone-sized copies; encoding them now. Run \`npm run pics\` and commit public/r to keep builds fast.`);
 
 const { default: sharp } = await import('sharp');
 sharp.concurrency(2);
-const root = args.find((a) => !a.startsWith('--')) ?? 'public/images';
-const files = (statSync(root).isDirectory() ? walk(root, /\.(webp|png|jpe?g)$/i) : [root]);
 let made = 0, i = 0;
 await Promise.all(Array.from({ length: Math.max(2, Math.min(8, cpus().length >> 1)) }, async () => {
-  while (i < files.length) {
-    const f = files[i++];
-    if (W.every((w) => existsSync(out(f, w)) && statSync(out(f, w)).mtimeMs >= statSync(f).mtimeMs)) continue;
+  while (i < todo.length) {
+    const f = todo[i++];
     mkdirSync(dirname(out(f, W[0])), { recursive: true });
     try {
-      for (const w of W) await sharp(f, { animated: false }).rotate().resize({ width: w, withoutEnlargement: true }).avif({ quality: w === 1280 ? 52 : 50, effort: 5, chromaSubsampling: '4:2:0' }).toFile(out(f, w));
+      const fine = (await sharp(f).metadata()).width < 360; // icons and thumbnails are drawn at about their own size, so they show every loss
+      for (const w of W) await sharp(f, { animated: false }).rotate().resize({ width: w, withoutEnlargement: true }).avif({ quality: fine ? 64 : w === 1280 ? 52 : 50, effort: 5, chromaSubsampling: '4:2:0' }).toFile(out(f, w));
       made++;
     } catch (e) { console.warn('skipped', f, e.message); }
   }
 }));
-console.log(`${made} of ${files.length} pictures encoded`);
+console.log(`${made} of ${todo.length} pictures encoded`);
