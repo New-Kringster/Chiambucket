@@ -9,8 +9,9 @@
   - Touch screens: it plays once whenever the picture reaches the middle of the
     screen, then fades back to the picture.
   - The play button plays it once from the start, and stops it while it plays.
-  - Nothing is fetched until it first plays. With reduced motion or Save-Data it
-    never starts by itself, but the button still plays it.
+  - Nothing is fetched until it first plays, and phones get a lighter copy
+    (components/clips.ts). With reduced motion or on a poor connection it never
+    starts by itself, but the button still plays it.
 
   Each shot has one point (components/reels/<lang>.ts) shown in a caption at
   the bottom left, with one progress bar per shot along the top. The clip is
@@ -21,6 +22,8 @@ import { fill } from '@/lib/fill';
 import { useLang } from '@/lib/useLang';
 import type { Lang } from '@/lib/i18n';
 import { autoplayBlocked, noteRefused } from '@/lib/autoplay';
+import { slowNet } from '@/lib/net';
+import { clipSources } from './clips';
 import type { ReelCopy } from './reels/en';
 
 /** Every project with a clip: /videos/reels/<name>.webm and .mp4, built 800 × 450, 2.4 s a shot. */
@@ -75,8 +78,7 @@ export default function ProjectReel({ id, title }: { id: string; title: string }
     if (!src) return;
     const el = root.current!, video = vid.current!;
     const host = el.closest<HTMLElement>('[data-reel-host]') ?? el.parentElement!;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    const auto = !matchMedia('(prefers-reduced-motion: reduce)').matches && !saveData;
+    const auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     let raf = 0, last = -1;
     const c = ctl.current = { mode: null as Mode | null, play: (_: Mode) => {}, stop: () => {} };
     const tick = () => {
@@ -95,9 +97,9 @@ export default function ProjectReel({ id, title }: { id: string; title: string }
     const attach = () => {
       clearTimeout(drop);
       if (video.firstChild) return;
-      for (const [ext, type] of [['mp4', 'video/mp4'], ['webm', 'video/webm']]) {
+      for (const f of clipSources(src, ['mp4', 'webm'])) {
         const s = document.createElement('source');
-        s.src = `${src}.${ext}`; s.type = type;
+        s.src = f.src; s.type = f.type;
         video.appendChild(s);
       }
       video.load();
@@ -128,7 +130,7 @@ export default function ProjectReel({ id, title }: { id: string; title: string }
     const out: (() => void)[] = [() => video.removeEventListener('ended', ended)];
 
     if (auto && hover) {
-      const enter = () => { if (!c.mode) c.play('hover'); };
+      const enter = () => { if (!c.mode && !slowNet()) c.play('hover'); };
       const leave = () => { if (c.mode === 'hover') c.stop(); };
       host.addEventListener('pointerenter', enter); host.addEventListener('pointerleave', leave);
       out.push(() => { host.removeEventListener('pointerenter', enter); host.removeEventListener('pointerleave', leave); });
@@ -142,7 +144,7 @@ export default function ProjectReel({ id, title }: { id: string; title: string }
       // fires as the picture moves through the band; it plays once the picture's own middle is inside it
       const mid = new IntersectionObserver(([e]) => {
         const r = e.boundingClientRect, band = e.rootBounds, y = (r.top + r.bottom) / 2;
-        if (e.isIntersecting && band && y >= band.top && y <= band.bottom && armed && !c.mode && !autoplayBlocked()) { armed = false; c.play('once'); }
+        if (e.isIntersecting && band && y >= band.top && y <= band.bottom && armed && !c.mode && !autoplayBlocked() && !slowNet()) { armed = false; c.play('once'); }
       }, { rootMargin: '-40% 0px -40% 0px', threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
       const gone = new IntersectionObserver(([e]) => {
         if (!e.isIntersecting) { armed = true; if (c.mode) c.stop(); }

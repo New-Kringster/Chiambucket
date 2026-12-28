@@ -8,18 +8,20 @@
 
   The page posts {drumnetTry: 'height', h} whenever its height changes, so the
   frame follows it; until then the CSS holds a typical height. The frame gets
-  its address only after the listener is attached, so the first message isn't
-  lost.
+  its address only when it is about half a screen away (its models are heavy),
+  and after the listener is attached, so the first message isn't lost.
 */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNear } from '@/lib/useNear';
 
 const ORIGIN = 'https://cdn.chiambucket.com';
 
 export default function DrumNetTry({ title }: { title: string }) {
-  const frame = useRef<HTMLIFrameElement>(null);
+  const [frame, near] = useNear<HTMLIFrameElement>('50% 0px');
   const [h, setH] = useState<number | null>(null);
   const [src, setSrc] = useState<string>();
   useEffect(() => {
+    if (!near) return;
     const on = (e: MessageEvent) => {
       if (e.origin !== ORIGIN || e.source !== frame.current?.contentWindow) return;
       const d = e.data as { drumnetTry?: string; h?: number } | null;
@@ -28,7 +30,7 @@ export default function DrumNetTry({ title }: { title: string }) {
     addEventListener('message', on);
     setSrc(`${ORIGIN}/drumnet/`);
     return () => removeEventListener('message', on);
-  }, []);
+  }, [near, frame]);
   return (
     <iframe
       ref={frame}

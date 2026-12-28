@@ -1,5 +1,8 @@
 /* The ELEC-F article, rendered in any language: the English page (page.tsx) and
    app/[lang]/elecf/page.tsx both render it. Its words come from ./_copy. */
+import ArtImg from '../../components/ArtImg';
+import ArtCover from '../../components/ArtCover';
+import Embed from '../../components/Embed';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
 import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import ArticleLinks from '../../components/ArticleLinks';
@@ -14,7 +17,7 @@ const REPO = 'https://github.com/New-Kringster/ELEC-F-Safe-Fridge-Concept';
 const BackArrow = () => (
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
-const Fwd = () => <img src="/images/fwd-arrow.svg" alt="" />;
+const Fwd = () => <img src="/images/fwd-arrow.svg" alt="" loading="lazy" />;
 
 /* the chapter rail, by section id */
 const RAIL = ['Demo', 'Problem', 'Objective', 'HowItWorks', 'Hardware', 'Logic', 'Build', 'Team'] as const;
@@ -30,10 +33,10 @@ const COMPONENTS = [
 
 /* the team rows; `me` is Braven's own row, labelled from the copy */
 const TEAM = [
-  { avatar: 'sadiq-profile', name: 'Md Sadiq', lead: true, href: 'https://www.mdsadiq.cc' },
-  { avatar: 'tyr-profile', name: 'Tan Yong Rui', href: 'https://tanyongrui11.framer.website/project/www-pentaclay-com' },
-  { avatar: 'braven-profile', me: true, href: '/' },
-  { avatar: 'abel-profile', name: 'Abel Goh', href: 'https://frequent-location-124634.framer.app' },
+  { avatar: 'sadiq-profile', photo: 'sadiq', name: 'Md Sadiq', lead: true, href: 'https://www.mdsadiq.cc' },
+  { avatar: 'tyr-profile', photo: 'tyr', name: 'Tan Yong Rui', href: 'https://tanyongrui11.framer.website/project/www-pentaclay-com' },
+  { avatar: 'braven-profile', photo: 'nk', me: true, href: '/' },
+  { avatar: 'abel-profile', photo: 'abel', name: 'Abel Goh', href: 'https://frequent-location-124634.framer.app' },
 ];
 
 export default async function ElecfArticle({ lang }: { lang: Lang }) {
@@ -57,7 +60,7 @@ export default async function ElecfArticle({ lang }: { lang: Lang }) {
 
       {/* ── Feature hero ── */}
       <header className="art-hero">
-        <div className="art-hero-bg"><img src="/images/covers/elecf.webp" alt={c.hero.alt} /></div>
+        <ArtCover phone="40vw" src="/images/covers/elecf.webp" alt={c.hero.alt} />
         <div className="art-hero-scrim"></div>
         <div className="art-hero-inner hp-section">
           <a className="art-back" href={localize('/#projects', lang)}><BackArrow /> {c.hero.back}</a>
@@ -71,11 +74,11 @@ export default async function ElecfArticle({ lang }: { lang: Lang }) {
           <div className="art-toolrow">
             <span className="hp-key">{c.hero.builtWith}</span>
             <div className="icon-stack">
-              <img src="/images/esp-icon.webp" alt="M5Stack" />
-              <img src="/images/figma-icon.webp" alt="Figma" />
-              <img src="/images/ps-pf-icon.webp" alt="Photoshop" />
-              <img src="/images/resolve-icon.webp" alt="DaVinci Resolve" />
-              <img src="/images/powerpoint-icon.webp" alt="PowerPoint" />
+              <img src="/images/esp-icon.webp" alt="M5Stack" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/figma-icon.webp" alt="Figma" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/ps-pf-icon.webp" alt="Photoshop" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/resolve-icon.webp" alt="DaVinci Resolve" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/powerpoint-icon.webp" alt="PowerPoint" width={30} height={30} loading="lazy" decoding="async" />
             </div>
           </div>
           <ArticleLinks
@@ -104,14 +107,15 @@ export default async function ElecfArticle({ lang }: { lang: Lang }) {
           <section id="Demo" className="art-section" data-reveal>
             <h2>{c.demo.h}</h2>
             <div className="art-video">
-              <iframe
+              <Embed
                 src="https://www.youtube.com/embed/8De2ahk-GPo"
+                poster="/images/posters/yt-elecf.webp"
                 title={c.demo.video}
                 loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
-              ></iframe>
+               />
             </div>
           </section>
 
@@ -157,7 +161,7 @@ export default async function ElecfArticle({ lang }: { lang: Lang }) {
             <h2>{c.hardware.h}</h2>
             <p>{c.hardware.p}</p>
             <figure className="art-fig">
-              <img src="/images/elecf-controller-sensors.png" alt={c.hardware.figAlt} loading="lazy" />
+              <ArtImg src="/images/elecf-controller-sensors.png" w={729} h={1026} alt={c.hardware.figAlt} />
               <figcaption>{c.hardware.figCaption}</figcaption>
             </figure>
 
@@ -176,7 +180,7 @@ export default async function ElecfArticle({ lang }: { lang: Lang }) {
             </div>
 
             <figure className="art-fig">
-              <img src="/images/elecf-wiring.png" alt={c.hardware.wiringAlt} loading="lazy" />
+              <ArtImg src="/images/elecf-wiring.png" w={971} h={342} alt={c.hardware.wiringAlt} />
               <figcaption>{c.hardware.wiringCaption}</figcaption>
             </figure>
           </section>
@@ -185,9 +189,9 @@ export default async function ElecfArticle({ lang }: { lang: Lang }) {
           <section id="Logic" className="art-section" data-reveal>
             <h2>{c.logic.h}</h2>
             <p>{c.logic.p}</p>
-            <img className="art-diagram" src="/images/elecf-main.avif" alt={c.logic.flowAlt} loading="lazy" />
+            <ArtImg className="art-diagram" src="/images/elecf-main.avif" w={606} h={941} alt={c.logic.flowAlt} />
             <figure className="art-fig">
-              <img className="art-diagram" src="/images/elecf-blockdiagram.avif" alt={c.logic.blockAlt} loading="lazy" />
+              <ArtImg className="art-diagram" src="/images/elecf-blockdiagram.avif" w={702} h={311} alt={c.logic.blockAlt} />
               <figcaption>{c.logic.blockCaption}</figcaption>
             </figure>
           </section>
@@ -197,11 +201,11 @@ export default async function ElecfArticle({ lang }: { lang: Lang }) {
             <h2>{c.build.h}</h2>
             <p>{c.build.p}</p>
             <div className="art-grid">
-              <img src="/images/elecf-prototype2.avif" alt={c.build.alts[0]} loading="lazy" />
-              <img src="/images/elecf-prototype3.avif" alt={c.build.alts[1]} loading="lazy" />
+              <ArtImg fit={false} sizes="(max-width: 560px) 100vw, (max-width: 900px) 48vw, 440px" src="/images/elecf-prototype2.avif" w={1280} h={960} alt={c.build.alts[0]} />
+              <ArtImg fit={false} sizes="(max-width: 560px) 100vw, (max-width: 900px) 48vw, 440px" src="/images/elecf-prototype3.avif" w={1280} h={960} alt={c.build.alts[1]} />
             </div>
             <figure className="art-fig">
-              <img src="/images/elecf-poster.avif" alt={c.build.posterAlt} loading="lazy" />
+              <ArtImg src="/images/elecf-poster.avif" w={1280} h={902} alt={c.build.posterAlt} />
               <figcaption>{c.build.posterCaption}</figcaption>
             </figure>
             <div className="art-repo">
@@ -220,7 +224,7 @@ export default async function ElecfArticle({ lang }: { lang: Lang }) {
               {TEAM.map((p) => (
                 <div key={p.avatar} className="art-team-row">
                   <div className="art-team-id">
-                    <div className={`art-team-avatar ${p.avatar}`}></div>
+                    <div className={`art-team-avatar ${p.avatar}`} style={{ backgroundImage: `url(/images/team/${p.photo}.webp)` }}></div>
                     <div><b>{p.me ? c.team.me : p.name}</b><span>{p.lead ? c.team.lead : c.team.member}</span></div>
                   </div>
                   <a className="art-team-link" href={p.me ? localize(p.href, lang) : p.href} target="_blank" rel="noopener">{c.team.profile} <Fwd /></a>
@@ -232,7 +236,7 @@ export default async function ElecfArticle({ lang }: { lang: Lang }) {
 
         </div>
       </div>
-      <ArticleRecommendations exclude="proj-elecf" />
+      <ArticleRecommendations exclude="proj-elecf" lang={lang} />
 
       {/* Scoped styles: components grid */}
       <style>{`

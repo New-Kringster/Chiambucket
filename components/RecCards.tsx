@@ -1,0 +1,95 @@
+/*
+  The cards of "More to explore" (ArticleRecommendations.tsx). No hooks in here: the server writes the first
+  three into the page, and RecsGrid.tsx loads this file for the rest when the reader asks for them. The words
+  come in as `copy`, from components/recs/<lang>.ts.
+*/
+import AiMark from './AiMark';
+import NearReel from './NearReel';
+import { IcRead } from './Icons';
+import { localize, type Lang } from '@/lib/i18n';
+import { ARTICLE_SHELL } from '@/lib/articleShell';
+import { pic } from '@/lib/pic';
+import type { RecsCopy, RecsId } from './recs/en';
+
+type ProjectType = 'personal' | 'school' | 'internship';
+
+interface Project {
+  id: RecsId;
+  img: string;
+  type: ProjectType;
+  highlight?: boolean;
+  flagship?: boolean;
+  articleUrl: string;
+  icons: Array<{ src: string; alt: string }>;
+}
+
+/* A project with no write-up yet points at the placeholder page; show it as coming soon instead. */
+const soonOf = (p: Project) => p.articleUrl === '/comingsoon';
+
+const ALL_PROJECTS: Project[] = [
+  { id: 'proj-waterslop', img: '/images/ocr-reader-pf-context.webp', type: 'school', flagship: true, articleUrl: '/waterslop', icons: [{ src: '/images/esp-icon.webp', alt: 'ESP32-S3' }, { src: '/images/Kicad-icon.webp', alt: 'KiCad' }, { src: '/images/onshape-icon.webp', alt: 'Onshape' }, { src: '/images/PlatformIO-icon.webp', alt: 'PlatformIO' }] },
+  { id: 'proj-june', img: '/images/ProjJuneBanner1.webp', type: 'personal', highlight: true, articleUrl: '/project-june', icons: [{ src: '/images/esp-icon.webp', alt: 'ESP32' }, { src: '/images/Kicad-icon.webp', alt: 'KiCAD' }, { src: '/images/onshape-icon.webp', alt: 'Onshape' }, { src: '/images/PlatformIO-icon.webp', alt: 'PlatformIO' }] },
+  { id: 'proj-pip', img: '/images/pip-pf-context.webp', type: 'internship', highlight: true, articleUrl: '/pip', icons: [{ src: '/images/esp-icon.webp', alt: 'ESP32-P4' }, { src: '/images/PlatformIO-icon.webp', alt: 'PlatformIO' }, { src: '/images/docker-icon.webp', alt: 'Docker' }, { src: '/images/vscode-icon.webp', alt: 'VS Code' }] },
+  { id: 'proj-lidar', img: '/images/stackchan-lidar-pf-context.webp', type: 'internship', highlight: true, articleUrl: '/stackchan-lidar', icons: [{ src: '/images/esp-icon.webp', alt: 'ESP32-S3' }, { src: '/images/PlatformIO-icon.webp', alt: 'PlatformIO' }, { src: '/images/blender-icon.webp', alt: 'Blender' }] },
+  { id: 'proj-beadreader', img: '/images/beadreader-pf-context.webp', type: 'personal', highlight: true, articleUrl: '/beadreader', icons: [{ src: '/images/nextjs-icon.webp', alt: 'Next.js' }, { src: '/images/supabase-icon.webp', alt: 'Supabase' }, { src: '/images/tailwind-icon.webp', alt: 'Tailwind CSS' }, { src: '/images/cloudflare-icon.webp', alt: 'Cloudflare R2' }] },
+  { id: 'proj-pantry', img: '/images/pantry-pf-context.webp', type: 'internship', articleUrl: '/pantry', icons: [{ src: '/images/esp-icon.webp', alt: 'ESP32-S3' }, { src: '/images/PlatformIO-icon.webp', alt: 'PlatformIO' }, { src: '/images/python-icon.webp', alt: 'Python' }, { src: '/images/docker-icon.webp', alt: 'Docker' }] },
+  { id: 'proj-ruler', img: '/images/scroll-ruler-pf-context.webp', type: 'internship', articleUrl: '/scroll-ruler', icons: [{ src: '/images/esp-icon.webp', alt: 'ESP32-S3' }, { src: '/images/PlatformIO-icon.webp', alt: 'PlatformIO' }] },
+  { id: 'proj-spotify', img: '/images/captainspotify-pf-context.webp', type: 'internship', articleUrl: '/captainspotify', icons: [{ src: '/images/esp-icon.webp', alt: 'ESP32-S3' }, { src: '/images/PlatformIO-icon.webp', alt: 'PlatformIO' }] },
+  { id: 'proj-tab5spotify', img: '/images/tab5spotify-pf-context.webp', type: 'internship', articleUrl: '/tab5spotify', icons: [{ src: '/images/esp-icon.webp', alt: 'ESP32-P4' }, { src: '/images/PlatformIO-icon.webp', alt: 'PlatformIO' }] },
+  { id: 'proj-cadmouse', img: '/images/cad-mouse-pf-context.webp', type: 'internship', articleUrl: '/cad-mouse', icons: [{ src: '/images/esp-icon.webp', alt: 'ESP32-S3' }, { src: '/images/PlatformIO-icon.webp', alt: 'PlatformIO' }, { src: '/images/onshape-icon.webp', alt: 'Onshape' }] },
+  { id: 'proj-balancer', img: '/images/self-balancing-core-pf-context.webp', type: 'internship', articleUrl: '/self-balancing-core', icons: [{ src: '/images/esp-icon.webp', alt: 'ESP32-S3' }, { src: '/images/PlatformIO-icon.webp', alt: 'PlatformIO' }] },
+  { id: 'proj-lora', img: '/images/borlocator-pf-context.webp', type: 'personal', articleUrl: '/brolocator', icons: [{ src: '/images/esp-icon.webp', alt: 'ESP32' }, { src: '/images/Kicad-icon.webp', alt: 'KiCAD' }, { src: '/images/onshape-icon.webp', alt: 'Onshape' }, { src: '/images/PlatformIO-icon.webp', alt: 'PlatformIO' }] },
+  { id: 'proj-lumen', img: '/images/lumen-pf-context.webp', type: 'school', articleUrl: '/lumen', icons: [{ src: '/images/esp-icon.webp', alt: 'ESP32' }, { src: '/images/python-icon.webp', alt: 'Python' }, { src: '/images/docker-icon.webp', alt: 'Docker' }, { src: '/images/vscode-icon.webp', alt: 'VS Code' }] },
+  { id: 'proj-ema', img: '/images/Ema-pf-context.webp', type: 'school', highlight: false, articleUrl: '/csdp', icons: [{ src: '/images/vscode-icon.webp', alt: 'VS Code' }, { src: '/images/figma-icon.webp', alt: 'Figma' }, { src: '/images/resolve-icon.webp', alt: 'DaVinci Resolve' }, { src: '/images/onshape-icon.webp', alt: 'Onshape' }] },
+  { id: 'proj-pandus', img: '/images/pandusarticle.webp', type: 'school', highlight: false, articleUrl: '/pandus', icons: [{ src: '/images/onshape-icon.webp', alt: 'Onshape' }, { src: '/images/vscode-icon.webp', alt: 'VS Code' }, { src: '/images/resolve-icon.webp', alt: 'DaVinci Resolve' }, { src: '/images/powerpoint-icon.webp', alt: 'PowerPoint' }] },
+  { id: 'proj-elecf', img: '/images/elef2-pf-context.webp', type: 'school', highlight: false, articleUrl: '/elecf', icons: [{ src: '/images/figma-icon.webp', alt: 'Figma' }, { src: '/images/ps-pf-icon.webp', alt: 'Photoshop' }, { src: '/images/resolve-icon.webp', alt: 'DaVinci Resolve' }] },
+  { id: 'proj-kauli', img: '/images/kauli3-pf-context.webp', type: 'school', highlight: false, articleUrl: '/comingsoon', icons: [{ src: '/images/blender-icon.webp', alt: 'Blender' }, { src: '/images/ps-pf-icon.webp', alt: 'Photoshop' }, { src: '/images/resolve-icon.webp', alt: 'DaVinci Resolve' }] },
+  { id: 'proj-sol', img: '/images/Series1l-pf-context.webp', type: 'personal', highlight: false, articleUrl: '/comingsoon', icons: [{ src: '/images/onshape-icon.webp', alt: 'Onshape' }, { src: '/images/ps-pf-icon.webp', alt: 'Photoshop' }] },
+  { id: 'proj-copyboard', img: '/images/CopyBoard-pf-context.webp', type: 'personal', highlight: false, articleUrl: '/comingsoon', icons: [{ src: '/images/Kicad-icon.webp', alt: 'KiCAD' }] },
+  { id: 'proj-webdev', img: '/images/tht-cover.webp', type: 'school', highlight: false, articleUrl: '/comingsoon', icons: [{ src: '/images/vscode-icon.webp', alt: 'VS Code' }, { src: '/images/chrome-icon.webp', alt: 'Chrome' }, { src: '/images/canva-icon.webp', alt: 'Canva' }] },
+  { id: 'proj-mc', img: '/images/mc-pf-context.webp', type: 'personal', highlight: false, articleUrl: '/comingsoon', icons: [{ src: '/images/docker-icon.webp', alt: 'Docker' }, { src: '/images/chrome-icon.webp', alt: 'Chrome' }] },
+];
+
+/** How many cards show before the reader asks for more. */
+export const FIRST = 3;
+
+export default function RecCards({ exclude, rest, lang, copy }: { exclude: string; rest?: boolean; lang: Lang; copy: RecsCopy }) {
+  const ui = ARTICLE_SHELL[lang].recs;
+  const projects = ALL_PROJECTS.filter((p) => p.id !== exclude);
+  return (
+    <>
+      {(rest ? projects.slice(FIRST) : projects.slice(0, FIRST)).map((p) => (
+        <article
+          key={p.id}
+          data-reel-host
+          className={`hp-pf-card${p.flagship ? ' is-flagship' : p.highlight ? ' is-highlight' : ''}${soonOf(p) ? ' is-soon' : ''}`}
+          data-article={soonOf(p) ? undefined : p.articleUrl}
+          data-type={p.type}
+          data-highlight={p.highlight ? '1' : undefined}
+          data-flagship={p.flagship ? '1' : undefined}
+        >
+          <div className="hp-pf-thumb">
+            <div className="hp-pf-badges">
+              <AiMark project={p.id} lang={lang} />
+              <span className={`hp-pf-type ${p.type}`}>{ui.types[p.type]}{p.type === 'internship' && <i className="hp-m5" role="img" aria-label={ui.atM5} />}</span>
+            </div>
+            <img {...pic(p.img, '(max-width: 760px) 100vw, (max-width: 1100px) 46vw, 400px')} alt={copy[p.id].alt} loading="lazy" />
+            <NearReel id={p.id} title={copy[p.id].title} />
+          </div>
+          <div className="hp-pf-info">
+            <h3 className="hp-pf-name">{copy[p.id].title}</h3>
+            <p className="hp-pf-blurb">{copy[p.id].blurb}</p>
+            <div className="hp-pf-foot">
+              <div className="icon-stack">
+                {p.icons.map((ic) => <img key={ic.src} src={ic.src} alt={ic.alt} width={26} height={26} loading="lazy" decoding="async" />)}
+              </div>
+              {soonOf(p)
+                ? <span className="hp-pf-soon">{ui.soon}</span>
+                : <a className="hp-pf-view" href={localize(p.articleUrl, lang)}><IcRead /> {ui.read}</a>}
+            </div>
+          </div>
+        </article>
+      ))}
+    </>
+  );
+}

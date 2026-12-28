@@ -10,6 +10,7 @@
    ──────────────────────────────────────────────────────────────── */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { fetchPacked } from '@/lib/unpack';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -150,12 +151,13 @@ export async function createReaderScene(host: HTMLElement, opts: { compact: bool
     return t;
   };
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const model = async (name: string) => loader.parseAsync(await fetchPacked(BASE + name), '');
   const [gltf, layers, ao, bm, tm] = await Promise.all([
-    loader.loadAsync(BASE + 'board.glb'),
+    model('board.glb'),
     data('board-layers.webp'),
-    data('board-ao.webp'),
-    loader.loadAsync(BASE + 'shell-bottom.glb'),
-    loader.loadAsync(BASE + 'shell-top.glb'),
+    data('board-ao.avif').catch(() => data('board-ao.webp')),
+    model('shell-bottom.glb'),
+    model('shell-top.glb'),
   ]);
 
   const col = (h: string) => new THREE.Color(h);

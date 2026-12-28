@@ -64,6 +64,8 @@
   .ar-seg:first-child:is(:hover, :focus-visible) .ar-tip,
   .ar-seg:nth-last-child(-n + 2):is(:hover, :focus-visible) .ar-tip { transform: translate(0, 0); }
 }
+/* never shown on touch, so not laid out either: its pictures would load for nothing */
+@media (hover: none) { .ar-tip { display: none; } }
 .ar-strip-ends { display: flex; justify-content: space-between; margin-top: 0.9rem; font-size: 0.86rem; font-weight: 600; color: var(--ar-ink-2); }
 
 /* ── One version per panel: the words on the left, the screenshots on the right ── */

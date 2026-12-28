@@ -1,5 +1,7 @@
 /* The Tab5 Spotify article, rendered in any language: the English page (page.tsx) and
    app/[lang]/tab5spotify/page.tsx both render it. Its words come from ./_copy. */
+import ArtImg from '../../components/ArtImg';
+import ArtCover from '../../components/ArtCover';
 import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import AiMark from '../../components/AiMark';
 import ArticleLinks from '../../components/ArticleLinks';
@@ -29,7 +31,7 @@ const STYLE_CLIPS = ['lyrics-classic', 'lyrics-brutal', 'lyrics-mix'] as const;
 function Screen({ name, alt, className }: { name: string; alt: string; className?: string }) {
   return (
     <figure className={`t5-frame${className ? ` ${className}` : ''}`}>
-      <img src={I + name + '.webp'} alt={alt} width={1280} height={720} loading="lazy" />
+      <ArtImg fit={false} sizes="(max-width: 900px) 100vw, 780px" src={I + name + '.webp'} w={1280} h={720} alt={alt} />
     </figure>
   );
 }
@@ -74,7 +76,7 @@ export default async function Tab5SpotifyArticle({ lang }: { lang: Lang }) {
       <ArticleScrollSpy />
 
       <header className="art-hero">
-        <div className="art-hero-bg"><img src="/images/covers/tab5spotify-thumb.webp" alt={c.hero.alt} /></div>
+        <ArtCover src="/images/covers/tab5spotify-thumb.webp" alt={c.hero.alt} />
         <div className="art-hero-scrim"></div>
         <div className="art-hero-inner hp-section">
           <a className="art-back" href={localize('/#projects', lang)}><BackArrow /> {c.hero.back}</a>
@@ -87,8 +89,8 @@ export default async function Tab5SpotifyArticle({ lang }: { lang: Lang }) {
           <div className="art-toolrow">
             <span className="hp-key">{c.hero.builtWith}</span>
             <div className="icon-stack">
-              <img src="/images/esp-icon.webp" alt="ESP32-P4" />
-              <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" />
+              <img src="/images/esp-icon.webp" alt="ESP32-P4" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" width={30} height={30} loading="lazy" decoding="async" />
             </div>
           </div>
           <ArticleLinks
@@ -168,7 +170,7 @@ export default async function Tab5SpotifyArticle({ lang }: { lang: Lang }) {
                 <p>{s.wifi.p1}</p>
                 <div className="t5-pair">
                   <Screen name="screen-hotspot" alt={s.wifi.screenAlt} />
-                  <figure className="t5-shot is-phone"><img src={I + 'setup-phone-wifi.webp'} alt={s.wifi.phoneAlt} loading="lazy" /></figure>
+                  <figure className="t5-shot is-phone"><ArtImg vh={60} sizes="(max-width: 900px) 146px, 220px" src={I + 'setup-phone-wifi.webp'} w={780} h={1087} alt={s.wifi.phoneAlt} /></figure>
                 </div>
                 <p>{s.wifi.p2}</p>
               </li>
@@ -177,7 +179,7 @@ export default async function Tab5SpotifyArticle({ lang }: { lang: Lang }) {
                 <p>{s.page.p}</p>
                 <div className="t5-pair">
                   <Screen name="screen-login" alt={s.page.screenAlt} />
-                  <figure className="t5-shot"><img src={I + 'setup-page.webp'} alt={s.page.pageAlt} loading="lazy" /></figure>
+                  <figure className="t5-shot"><ArtImg vh={60} src={I + 'setup-page.webp'} w={780} h={1952} alt={s.page.pageAlt} /></figure>
                 </div>
               </li>
               <li>
@@ -186,15 +188,15 @@ export default async function Tab5SpotifyArticle({ lang }: { lang: Lang }) {
                 <ol className="t5-sub">
                   {s.app.steps.map((x, i) => <li key={i}>{x}</li>)}
                 </ol>
-                <figure className="art-fig t5-shot"><img src={I + 'setup-create-app.webp'} alt={s.app.formAlt} loading="lazy" /></figure>
+                <figure className="art-fig t5-shot"><ArtImg vh={60} src={I + 'setup-create-app.webp'} w={800} h={290} alt={s.app.formAlt} /></figure>
                 <p>{s.app.p2}</p>
               </li>
               <li>
                 <h3>{s.login.h}</h3>
                 <p>{s.login.p1}</p>
-                <figure className="art-fig t5-shot is-phone"><img src={I + 'setup-login.webp'} alt={s.login.loginAlt} loading="lazy" /></figure>
+                <figure className="art-fig t5-shot is-phone"><ArtImg vh={60} sizes="(max-width: 900px) 240px, 360px" src={I + 'setup-login.webp'} w={780} h={912} alt={s.login.loginAlt} /></figure>
                 <p>{s.login.p2}</p>
-                <figure className="art-fig t5-shot is-phone"><img src={I + 'setup-finish.webp'} alt={s.login.finishAlt} loading="lazy" /></figure>
+                <figure className="art-fig t5-shot is-phone"><ArtImg vh={60} sizes="(max-width: 900px) 240px, 360px" src={I + 'setup-finish.webp'} w={780} h={912} alt={s.login.finishAlt} /></figure>
               </li>
             </ol>
             <p>{s.done}</p>
@@ -222,7 +224,7 @@ export default async function Tab5SpotifyArticle({ lang }: { lang: Lang }) {
           </section>
         </div>
       </div>
-      <ArticleRecommendations exclude="proj-tab5spotify" />
+      <ArticleRecommendations exclude="proj-tab5spotify" lang={lang} />
     </main>
   );
 }

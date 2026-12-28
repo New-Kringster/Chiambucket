@@ -13,7 +13,6 @@
    sky (the homepage's sage is set in app/sunlit.css). .is-day to outrank it. */
 html.sensory-active.is-day[data-theme="golden"] { --sl-sky: #b6aec3; }
 html.sensory-active.is-day[data-theme="noon"] { --sl-sky: #92b6d0; }
-html.sensory-active.is-day[data-theme="teal"] { --sl-sky: #8eb2ad; }
 html.sensory-active.is-night[data-theme="deep"] { --sl-sky: #000; }
 html.sensory-active.is-day[data-theme="mist"] { --sl-sky: #b5afc4; }
 
@@ -58,27 +57,6 @@ html[data-theme="noon"] {
     background: radial-gradient(circle 40vmax at 80% -6%,
       rgba(255, 255, 255, 0.95) 0%, rgba(250, 253, 255, 0.5) 22%, rgba(245, 250, 255, 0.12) 55%, rgba(245, 250, 255, 0) 100%);
     transform-origin: 80% 0%;
-  }
-}
-
-/* ── Misty teal morning (homelab): the sun behind the haze on the left ── */
-html[data-theme="teal"] {
-  --sl-sky: #9cbcb5;
-  & .sl-sky {
-    background:
-      radial-gradient(circle 95vmax at 12% -3%,
-        #f5fbf8 0%, #e5f1ed 6%, #d1e5df 13%, #bcd6cf 21%, #aac9c1 30%, rgba(160, 196, 188, 0.5) 40%, rgba(150, 190, 182, 0) 54%),
-      linear-gradient(180deg, #8eb2ad 0%, #9cbcb5 40%, #b6cec3 80%, #c2d5c7 100%);
-  }
-  & .sl-wash {
-    background:
-      radial-gradient(70% 55% at 94% 6%, rgba(176, 200, 214, 0.4) 0%, rgba(176, 200, 214, 0) 70%),
-      radial-gradient(95% 28% at 50% 74%, rgba(226, 238, 228, 0.5) 0%, rgba(226, 238, 228, 0) 72%);
-  }
-  & .sl-sun-bloom {
-    background: radial-gradient(circle 46vmax at 12% -3%,
-      rgba(248, 255, 252, 0.75) 0%, rgba(240, 250, 246, 0.4) 22%, rgba(232, 246, 240, 0.12) 55%, rgba(232, 246, 240, 0) 100%);
-    transform-origin: 12% 0%;
   }
 }
 
@@ -127,22 +105,6 @@ html[data-theme="night"] {
 /* ── Deep teal night (homelab): a small moon high on the left, stars ── */
 html[data-theme="deep"] {
   --sl-sky: #081615;
-  & .sl-sky {
-    background:
-      radial-gradient(circle 70vmax at 13% 12%,
-        rgba(96, 178, 168, 0.34) 0%, rgba(58, 130, 126, 0.2) 22%, rgba(30, 84, 86, 0) 52%),
-      linear-gradient(180deg, #050f0f 0%, #0a1a1b 35%, #10262a 70%, #183338 100%);
-  }
-  & .sl-wash {
-    background:
-      radial-gradient(70% 55% at 92% 6%, rgba(40, 70, 110, 0.32) 0%, rgba(40, 70, 110, 0) 70%),
-      radial-gradient(95% 26% at 50% 74%, rgba(80, 170, 156, 0.2) 0%, rgba(80, 170, 156, 0) 72%);
-  }
-  & .sl-sun-bloom {
-    background: radial-gradient(circle 22vmax at 13% 12%,
-      rgba(214, 255, 246, 0.3) 0%, rgba(180, 240, 228, 0.1) 40%, rgba(180, 240, 228, 0) 100%);
-    transform-origin: 13% 12%;
-  }
 }
 
 /* ── Dusk (AI use): the sun just set behind the hill on the left ── */
@@ -253,9 +215,7 @@ html.sensory-active.is-night[data-theme] {
   --hp-ink-dim: rgba(224, 230, 246, 0.62);
   --aura-1: rgba(111, 143, 216, 0.22);
   --aura-2: rgba(120, 110, 200, 0.16);
-  --aura-3: rgba(150, 120, 220, 0.1);
   --em-grad: linear-gradient(102deg, #e4eaff, #93a8e8);
-  --title-grad: linear-gradient(102deg, #f2f5ff 0%, #c4d0f4 55%, #9fb2ea 100%);
   --orb-edge: rgba(200, 214, 250, 0.2);
   /* iOS Safari does not draw fixed layers (the scene, the grass) behind its
      status bar and floating toolbar; the page background shows there instead.
@@ -306,7 +266,6 @@ html.sensory-active.is-night {
   & .art-hero-scrim { display: none; }
   & .art-title { text-shadow: 0 6px 40px rgba(4, 8, 18, 0.8); }
   /* BeadReader: the title shows here too; its cover's wordmark no longer stands in for it */
-  & .br-hero .br-hero-title { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
 
   @media (max-width: 900px) {
     --art-cover: min(58vw, 340px);

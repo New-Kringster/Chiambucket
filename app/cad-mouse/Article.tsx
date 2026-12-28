@@ -1,5 +1,8 @@
 /* The 3D CAD Mouse article, rendered in any language: the English page (page.tsx) and
    app/[lang]/cad-mouse/page.tsx both render it. Its words come from ./_copy. */
+import ArtImg from '../../components/ArtImg';
+import ArtCover from '../../components/ArtCover';
+import { pic } from '@/lib/pic';
 import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import AiMark from '../../components/AiMark';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
@@ -44,7 +47,7 @@ export default async function CadMouseArticle({ lang }: { lang: Lang }) {
       <ArticleScrollSpy />
 
       <header className="art-hero">
-        <div className="art-hero-bg"><img src={I + 'cover.webp'} alt={c.hero.alt} /></div>
+        <ArtCover phone="25vw" src={I + 'cover.webp'} alt={c.hero.alt} />
         <div className="art-hero-scrim"></div>
         <div className="art-hero-inner hp-section">
           <a className="art-back" href={localize('/#projects', lang)}><BackArrow /> {c.hero.back}</a>
@@ -57,14 +60,14 @@ export default async function CadMouseArticle({ lang }: { lang: Lang }) {
           <div className="art-toolrow">
             <span className="hp-key">{c.hero.builtWith}</span>
             <div className="icon-stack">
-              <img src="/images/esp-icon.webp" alt="ESP32-S3" />
-              <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" />
-              <img src="/images/onshape-icon.webp" alt="Onshape" />
+              <img src="/images/esp-icon.webp" alt="ESP32-S3" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/onshape-icon.webp" alt="Onshape" width={30} height={30} loading="lazy" decoding="async" />
             </div>
           </div>
           <div className="art-links">
             <span className="art-link cm-burner" role="link" aria-disabled="true" title={c.hero.burnerTitle}>
-              <img src={I + 'm5burner.png'} alt="" width={18} height={18} />
+              <img {...pic('/images/cad-mouse/m5burner.png', '18px')} alt="" width={18} height={18} loading="lazy" />
               <span>{c.hero.burner}</span>
               <small>{c.hero.burnerSoon}</small>
             </span>
@@ -137,7 +140,7 @@ export default async function CadMouseArticle({ lang }: { lang: Lang }) {
                 ))}
               </ul>
               <figure className="cm-hold">
-                <img src={I + 'hold.webp'} alt={c.hardware.holdAlt} loading="lazy" />
+                <ArtImg fit={false} sizes="(max-width: 900px) 220px, 340px" src={I + 'hold.webp'} w={900} h={1104} alt={c.hardware.holdAlt} />
                 <figcaption>{c.hardware.holdCaption}</figcaption>
               </figure>
             </div>
@@ -152,7 +155,7 @@ export default async function CadMouseArticle({ lang }: { lang: Lang }) {
           </section>
         </div>
       </div>
-      <ArticleRecommendations exclude="proj-cadmouse" />
+      <ArticleRecommendations exclude="proj-cadmouse" lang={lang} />
     </main>
   );
 }

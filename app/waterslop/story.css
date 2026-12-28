@@ -55,7 +55,7 @@
 }
 .ws-row .ws-visual { position: static; width: auto; height: auto; display: flex; align-items: center; justify-content: center; min-width: 0; }
 .ws-row .ws-copy { position: static; width: auto; transform: none; }
-.ws-row .ws-pic-in > img, .ws-row .ws-pic-in > picture > img { max-height: calc(100svh - var(--ws-nav, 0px) - 16svh - 24px); }
+.ws-row .ws-pic-in > img, .ws-row .ws-pic-in > picture > img { --mh: calc(100svh - var(--ws-nav, 0px) - 16svh - 24px); }
 .ws-row.wide { display: block; padding: 0 4%; }
 .ws-row.wide .ws-visual { width: 100%; margin: 0 auto 4svh; }
 .ws-row.wide .ws-pic-in > img { max-height: calc(100svh - var(--ws-nav, 0px) - 38svh); }
@@ -70,7 +70,10 @@
 /* the DrumNet try-it row (DrumNetTry.tsx): the framed page is a card up to 620 px
    wide on a transparent ground, and the frame takes the column's full width */
 .ws-row.dn-try .ws-pic { display: block; width: 100%; }
-.ws-dn-try { display: block; width: 100%; height: 760px; border: 0; background: transparent; color-scheme: dark; }
+/* the framed page's own height at each width, so nothing below it moves when it loads and says so */
+.ws-row.dn-try .ws-pic-in { container-type: inline-size; }
+.ws-dn-try { display: block; width: 100%; height: min(75cqw + 222px, 687px); border: 0; background: transparent; color-scheme: dark; }
+@container (max-width: 480px) { .ws-dn-try { height: calc(75cqw + 268px); } }
 
 /* ── Story frames: stacked in the pinned stage, only the active one visible ── */
 .ws-frame { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.42s ease, visibility 0s linear 0.42s; }
@@ -79,10 +82,16 @@
 .ws-pic { position: relative; display: inline-block; max-width: 100%; max-height: 100%; transform: translateY(10px); transition: transform 0.6s cubic-bezier(.2,.7,.2,1); }
 .ws-frame[data-state="active"] .ws-pic { transform: none; }
 .ws-pic-in { position: relative; display: block; }
-.ws-pic-in > img, .ws-pic-in > picture > img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100svh - var(--ws-nav, 0px) - 14svh - 24px); border: 1px solid var(--line); border-radius: 4px; background: #121110; cursor: zoom-in; }
-.ws-pic-in > img.plate { background: #f4f2ee; }
-.ws-pic-in > img.light { background: #f2eee7; }
+.ws-pic-in > img, .ws-pic-in > picture > img { display: block; width: auto; height: auto; --mw: 100%; --mh: calc(100svh - var(--ws-nav, 0px) - 14svh - 24px); max-width: var(--mw); max-height: var(--mh); border: 1px solid var(--line); border-radius: 4px; background: #121110; cursor: zoom-in; }
+.ws-pic-in > img.plate, .ws-pic-in > picture > img.plate { background: #f4f2ee; }
+.ws-pic-in > img.light, .ws-pic-in > picture > img.light { background: #f2eee7; }
 .ws-pic-in > svg { display: block; max-width: 100%; height: auto; }
+/* A Shot (Shot.tsx) brings its own width (--w) and shape (--r): with the limits above (--mw, --mh, which count its
+   1px border) that is its final size, held before the picture arrives so nothing moves when it does. */
+.ws-pic-in > picture > img, .ws-pair picture > img { box-sizing: content-box; width: min(var(--w), (var(--mh) - 2px) * var(--r)); aspect-ratio: var(--r); max-width: calc(var(--mw) - 2px); max-height: none; }
+.ws-pair picture > img { flex-shrink: 0; }
+/* the <source>s would be items of a flex box too, each with a gap */
+.ws-page picture > source { display: none; }
 
 /* ── Copy: the chapter's component-copy block ── */
 .ws-copy { position: absolute; top: 17%; left: 60%; width: 34%; z-index: 5; transform: translateY(12px); transition: transform 0.5s cubic-bezier(.2,.7,.2,1); }
@@ -137,10 +146,10 @@
 
 /* ── Visual kinds ── */
 .ws-pair { display: flex; gap: 8px; align-items: center; justify-content: center; max-width: var(--vw); }
-.ws-pair img { width: auto; height: auto; max-width: calc(var(--vw) / 2 - 8px); max-height: calc(100svh - var(--ws-nav, 0px) - 16svh); object-fit: contain; border: 1px solid var(--line); border-radius: 4px; background: #121110; cursor: zoom-in; }
-.ws-pair.plate img { background: #f4f2ee; }
+.ws-pair img { width: auto; height: auto; --mw: calc(var(--vw) / 2 - 8px); --mh: calc(100svh - var(--ws-nav, 0px) - 16svh); max-width: var(--mw); max-height: var(--mh); object-fit: contain; border: 1px solid var(--line); border-radius: 4px; background: #121110; cursor: zoom-in; }
+.ws-pair.plate img, .ws-pair img.plate { background: #f4f2ee; }
 .ws-pair.stackv { flex-direction: column; }
-.ws-pair.stackv img { max-width: var(--vw); max-height: 46svh; }
+.ws-pair.stackv img { --mw: var(--vw); --mh: 46svh; }
 .ws-quad { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: var(--vw); }
 .ws-quad figure { margin: 0; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .ws-quad img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; background: #121110; cursor: zoom-in; }
@@ -176,9 +185,11 @@
 
 /* the three capture modes side by side: the full frame, then the drums at the same magnification */
 .ws-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: min(100%, 1300px); }
+/* its pictures fill it, so it can't take its width from them: before they load it would be a third narrower */
+.ws-pic:has(> .ws-pic-in > .ws-modes) { width: 100%; }
 .ws-modes figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .ws-modes .full { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; background: #121110; }
-.ws-modes .drums { width: 100%; aspect-ratio: 2.4; border: 1px solid var(--line); border-radius: 4px; background-repeat: no-repeat; background-size: 330%; background-position: var(--ox, 57%) var(--oy, 40%); }
+.ws-modes .drums { width: 100%; aspect-ratio: 2.4; border: 1px solid var(--line); border-radius: 4px; position: relative; overflow: hidden; }
 .ws-modes figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 2px; }
 .ws-modes figcaption b { font-family: var(--serif); font-weight: 400; font-size: clamp(15px, 1.3vw, 22px); color: var(--ink); }
 .ws-modes figcaption span { font: 400 12.5px/1.4 var(--sans); color: var(--muted); }
@@ -224,19 +235,19 @@
   .ws-row .ws-copy { transform: none; }
   .ws-row .ws-pic { transform: none; }
   .ws-row.wide { display: flex; gap: 26px; }
-  .ws-row .ws-pic-in > img, .ws-row .ws-pic-in > picture > img { max-height: 56svh; }
+  .ws-row .ws-pic-in > img, .ws-row .ws-pic-in > picture > img { --mh: 56svh; }
   .ws-row.wide .ws-visual { margin-bottom: 0; }
   .ws-row.wide .ws-copy { display: block; }
   .ws-row.wide .ws-copy h2 { margin-bottom: 0.4em; }
   .ws-row.wide.copy-first { flex-direction: column-reverse; }
   .ws-visual { left: 4%; width: 92%; top: calc(var(--ws-nav, 0px) + 44px); height: calc(44svh - var(--ws-nav, 0px) - 28px); }
   .ws-pic { padding: 0; }
-  .ws-pic-in > img, .ws-pic-in > picture > img, .ws-pair img { max-height: calc(45svh - var(--ws-nav, 0px) - 20px); }
+  .ws-pic-in > img, .ws-pic-in > picture > img, .ws-pair img { --mh: calc(45svh - var(--ws-nav, 0px) - 20px); }
   .ws-trio-v img { height: calc(45svh - var(--ws-nav, 0px) - 44px); }
   .ws-pic-in > .ws-wstage { width: min(92vw, calc((45svh - var(--ws-nav, 0px) - 20px) * var(--ar, 1.85))); }
   .ws-row .ws-pic-in > .ws-wstage { width: 92vw; }
   .ws-pair { max-width: 92vw; }
-  .ws-pair img { max-width: calc(46vw - 8px); }
+  .ws-pair img { --mw: calc(46vw - 8px); }
   .ws-copy { top: 49%; left: 5%; width: 90%; }
   .ws-copy h2 { font-size: clamp(22px, 7vw, 34px); margin-bottom: 0.4em; }
   .ws-copy-body { font-size: 14.5px; line-height: 1.55; max-width: none; }

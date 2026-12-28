@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 /*
   Language choice. A request for a localized English page (LOCALIZED in
@@ -33,8 +33,16 @@ const languageRedirects = [
   { source: `/:page(${PAGES.join('|')})`, destination: '/:lang/:page', permanent: false, ...when },
 ]);
 
+// The minified stylesheet and the font rules scripts/main-css.mjs wrote before the build, for app/layout.tsx.
+// Passed in here because a page rendered on request has no public/ folder to read.
+const built = process.env.NODE_ENV === 'production' && existsSync('public/css');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: built ? {
+    MAIN_CSS: `/css/${readdirSync('public/css').find((f) => f.startsWith('main.'))}`,
+    FONT_FACES: readFileSync('public/css/fonts.css', 'utf8'),
+  } : {},
   async redirects() {
     return [
       ...languageRedirects,

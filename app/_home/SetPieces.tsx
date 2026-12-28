@@ -7,8 +7,9 @@
    Numbers that count up carry data-to / data-dp and are written by HomeStory.
    Every fact here comes from the Project June and Pip articles.
    ──────────────────────────────────────────────────────────────── */
-import type { CSSProperties, ReactNode } from 'react';
-import { fill } from '@/lib/fill';
+import { useRef, type CSSProperties } from 'react';
+import { usePoster } from '../../components/clips';
+import { pic } from '@/lib/pic';
 import { useHomeCopy } from './copyContext';
 
 export type Beat = { title: string; text: string };
@@ -42,6 +43,13 @@ const TELE = [
   { to: 3, dp: 1, unit: 'km/h' },
 ];
 
+/** One phone's feed: its still comes when the chapter is near, its clip when HomeStory plays it. */
+function Feed({ name }: { name: (typeof FEEDS)[number] }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const still = usePoster(ref, `/images/home/feed-${name}.webp`);
+  return <video ref={ref} muted loop playsInline preload="none" poster={still} data-clip={`/videos/rover-${name}-night`} />;
+}
+
 export function JuneHud() {
   const { june: c, flagships } = useHomeCopy();
   return (
@@ -50,7 +58,7 @@ export function JuneHud() {
         <div className="hs-jh-feeds">
           {FEEDS.map((key, i) => (
             <figure key={key} className="hs-jh-feed" style={{ '--i': i } as CSSProperties}>
-              <video muted loop playsInline preload="none" poster={`/images/home/feed-${key}.webp`} data-src={`/videos/rover-${key}-night.mp4`} />
+              <Feed name={key} />
               <figcaption><b>{c.feeds[key].label}</b><span>{c.feeds[key].phone}</span></figcaption>
               <i className="hs-jh-live">{c.live}</i>
             </figure>
@@ -94,7 +102,7 @@ export function PipTab() {
       <div className="hs-pt-visual">
         <div className="hs-pt-shots">
           {PIP_SHOTS.map((key, i) => (
-            <img key={key} className={`is-${i + 1}`} src={`/videos/pip/${key}.webp`} alt={c.shots[i]} loading="lazy" />
+            <img key={key} className={`is-${i + 1}`} src={`/videos/pip/${key}.webp`} alt={c.shots[i]} loading="lazy" decoding="async" />
           ))}
         </div>
       </div>

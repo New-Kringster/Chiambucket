@@ -1,6 +1,7 @@
 'use client';
 import { Cover, Page, type Frame } from './Story';
 import { words } from './words';
+import Shot from './Shot';
 import type { WaterslopCopy } from './_copy';
 
 /* FirmwareChapter: the firmware's story in three rows: the setup the agent wrote
@@ -102,7 +103,7 @@ const I = '/images/waterslop/';
 const rows = (t: FirmwareCopy): Frame[] => [
   {
     id: 'fw-agents', ...words(t.rows['fw-agents']),
-    visual: <img src={I + 'fw-setup.webp'} alt={t.rows['fw-agents'].alt} className="plate" loading="lazy" decoding="async" />,
+    visual: <Shot src={I + 'fw-setup.webp'} alt={t.rows['fw-agents'].alt} className="plate" />,
   },
   {
     id: 'fw-cycle', ...words(t.rows['fw-cycle']),
@@ -115,7 +116,7 @@ const rows = (t: FirmwareCopy): Frame[] => [
   },
   {
     id: 'fw-dashboard', ...words(t.rows['fw-dashboard']),
-    visual: <img src={I + 'dashboard.webp'} alt={t.rows['fw-dashboard'].alt} loading="lazy" decoding="async" />,
+    visual: <Shot src={I + 'dashboard.webp'} alt={t.rows['fw-dashboard'].alt} />,
   },
 ];
 

@@ -29,6 +29,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { fetchPacked } from '@/lib/unpack';
 
 export type Rect = { x: number; y: number; w: number; h: number };
 export type Tab5Scene = {
@@ -201,7 +202,7 @@ export function createTab5Scene(host: HTMLElement, opts: { video: HTMLVideoEleme
 
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
-  loader.load(opts.glb, (gltf) => {
+  fetchPacked(opts.glb).then((b) => loader.parseAsync(b, '')).then((gltf) => {
     gltf.scene.traverse((o) => {
       const m = o as THREE.Mesh;
       if (!m.isMesh) return;
@@ -212,7 +213,7 @@ export function createTab5Scene(host: HTMLElement, opts: { video: HTMLVideoEleme
     needs = true;
     pending--;
     if (!pending) opts.onReady?.();
-  });
+  }, (e) => console.error('Tab5 model', e));
 
   let p = 0, px = 0, py = 0, aspect = 1, fade = 0, fly = 0, flyTo: Rect | null = null, pipOpacity = 1;
   let turned: Rect | null = null, facing: Rect | null = null;

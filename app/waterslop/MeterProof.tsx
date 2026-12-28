@@ -1,14 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { DN } from './drumnet-data';
+import { PROOF } from './proof';
 
 /** Inspect the very same frame, cuts and ensemble scores as the film. */
 export default function MeterProof({ label }: { label: string }) {
-  const { digit, dot, conf, box, text } = DN.vote;
-  const [selected, select] = useState<number>(conf.indexOf(DN.vote.minconf));
+  const { digit, dot, conf, box, text, cuts } = PROOF;
+  const [selected, select] = useState<number>(PROOF.weakest);
   const [left, top, , height] = box;
-  const cuts = DN.cut.cuts;
   const x = left + cuts[selected] - cuts[0];
   const w = cuts[selected + 1] - cuts[selected];
   const centre = x + w / 2;

@@ -1,5 +1,8 @@
 /* The EMA Smart Home article, rendered in any language: the English page (page.tsx) and
    app/[lang]/csdp/page.tsx both render it. Its words come from ./_copy. */
+import ArtImg from '../../components/ArtImg';
+import ArtCover from '../../components/ArtCover';
+import Embed from '../../components/Embed';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
 import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import ArticleLinks from '../../components/ArticleLinks';
@@ -26,14 +29,17 @@ const RAIL = [
 ] as const;
 /* the team rows, in order: name, avatar class and profile link (null: no profile).
    Their parts are copy (team.roles); my own row is marked with team.me. */
-const TEAM: { name: string; avatar: string; href: string | null; me?: true }[] = [
-  { name: 'Tan Yong Rui', avatar: 'tyr-profile', href: 'https://tanyongrui11.framer.website/project/www-pentaclay-com' },
-  { name: 'Braven Chiam', avatar: 'braven-profile', href: '/', me: true },
-  { name: 'Ong Zheng Xian', avatar: 'zx-profile', href: 'https://www.ongkian.com' },
-  { name: 'Joycelyn Wong', avatar: 'jyc-profile', href: 'https://joycelynwong.framer.website/projects/ema' },
+const TEAM: { name: string; avatar: string; photo?: string; href: string | null; me?: true }[] = [
+  { name: 'Tan Yong Rui', avatar: 'tyr-profile', photo: 'tyr', href: 'https://tanyongrui11.framer.website/project/www-pentaclay-com' },
+  { name: 'Braven Chiam', avatar: 'braven-profile', photo: 'nk', href: '/', me: true },
+  { name: 'Ong Zheng Xian', avatar: 'zx-profile', photo: 'zx', href: 'https://www.ongkian.com' },
+  { name: 'Joycelyn Wong', avatar: 'jyc-profile', photo: 'jyc', href: 'https://joycelynwong.framer.website/projects/ema' },
   { name: 'Benjamin Lee', avatar: '', href: null },
 ];
-const NODE_IMG = { Climate: 'csdp5', Bathroom: 'csdp6', Kitchen: 'csdp7', Intrusion: 'csdp8' } as const;
+const NODE_IMG = {
+  Climate: { img: 'csdp5', w: 734, h: 800 }, Bathroom: { img: 'csdp6', w: 734, h: 800 },
+  Kitchen: { img: 'csdp7', w: 732, h: 802 }, Intrusion: { img: 'csdp8', w: 732, h: 800 },
+} as const;
 
 const BackArrow = () => (
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -60,7 +66,7 @@ export default async function CsdpArticle({ lang }: { lang: Lang }) {
 
       {/* Feature hero */}
       <header className="art-hero">
-        <div className="art-hero-bg"><img src="/images/covers/ema.webp" alt={c.hero.alt} /></div>
+        <ArtCover src="/images/covers/ema.webp" alt={c.hero.alt} />
         <div className="art-hero-scrim"></div>
         <div className="art-hero-inner hp-section">
           <a className="art-back" href={localize('/#projects', lang)}><BackArrow /> {c.hero.back}</a>
@@ -73,12 +79,12 @@ export default async function CsdpArticle({ lang }: { lang: Lang }) {
           <div className="art-toolrow">
             <span className="hp-key">{c.hero.builtWith}</span>
             <div className="icon-stack">
-              <img src="/images/resolve-icon.webp" alt="DaVinci Resolve" />
-              <img src="/images/ps-pf-icon.webp" alt="Photoshop" />
-              <img src="/images/powerpoint-icon.webp" alt="PowerPoint" />
-              <img src="/images/vscode-icon.webp" alt="VS Code" />
-              <img src="/images/onshape-icon.webp" alt="Onshape" />
-              <img src="/images/figma-icon.webp" alt="Figma" />
+              <img src="/images/resolve-icon.webp" alt="DaVinci Resolve" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/ps-pf-icon.webp" alt="Photoshop" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/powerpoint-icon.webp" alt="PowerPoint" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/vscode-icon.webp" alt="VS Code" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/onshape-icon.webp" alt="Onshape" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/figma-icon.webp" alt="Figma" width={30} height={30} loading="lazy" decoding="async" />
             </div>
           </div>
           <ArticleLinks
@@ -107,14 +113,15 @@ export default async function CsdpArticle({ lang }: { lang: Lang }) {
           <section id="PromoVideo" className="art-section" data-reveal>
             <h2>{c.video.h}</h2>
             <div className="art-video">
-              <iframe
+              <Embed
                 src="https://www.youtube.com/embed/PFhsRaakJAs?si=t2kIXeFsMyZwU73l"
+                poster="/images/posters/yt-csdp.webp"
                 title={c.video.title}
                 loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
-              ></iframe>
+               />
             </div>
           </section>
 
@@ -125,7 +132,7 @@ export default async function CsdpArticle({ lang }: { lang: Lang }) {
               {TEAM.map((p, i) => (
                 <div className="art-team-row" key={p.name}>
                   <div className="art-team-id">
-                    <div className={p.avatar ? `art-team-avatar ${p.avatar}` : 'art-team-avatar'}></div>
+                    <div className={p.avatar ? `art-team-avatar ${p.avatar}` : 'art-team-avatar'} style={p.photo ? { backgroundImage: `url(/images/team/${p.photo}.webp)` } : undefined}></div>
                     <div>
                       <b>{p.me ? fill(c.team.me, { name: p.name }) : p.name}</b>
                       <span>{c.team.roles[i]}</span>
@@ -138,7 +145,7 @@ export default async function CsdpArticle({ lang }: { lang: Lang }) {
                       target="_blank"
                       rel="noopener"
                     >
-                      {c.team.profile} <img src="/images/fwd-arrow.svg" alt="" />
+                      {c.team.profile} <img src="/images/fwd-arrow.svg" alt="" loading="lazy" />
                     </a>
                   ) : (
                     <span className="art-team-link is-disabled">{c.team.noProfile}</span>
@@ -152,7 +159,7 @@ export default async function CsdpArticle({ lang }: { lang: Lang }) {
             <h2>{c.brief.h}</h2>
             <p>{c.brief.p}</p>
             <figure className="art-fig">
-              <img src="/images/csdp1.webp" alt={c.brief.alt} loading="lazy" />
+              <ArtImg src="/images/csdp1.webp" w={622} h={640} alt={c.brief.alt} />
               <figcaption>{c.brief.caption}</figcaption>
             </figure>
           </section>
@@ -161,7 +168,7 @@ export default async function CsdpArticle({ lang }: { lang: Lang }) {
             <h2>{c.dashboard.h}</h2>
             <p>{c.dashboard.p}</p>
             <figure className="art-fig">
-              <img src="/images/csdp2.webp" alt={c.dashboard.mockAlt} loading="lazy" />
+              <ArtImg src="/images/csdp2.webp" w={1178} h={1870} alt={c.dashboard.mockAlt} />
               <figcaption>{c.dashboard.mockCaption}</figcaption>
             </figure>
             <figure className="art-fig">
@@ -178,7 +185,7 @@ export default async function CsdpArticle({ lang }: { lang: Lang }) {
             <section key={id} id={id} className="art-section" data-reveal>
               <h2>{c.nodes[id].h}</h2>
               <p>{c.nodes[id].p}</p>
-              <img src={`/images/${NODE_IMG[id]}.webp`} alt={c.nodes[id].alt} loading="lazy" />
+              <ArtImg src={`/images/${NODE_IMG[id].img}.webp`} w={NODE_IMG[id].w} h={NODE_IMG[id].h} alt={c.nodes[id].alt} />
             </section>
           ))}
 
@@ -188,7 +195,7 @@ export default async function CsdpArticle({ lang }: { lang: Lang }) {
             <p>{c.connectivity.p[1]}</p>
             <NodeMap t={c.nodeMap} />
             <figure className="art-fig">
-              <img src="/images/csdp9.webp" alt={c.connectivity.diagramAlt} loading="lazy" />
+              <ArtImg src="/images/csdp9.webp" w={1666} h={1218} alt={c.connectivity.diagramAlt} />
               <figcaption>{c.connectivity.diagramCaption}</figcaption>
             </figure>
             <div className="art-repo">
@@ -219,7 +226,7 @@ export default async function CsdpArticle({ lang }: { lang: Lang }) {
 
         </div>
       </div>
-      <ArticleRecommendations exclude="proj-ema" />
+      <ArticleRecommendations exclude="proj-ema" lang={lang} />
     </main>
   );
 }

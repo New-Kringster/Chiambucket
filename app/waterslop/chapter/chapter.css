@@ -6,7 +6,7 @@
   --muted: #ada496;
   --line: #d8cbb833;
   --serif: "Libre Baskerville", Baskerville, serif;
-  --sans: Manrope, Arial, sans-serif;
+  --sans: Manrope, 'Manrope fallback', Arial, sans-serif;
   color-scheme: dark;
   font-family: var(--serif);
   color: var(--ink);
@@ -140,8 +140,11 @@
 .ws-chapter .texture {
   z-index: 7;
   opacity: 0.035;
-  background: var(--ws-grain, none) repeat;
   mix-blend-mode: screen;
+}
+/* Chiambucket: fetched once the chapter wakes, not with the page */
+.ws-chapter .stage[data-ready] .texture {
+  background: var(--ws-grain, none) repeat;
 }
 .ws-chapter .halo {
   z-index: 1;
@@ -310,8 +313,10 @@
   height: 22vh;
   object-fit: contain;
 }
+/* Chiambucket: the power panel sits higher by a transform, not top, so the
+   change as the reader scrolls is not a layout shift. */
 .ws-chapter .component-copy[data-part="power"] {
-  top: max(9%, calc(var(--ws-top-inset, 0px) + 24px));
+  transform: translateY(calc(max(9svh, var(--ws-top-inset, 0px) + 24px) - 17svh));
   width: 34%;
   left: 60%;
 }
@@ -467,7 +472,7 @@
   .ws-chapter .component-copy[data-part="power"] {
     left: 7%;
     width: 86%;
-    top: 34%;
+    transform: translateY(-12svh);
   }
   .ws-chapter .component-copy[data-part="power"] h2 {
     font-size: 8vw;
@@ -515,9 +520,6 @@
   }
   .ws-chapter #comparison canvas {
     height: 17vh;
-  }
-  .ws-chapter .component-copy[data-part="power"] {
-    top: 28%;
   }
   .ws-chapter .power-grid button {
     min-height: 43px;

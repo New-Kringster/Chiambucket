@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { fill } from '@/lib/fill';
 import { Cover, Page, type Frame } from './Story';
 import { words } from './words';
+import Shot, { Crop } from './Shot';
 import type { WaterslopCopy } from './_copy';
 
 /* CameraChapter: the camera focus test (report Figures 3.7 and 3.8) on one page:
@@ -17,6 +18,7 @@ const I = '/images/waterslop/';
 const LENSES = ['160', '120'] as const;
 const DISTS = ['3', '4', '6'] as const;
 const CHARTS = ['b', 'a'] as const;
+const PART_X = { left: 0, centre: 50, right: 100 } as const;
 
 function Seg<T extends string>({ items, value, set, label }: { items: ReadonlyArray<{ key: T; label: string }>; value: T; set: (v: T) => void; label: string }) {
   return (
@@ -42,12 +44,12 @@ export function FocusLab({ t }: { t: CameraCopy['lab'] }) {
       </div>
       <div className="fl-grid">
         <figure className="fl-full">
-          <img src={src} alt={fill(t.alt, { lens, chart: chart.toUpperCase(), dist })} loading="lazy" decoding="async" />
+          <img src={src} alt={fill(t.alt, { lens, chart: chart.toUpperCase(), dist })} width={1600} height={1200} loading="lazy" decoding="async" />
           <figcaption>{fill(t.caption, { lens, dist })}{chosen ? t.chosen : ''}</figcaption>
         </figure>
         {(['centre', 'left', 'right'] as const).map((part) => (
           <figure key={part} className={`fl-crop fl-${part}`}>
-            {part === 'right' && noRight ? <div className="fl-none">{t.notInFrame}</div> : <div className="fl-zoom" style={{ backgroundImage: `url(${src})` }} role="img" aria-label={fill(t.cropAria, { part: t.parts[part] })} />}
+            {part === 'right' && noRight ? <div className="fl-none">{t.notInFrame}</div> : <div className="fl-zoom" role="img" aria-label={fill(t.cropAria, { part: t.parts[part] })}><Crop src={src} zoom={3} x={PART_X[part]} y={50} /></div>}
             <figcaption>{t.parts[part]}</figcaption>
           </figure>
         ))}
@@ -60,9 +62,7 @@ export function FocusLab({ t }: { t: CameraCopy['lab'] }) {
         .fl-full { grid-row: 1 / span 3; margin: 0; display: flex; flex-direction: column; min-height: 0; }
         .fl-full img { width: 100%; height: auto; border-radius: 4px; display: block; border: 1px solid #d8cbb833; }
         .fl-crop { margin: 0; min-width: 0; }
-        .fl-zoom { width: 100%; aspect-ratio: 4 / 3; border-radius: 4px; border: 1px solid #d8cbb833; background-size: 300% 300%; background-repeat: no-repeat; background-position: 50% 50%; }
-        .fl-left .fl-zoom { background-position: 0% 50%; }
-        .fl-right .fl-zoom { background-position: 100% 50%; }
+        .fl-zoom { width: 100%; aspect-ratio: 4 / 3; border-radius: 4px; border: 1px solid #d8cbb833; position: relative; overflow: hidden; }
         .fl-none { width: 100%; aspect-ratio: 4 / 3; border-radius: 4px; border: 1px dashed #d8cbb875; display: flex; align-items: center; justify-content: center; font: 500 12px Manrope, Arial, sans-serif; color: #ada496; }
         .fl-grid figcaption { font: 400 11.5px/1.3 Manrope, Arial, sans-serif; color: #ada496; margin-top: 4px; }
         .fl-note { font: 400 13px/1.5 Manrope, Arial, sans-serif; color: #ada496; margin: 0; }
@@ -75,7 +75,7 @@ export function FocusLab({ t }: { t: CameraCopy['lab'] }) {
 const rows = (t: CameraCopy): Frame[] => [
   {
     id: 'cam-why', ...words(t.rows['cam-why']),
-    visual: <img src={I + 'focus-setup.webp'} alt={t.rows['cam-why'].alt} loading="lazy" decoding="async" />,
+    visual: <Shot src={I + 'focus-setup.webp'} alt={t.rows['cam-why'].alt} />,
   },
   {
     id: 'cam-lab', ...words(t.rows['cam-lab']),

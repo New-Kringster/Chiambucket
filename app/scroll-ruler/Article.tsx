@@ -1,5 +1,6 @@
 /* The Scroll Ruler article, rendered in any language: the English page (page.tsx) and
    app/[lang]/scroll-ruler/page.tsx both render it. Its words come from ./_copy. */
+import ArtImg from '../../components/ArtImg';
 import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import ProjectCover, { HardwarePlate } from '../../components/ProjectCover';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
@@ -63,8 +64,8 @@ export default async function ScrollRulerArticle({ lang }: { lang: Lang }) {
           { type: 'download', label: c.hero.links[1], url: FLASHDECK },
         ]}
       >
-        <img src="/images/esp-icon.webp" alt="ESP32-S3" />
-        <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" />
+        <img src="/images/esp-icon.webp" alt="ESP32-S3" width={30} height={30} loading="lazy" decoding="async" />
+        <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" width={30} height={30} loading="lazy" decoding="async" />
       </ProjectCover>
 
       <div className="art-body hp-section">
@@ -131,7 +132,7 @@ export default async function ScrollRulerArticle({ lang }: { lang: Lang }) {
                 ))}
               </ul>
               <figure className="sr-photo">
-                <img src={I + 'reading.webp'} alt={c.hardware.photoAlt} loading="lazy" />
+                <ArtImg fit={false} sizes="(max-width: 900px) 200px, 340px" src={I + 'reading.webp'} w={800} h={800} alt={c.hardware.photoAlt} />
                 <figcaption>{c.hardware.photoCaption}</figcaption>
               </figure>
             </div>
@@ -147,7 +148,7 @@ export default async function ScrollRulerArticle({ lang }: { lang: Lang }) {
           </section>
         </div>
       </div>
-      <ArticleRecommendations exclude="proj-ruler" />
+      <ArticleRecommendations exclude="proj-ruler" lang={lang} />
     </main>
   );
 }

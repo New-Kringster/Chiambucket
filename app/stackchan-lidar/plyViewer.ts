@@ -23,7 +23,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { BASE, DEPTH_GLSL } from './lidarScene';
+import { fetchPacked } from '@/lib/unpack';
+import { BASE, DEPTH_GLSL, loadScan } from './data';
 
 /** Why a .ply could not be read; the playground words each code in the page's language (copy.pg.errors). */
 export type PlyErrorCode = 'notPly' | 'lists' | 'noXyz' | 'short';
@@ -196,7 +197,7 @@ export function createPlyViewer(host: HTMLElement): PlyViewer {
   renderer.domElement.addEventListener('dblclick', onDbl);
 
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
-  const robotP = loader.loadAsync(BASE + 'stackchan.glb').then((g) => { robot = g.scene; robot.visible = false; scene.add(robot); return robot; });
+  const robotP = fetchPacked(BASE + 'stackchan.glb').then((b) => loader.parseAsync(b, BASE)).then((g) => { robot = g.scene; robot.visible = false; scene.add(robot); return robot; });
 
   const setCloud = (P: Float32Array, C: Float32Array, n: number, hasColour: boolean, origin: THREE.Vector3) => {
     geom.setAttribute('position', new THREE.BufferAttribute(P, 3));
@@ -222,7 +223,7 @@ export function createPlyViewer(host: HTMLElement): PlyViewer {
   const api: PlyViewer = {
     ready: Promise.resolve(null as unknown as PlyInfo),
     async bundled() {
-      const [buf, bot] = await Promise.all([fetch(BASE + 'scan.bin').then((r) => r.arrayBuffer()), robotP]);
+      const [buf, bot] = await Promise.all([loadScan(), robotP]);
       const n = new Uint32Array(buf, 0, 1)[0];
       const q = new Int16Array(buf, 4, n * 3), rgb = new Uint8Array(buf, 4 + n * 6, n * 3);
       showRobot = true; bot.visible = true; bot.updateMatrixWorld(true);

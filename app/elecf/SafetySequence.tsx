@@ -1,7 +1,8 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, LazyMotion, domAnimation, m } from 'framer-motion';
+import Swap from '@/components/Swap';
 import { fill } from '@/lib/fill';
+import { pic } from '@/lib/pic';
 import type { ElecfCopy } from './_copy/en';
 
 type T = ElecfCopy['seq'];
@@ -10,16 +11,16 @@ type StepKey = keyof T['steps'];
 /* The steps' structure; their words come from the article's copy (`t.steps`, keyed by step). */
 type Step = {
   key: StepKey;
-  img: string;
+  img: ReturnType<typeof pic>; // all 254 x 254
   tofClosed: boolean;
   alarm: 'idle' | 'armed' | 'sounding';
   tone: 'calm' | 'warn' | 'alarm';
 };
 
 const STEPS: Step[] = [
-  { key: 'open', img: '/images/elecf-door-open.png', tofClosed: false, alarm: 'idle', tone: 'calm' },
-  { key: 'armed', img: '/images/elecf-door-armed.png', tofClosed: true, alarm: 'armed', tone: 'warn' },
-  { key: 'alarm', img: '/images/elecf-warning.png', tofClosed: true, alarm: 'sounding', tone: 'alarm' },
+  { key: 'open', img: pic('/images/elecf-door-open.png', '260px'), tofClosed: false, alarm: 'idle', tone: 'calm' },
+  { key: 'armed', img: pic('/images/elecf-door-armed.png', '260px'), tofClosed: true, alarm: 'armed', tone: 'warn' },
+  { key: 'alarm', img: pic('/images/elecf-warning.png', '260px'), tofClosed: true, alarm: 'sounding', tone: 'alarm' },
 ];
 
 /* The longest of a set of strings (the first one wins a tie), for the hidden sizers. */
@@ -60,23 +61,13 @@ export default function SafetySequence({ t }: { t: T }) {
   }, [auto, inView, reduce]);
 
   return (
-    <LazyMotion features={domAnimation}>
     <div ref={rootRef} className={`ef-seq tone-${step.tone}`} data-no-zoom data-live={inView ? 'on' : 'off'}>
       <div className="ef-seq-media">
         <div className="ef-seq-glow" aria-hidden="true" />
         <div className="ef-seq-screen">
-          <AnimatePresence mode="wait">
-            <m.img
-              key={step.key}
-              src={step.img}
-              alt={w.alt}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.02 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              draggable={false}
-            />
-          </AnimatePresence>
+          <Swap id={step.key} ms={400}>
+            <img {...step.img} width={254} height={254} alt={w.alt} loading="lazy" draggable={false} />
+          </Swap>
         </div>
       </div>
 
@@ -161,9 +152,12 @@ export default function SafetySequence({ t }: { t: T }) {
         @keyframes efAlarmGlow { 0%,100% { opacity: 0.45; transform: scale(0.96); } 50% { opacity: 0.95; transform: scale(1.05); } }
         .ef-seq-screen { position: relative; width: min(260px, 78%); }
         .ef-seq-screen img {
-          width: 100%; display: block; border-radius: 16px;
+          width: 100%; height: auto; display: block; border-radius: 16px;
           box-shadow: 0 24px 60px -24px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.06);
         }
+        .ef-seq-screen img[data-swap] { transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        @starting-style { .ef-seq-screen img[data-swap] { opacity: 0; transform: scale(0.96); } }
+        .ef-seq-screen img[data-swap="out"] { opacity: 0; transform: scale(1.02); }
         .ef-seq-eyebrow {
           font-family: 'inter'; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
           color: var(--accent); font-weight: 600; transition: color 0.4s ease;
@@ -227,6 +221,5 @@ export default function SafetySequence({ t }: { t: T }) {
         }
       `}</style>
     </div>
-    </LazyMotion>
   );
 }

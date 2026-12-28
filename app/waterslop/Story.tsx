@@ -1,6 +1,7 @@
 'use client';
 import { Children, createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { fill } from '@/lib/fill';
+import { pic } from '@/lib/pic';
 import { useUi } from './UiContext';
 
 /* The OCR Reader article's chapter engine, in the PCB chapter's composition.
@@ -185,7 +186,7 @@ export function Cover({ id, chapter, title, contents, bg, lede, focus = [0.5, 0.
   const src = bg.startsWith('/') ? bg : '/images/waterslop/' + bg;
   return (
     <section id={id} className="ws-op" aria-label={fill(ui.coverAria, { n: chapter, title })} data-no-zoom>
-      <img className="ws-op-still" src={src} alt="" loading="lazy" decoding="async"
+      <img className="ws-op-still" {...pic(src, '(max-width: 900px) 100vw, 76vw')} alt="" loading="lazy"
         style={{ objectPosition: `${focus[0] * 100}% ${focus[1] * 100}%` }} />
       <p className="ws-op-n">{fill(ui.coverN, { n: chapter })}</p>
       <h2 className="ws-op-title">{title}</h2>

@@ -13,7 +13,8 @@
   a u32 count, int16 x/y/z in mm in three.js axes (+Z forward, +Y up, origin
   the tilt servo), then u8 r/g/b, sorted in 4 degree columns from left to
   right (tools/stackchan-lidar/pack_scan.py), so revealing it in order fills
-  the room in as the head pans across.
+  the room in as the head pans across. The scan and the model are downloaded
+  packed (scripts/pack-3d.mjs, data.ts) and shared with the playground.
 
   Shots. setShot(name, t) sets where everything should be; a render loop
   eases the camera, the head, the reveal and the colour toward that with
@@ -32,6 +33,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { fetchPacked } from '@/lib/unpack';
+import { BASE, DEPTH_GLSL, loadScan } from './data';
 
 export type Shot = 'meet' | 'sweep' | 'sensors' | 'colour' | 'rest';
 export type LidarScene = {
@@ -45,22 +48,12 @@ export type LidarScene = {
   destroy(): void;
 };
 
-export const BASE = '/stackchan-lidar/';
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const smoother = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 const seg = (p: number, a: number, b: number) => smoother(clamp01((p - a) / (b - a)));
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const lerpV = (a: THREE.Vector3, b: THREE.Vector3, t: number) => a.clone().lerp(b, t);
 const UP = new THREE.Vector3(0, 1, 0);
-
-/* The infrared palette: depth runs from a pale warm white near the robot through amber and laser
-   orange to a deep plum far away. */
-export const DEPTH_GLSL = /* glsl */ `
-  vec3 depthRamp(float r) {
-    float t = clamp((r - 0.7) / 1.8, 0.0, 1.0);
-    vec3 a = vec3(1.0, 0.94, 0.80), b = vec3(1.0, 0.69, 0.36), c = vec3(1.0, 0.36, 0.22), d = vec3(0.42, 0.12, 0.23);
-    return t < 0.33 ? mix(a, b, t / 0.33) : t < 0.66 ? mix(b, c, (t - 0.33) / 0.33) : mix(c, d, (t - 0.66) / 0.34);
-  }`;
 
 const VERT = /* glsl */ `
   attribute float aOrder;
@@ -204,8 +197,8 @@ export function createLidarScene(host: HTMLElement, layout: 'article' | 'home' =
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
   const ready = Promise.all([
-    loader.loadAsync(BASE + 'stackchan.glb'),
-    fetch(BASE + 'scan.bin').then((r) => r.arrayBuffer()),
+    fetchPacked(BASE + 'stackchan.glb').then((b) => loader.parseAsync(b, BASE)),
+    loadScan(),
   ]).then(([gltf, buf]) => {
     robot = gltf.scene;
     yaw = robot.getObjectByName('yaw') ?? null;
@@ -407,11 +400,4 @@ export function createLidarScene(host: HTMLElement, layout: 'article' | 'home' =
   function kick() { if (active && !raf) { last = 0; raf = requestAnimationFrame(step); } }
 
   return api;
-}
-
-export function hasWebGL() {
-  try {
-    const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2') || c.getContext('webgl'));
-  } catch { return false; }
 }

@@ -3,6 +3,8 @@ import { useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { themeForPath } from '../lib/theme';
 import { splitLang } from '../lib/i18n';
+import { slowNet } from '../lib/net';
+import { whenSettled } from '../lib/settle';
 
 /* Page transitions: the bright dissolve (components/dissolve.ts) from one
    page straight into the next.
@@ -24,7 +26,10 @@ import { splitLang } from '../lib/i18n';
 
    Links that open elsewhere (new tab, modifier keys, downloads, other sites,
    same-page anchors) are left alone, as are back and forward. Reduced motion,
-   or a browser without WebGL, keeps plain navigation. */
+   or a browser without WebGL, keeps plain navigation. On a poor connection a
+   click loads the next page afresh: its HTML shows a whole first screen by
+   itself (scripts/first-paint.mjs), while a route change would hold the old
+   page still until the new one's data, styles and scripts were all in. */
 
 const VEIL: Record<string, string> = {
   night: '#0d1214', dusk: '#2b2540', sunlit: '#cdd5c2', golden: '#b6aec3', noon: '#92b6d0', teal: '#8eb2ad', deep: '#000000', mist: '#b5afc4',
@@ -50,12 +55,8 @@ export default function PageTransition() {
     mod: null as typeof import('./dissolve') | null, resolve: null as null | (() => void),
   });
 
-  // Load the shader code when the browser is idle, so the first click is instant.
-  useEffect(() => {
-    const load = () => import('./dissolve').then((m) => { s.current.mod = m; });
-    const ric = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
-    if (ric) ric(load); else window.setTimeout(load, 1500);
-  }, []);
+  // Load the shader code once the page has settled, so the first click is instant.
+  useEffect(() => whenSettled((slow) => { if (!slow) import('./dissolve').then((m) => { s.current.mod = m; }, () => {}); }), []);
 
   useEffect(() => {
     const st = s.current;
@@ -140,6 +141,7 @@ export default function PageTransition() {
       if (url.origin !== location.origin || url.pathname === location.pathname) return;
       if (/\.[a-z0-9]{2,5}$/i.test(url.pathname)) return; // files, not pages
       if (st.phase !== 'idle') { e.preventDefault(); e.stopPropagation(); return; }
+      if (slowNet()) { e.preventDefault(); e.stopPropagation(); location.assign(url.href); return; }
       if (reduced() || !st.mod) return;
       const focus: [number, number] = [e.clientX / innerWidth, 1 - e.clientY / innerHeight];
       const href = url.pathname + url.search + url.hash;

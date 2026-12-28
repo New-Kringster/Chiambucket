@@ -177,15 +177,20 @@ html.hs-home .footer { position: relative; z-index: 3; }
 .hs-art, .hs-reader-scene, .hs-fl-scene, .hs-under { pointer-events: none; }
 .hs-under-inner { pointer-events: auto; }
 .hs-under, .hs-art { position: absolute; inset: 0; }
-/* The painting's own sage until it has decoded, so the opening never shows
-   black. It is on the picture, not the layer: when the painting breaks up,
-   its holes must show the Hello layer underneath, never a flat colour. */
-.hs-art-img { background: radial-gradient(60% 60% at 84% 8%, #f4f1dc 0%, #b9c6ad 50%, #a3b59a 100%); }
+/* The painting itself, 72 px wide and 230 bytes: there from the first paint,
+   under the real one until it has arrived (--hs-tiny), and once more for the
+   opening, already blurred and overexposed (--hs-soft): a live full-screen
+   blur held up the first frame.
+   It is on the picture, not the layer: when the painting breaks up, its holes
+   must show the Hello layer underneath, never a flat colour. */
+.hs-hero { --hs-tiny: url(data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAACQCACdASpIAC0APu1oqk6pqqOiMRQKSVAdiWUAy+AJE1dnEykWB89DsNBsocBn63uPA7XOsmxEdVXjr0rY4OWa10EMUMZA72f1rgDMAAD+1GnlDqoMYSnmmHMhpZYgVOW074abyaDtewlFSWKCrpAcIdNuu2td8kliBl0/tus5TO8de1JGaZhXKXAT86S8X0AfpwJdKzl5xSML3WWkgw6RmgPmcU4b0vOMX9k9rtiJ+mDffDXEbrkpgtbTNEaYkrnCBaXtAPDczF81UuwAAA==); --hs-soft: url(data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACQBgCdASpIAC0APt1WpEyopKOlsR34ARAbiWUAwvge2fYM+3axbSEmHW4g3X1facP7if+W7wkISjZs6suQAP703AHev0uJKOxRLa3BRWj8OgCHq2GMOdUUmNZIrP+ESdrZ//aurTDwDQ8XCm82bSCpDaPjBoDIg2yK3YpwbO6lYscBkNaADPcE63pWLt46dhfDXEboySzayyWtL/xPnXVReSihhJJArN+CQAAA); }
+@media (orientation: portrait) { .hs-hero { --hs-tiny: url(data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAAAQCQCdASooAFcAPulopU2pJqujLjv9mXAdCWUAzQwWbovFt33RjxGEC5ogQsmuHu9eem1aJupo50DatrLlLi1rJAr7Chz3FVn3R279k6UFR0AA/owvAA7K/is03bVh2kilowLfwpaRaH5kDcaKT8/+y8VTPDA1YvZtvrPoirQaHqsUSvZlb4phzboLlmxDQC6QaUJdgXcTlfr7PPoGVuEuS/KBk8AX6VnPkPaUBNTbeKGED04dO0Npd0+4FGUkjWa1swjzDpMG7sFwTAPF0FgIG/gIhTMz0iIEeQp6gAA=); --hs-soft: url(data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAQBwCdASooAFcAPtlYo0yrMqMoM5opIlAbCWUAzfwaFWbPFS7dsyiQzR71uLi2l3fmtByxqt/cIzhH01tMBp/KYAD+9Mm79BYK8Alv9wO5qQrhgiscFqQBqhJs8iTyrZeUnLq9VG/XOZGV84OqDrtYd1bpJBG2lJ6Yll1iWlotxS8TYTT2hdFgrkZ2VU8GcLJuprxcMChZ2v+MA9budA1avOU61QAA); } }
+.hs-art-img { background: #b9c6ad var(--hs-tiny) 50% 50% / cover no-repeat; }
 .hs-under { background: var(--hs-paper); color: var(--hs-pine); display: grid; place-items: center; padding: 0 var(--hs-gutter); }
 .hs-under-inner { max-width: 1000px; transform-origin: 50% 60%; }
 .hs-under-kicker { font-weight: 800; font-size: clamp(4rem, 13vw, 12rem); letter-spacing: -0.055em; line-height: 0.9; padding-bottom: 0.1em; }
 /* the line under Hello. stays as it was first designed: an italic serif sentence */
-.hs .hs-under-line { margin-top: 1rem; font-family: var(--hs-serif), Georgia, serif; font-style: italic; font-size: clamp(1.3rem, 2.8vw, 2.4rem); line-height: 1.25; max-width: 26ch; }
+.hs .hs-under-line { margin-top: 1rem; font-family: var(--hs-serif), Georgia, serif; font-style: italic; font-size: clamp(1.3rem, 2.8vw, 2.4rem); line-height: 1.25; max-width: 14.73em; } /* 26ch of Newsreader; ch would follow the stand-in font and wrap differently */
 .hs-art img, .hs-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hs-art canvas { opacity: 0; pointer-events: none; }
 .hs-hero.is-dissolving .hs-art canvas { opacity: 1; }
@@ -197,7 +202,7 @@ html.hs-home .footer { position: relative; z-index: 3; }
 .hs-art-img { animation: hs-settle 2.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 @keyframes hs-settle { from { transform: scale(1.06); } }
 .hs-art-soft { position: absolute; inset: 0; visibility: hidden; opacity: 0; animation: hs-soft 1.7s cubic-bezier(0.4, 0, 0.2, 1) 0.15s backwards; }
-.hs-art-soft img { filter: blur(28px) brightness(1.4) saturate(0.7); transform: scale(1.08); }
+.hs-art-soft i { position: absolute; inset: 0; background: var(--hs-soft) 50% 50% / cover no-repeat; transform: scale(1.08); }
 @keyframes hs-soft { from { opacity: 1; visibility: visible; } }
 .hs-flare {
   position: absolute; inset: -10%;
@@ -213,7 +218,9 @@ html.hs-home .footer { position: relative; z-index: 3; }
    copies (a cut-out shadow, the glass, a highlight, a rim). */
 .hs-name-wrap { position: absolute; left: 0; right: 0; top: 46%; transform: translateY(-50%); text-align: center; padding: 0 3vw; pointer-events: none; }
 .hs-name { margin: 0; font-size: min(13.4vw, 25vh); line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
-.hs-gw, .hs-gw > span { font-family: var(--hs-sans), system-ui, sans-serif; font-weight: 800; }
+/* the name's own ten letters of Figtree ExtraBold, in the stylesheet so the name is right from the first paint */
+@font-face { font-family: 'hs-name'; font-weight: 800; src: url(data:font/woff2;base64,d09GMgABAAAAAAUMAA8AAAAACZgAAASzAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbgRgcKgZgP1NUQVREAGwRCAqGZIU4ATYCJAM4Cx4ABCAFhEoHIBvJByiehbHbYrK6qGwfRXQxBc9jXf2fm1RXI2PUUHkQsaI/vJJZg3M7eHomriLeoLnnmdwskStEtGvvspoJMJHA9RXzb4B/9r7zfyz1KrS9GuwA78wi/3V+u6jYGkeb2A0wU6t4ez6Q8Wi6kclGt90VlcgIhcYJCBAFACgm7yKEiSD3gQiFLNW+Y/f+2NPHzJ+JjQPwdvRNmzB3Jk1oY+Kg+IUQivz3BqurChrA/xzg/wD/eyC4aBwChAhjEDRhBBAABDmbdnSfYDAorGqxUnzLSTjdUYXaIwBqqxqMRbdqcxnJJJUEZQTtL5PP5Y9n4bjju9CveB/vKb+qhwCPRu4bhaQcUdizaNLk+QJ8vhmQFASHuNm5BO0BW68kdeecAvRKUY1UL+MwmEWCOBqFpx2Iklyh9PeBp20PRXC+Q+/RznaqEx3rcAcI4S0E8RMLCDEAZIFYEA3SHYso6eC8XtRMp8TrgcSHw/lZUWnhFKcoJToYZQJm22uvsfrVxvfz0KuRga3Nj8qa5yMR8YwxW19/3fPGG8PL6/qffPn1yFbiYnUTr9n2zJM1A655BmwdBo05+ciA3L20gVdfmbElg2f+uVcHbnvwqojbwOr760GiTrxUwRcyB1zy6aHm6JU7A+tvXTIBo64OOkZF9JorDxTfeQxltMmsef2eupvW2h+jL5hq3dC5FwH0fSy2vvosygw1Q4aZwaO2vixrXjHbXmL1i+0f+q3zjIoWQzoUFbdO/9P2bta22dAp1Z0W75hU9nd+YVrl2DX9il8vKHTLevBbk08OH3p26tRMXf0PTO6+sv7wUTsP2o8LWmeWNBrQoGZ0q1a1owc2bFz232fqoF01YvSqBrxihozp1aXXhB7Dl3bqXpZ15PNNlc7FAQVNek5r0mBSJ0nZm9CyXa5ZkH13c5puax9MT3DIXz0XtW23oEfP9gsWtenVaU67thvGT+z6RHmRd3hLdcvOLUZkH+7waIuXVyYlnvyYBt9xZ12HgooWfWpLx/XMPk7pSR792Mv1QzR/x3+l3ts3cn7HooqWvW3BmF717dChM4jOcUr3b71PP1E/xLUTZoxa16mkqvl65MBsRL1Ljvh+VI09XN07Mc0TXnr6lzOL2ixscwZ/BgbdgvYFRW0LCm1RQX3cYoKAS7RFAVjwsfp0vyKAYt2h5ZM/HBXb/LeQ1l8C3t3RYDIWfDHozdt+F7/Q6a6fAi4KAIGn7HL6jCH+98saXwpXiVFPGd8JrPqGnGaR3lrJ34oGScLyNh9zmLaFNzurH3D5GgAQIIYB6rRXRwjdGgGiOWsHnDBwDjhbyHCOrYjhCbam1ovLnZHsABkBuBCbwY6hYeqz4kVkqphAlMxnJ5CQ1SClF7sXpM56uZO04/EVQhInxACrlmV5+hMooOOYXCxEW0Fv1OVRKIyf3EYiJnhCEaB0PRjztfXO1KgxiRx3UgIZGMfjGJqwO9SI7KuUy0URhaGJ+67ePoez+6l/oweKSxhQaKJarVpWMz1dXazN11DsIz66k8+SPC5g5zlz+g2js/h3sLKVYMwwVtwOohwM+kCITaukfFEbXct3+tOgBY9B7MUgQ8IePA7IVQEA/zgrAAA=) format('woff2'); }
+.hs-gw, .hs-gw > span { font-family: 'hs-name', var(--hs-sans), system-ui, sans-serif; font-weight: 800; }
 .hs-gw { position: relative; display: inline-block; animation: hs-focus 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.55s backwards; }
 .hs-gw + .hs-gw { animation-delay: 0.75s; }
 /* backwards, not both: a filter left on the word (even blur(0)) would stop its glass seeing the sky */

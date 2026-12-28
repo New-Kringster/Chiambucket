@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { pic } from '@/lib/pic';
 
 /* Key links surfaced at the top of an article hero (GitHub, demo, video, CAD, downloads).
    Server component, no client JS. First link renders as the primary (filled) pill. */
@@ -43,7 +44,7 @@ export default function ArticleLinks({ links, linkClassName }: { links: ArtLink[
     <div className="art-links">
       {links.map((l, i) => (
         <a key={l.url} className={linkClassName ?? `art-link${i === 0 ? ' primary' : ''}`} href={l.url} target="_blank" rel="noopener">
-          {l.img ? <img src={l.img} alt="" width={18} height={18} className="art-link-img" /> : ICONS[l.type]}
+          {l.img ? <img {...pic(l.img, '18px')} alt="" width={18} height={18} loading="lazy" className="art-link-img" /> : ICONS[l.type]}
           <span>{l.label}</span>
         </a>
       ))}

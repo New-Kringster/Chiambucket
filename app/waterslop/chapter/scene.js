@@ -13,6 +13,8 @@ import { powerChips, powerChipForMesh } from "./power-data.js";
 import { enclosureRotation } from "./interaction.js";
 import { board as boardFrame, shellOffset } from "./board-frame.js";
 import { layerColours } from "./layer-colours.js";
+// Chiambucket: the models come gzipped (scripts/pack-3d.mjs).
+import { fetchPacked } from "../../../lib/unpack";
 
 const colour = (hex) => new THREE.Color(hex);
 
@@ -292,10 +294,13 @@ export async function createScene(host, onProgress, { assetBase }) {
     return t;
   }
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const model = async (name) =>
+    loader.parseAsync(await fetchPacked(asset(name)), "");
   const [gltf, boardLayers, boardAO] = await Promise.all([
-    loader.loadAsync(asset("board.glb")),
+    model("board.glb"),
     dataTexture("board-layers.webp"),
-    dataTexture("board-ao.webp"),
+    // Chiambucket: occlusion is smooth, so it is an AVIF a quarter of the size.
+    dataTexture("board-ao.avif").catch(() => dataTexture("board-ao.webp")),
   ]);
   const source = gltf.scene;
   source.updateMatrixWorld(true);
@@ -518,16 +523,28 @@ export async function createScene(host, onProgress, { assetBase }) {
     return { halo, light };
   });
 
+  // Chiambucket: the board shows as soon as it is here; the enclosure and the
+  // layer drawings, which come later in the story, follow behind it.
   onProgress("Loading the enclosure…");
-  const [bm, tm, ...layerMaps] = await Promise.all([
-    loader.loadAsync(asset("shell-bottom.glb")),
-    loader.loadAsync(asset("shell-top.glb")),
+  let bottom = null,
+    top = null,
+    layerMeshes = [],
+    layerMaps = [],
+    disposed = false;
+  const layerGroup = new THREE.Group();
+  content.add(layerGroup);
+  async function loadRest() {
+  const [bm, tm, ...maps] = await Promise.all([
+    model("shell-bottom.glb"),
+    model("shell-top.glb"),
     ...Array.from({ length: Math.ceil(layerSteps.length / 3) }, (_, i) =>
       dataTexture(`layers-${i}.webp`),
     ),
   ]);
-  const bottom = bm.scene,
-    top = tm.scene;
+  if (disposed) return;
+  layerMaps = maps;
+  bottom = bm.scene;
+  top = tm.scene;
   for (const shell of [bottom, top]) {
     shell.position.fromArray(shellOffset);
     content.add(shell);
@@ -548,9 +565,7 @@ export async function createScene(host, onProgress, { assetBase }) {
 
   // Each layer is one KiCad colour stored as coverage in one channel.
   const holes = boardAO;
-  const layerGroup = new THREE.Group();
-  content.add(layerGroup);
-  const layerMeshes = layerSteps.map((step, i) => {
+  layerMeshes = layerSteps.map((step, i) => {
     const mat = new THREE.ShaderMaterial({
       uniforms: {
         map: { value: layerMaps[Math.floor(i / 3)] },
@@ -599,6 +614,10 @@ export async function createScene(host, onProgress, { assetBase }) {
     layerGroup.add(m);
     return m;
   });
+  lastFrame = "";
+  if (lastRender) render(...lastRender);
+  }
+  const complete = loadRest();
 
   let width = 0,
     height = 0,
@@ -786,9 +805,9 @@ export async function createScene(host, onProgress, { assetBase }) {
       m.material.uniforms.opacity.value = state.blueprint * state.layers[i];
     layerGroup.visible = state.blueprint > 0.001;
     const closure = reduced ? Number(state.closure > 0.5) : state.closure;
-    bottom.position.z = shellOffset[2] + (1 - closure) * 27;
-    top.position.z = shellOffset[2] - (1 - closure) * 29;
-    for (const shell of [bottom, top]) {
+    if (bottom) bottom.position.z = shellOffset[2] + (1 - closure) * 27;
+    if (top) top.position.z = shellOffset[2] - (1 - closure) * 29;
+    for (const shell of bottom ? [bottom, top] : []) {
       shell.visible = state.assembly > 0.001;
       shell.traverse((o) => {
         if (o.isMesh) {
@@ -807,7 +826,9 @@ export async function createScene(host, onProgress, { assetBase }) {
   return {
     render,
     renderer,
+    complete,
     dispose() {
+      disposed = true;
       observer.disconnect();
       scene.traverse((o) => {
         o.geometry?.dispose();

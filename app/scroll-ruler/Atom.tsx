@@ -13,6 +13,7 @@
          kDim 0x8410, the rule 0x2104 and the hint grey 0x4208.
 */
 import type { ReactNode } from 'react';
+import { pic } from '@/lib/pic';
 
 export type Mode = 'calibrating' | 'confirming' | 'measuring';
 export type ScreenState = { mode: Mode; pressed: boolean; steps: number; calSteps: number; per10cm: number };
@@ -20,7 +21,7 @@ export type ScreenState = { mode: Mode; pressed: boolean; steps: number; calStep
 export function Atom({ children, className, label, onPress }: { children: ReactNode; className?: string; label?: string; onPress?: boolean }) {
   return (
     <div className={`sr-atom${className ? ` ${className}` : ''}${onPress ? ' is-button' : ''}`} data-no-zoom role={label ? 'img' : undefined} aria-label={label}>
-      <img className="sr-atom-frame" src="/images/scroll-ruler/atoms3r-front.webp" alt="" aria-hidden="true" draggable={false} />
+      <img className="sr-atom-frame" {...pic('/images/scroll-ruler/atoms3r-front.webp', '(max-width: 900px) 160px, 240px')} width={961} height={960} loading="lazy" alt="" aria-hidden="true" draggable={false} />
       <div className="sr-atom-screen">{children}</div>
     </div>
   );

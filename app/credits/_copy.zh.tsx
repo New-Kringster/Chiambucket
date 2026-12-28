@@ -29,7 +29,6 @@ const zh: CreditsCopy = {
     title: '软件与字体',
     list: [
       <><b>Next.js 和 React</b>，用 TypeScript 编写</>,
-      <><b>Framer Motion</b>，用在 homelab 页面和项目演示里</>,
       <><b>Lychee</b>，我为摄影页面自己托管的相册</>,
       <><b>Oswald、Inter 和 DM Sans</b>，网站的主要字体</>,
       <><b>Canvas</b>，用来画每个页面背后的天空、云朵、草地和大海，只画一次，之后只用 CSS 让它们动起来</>,

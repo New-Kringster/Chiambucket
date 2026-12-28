@@ -10,19 +10,22 @@
   for more room while the flasher's dialog is open), so the frame follows it.
   Until the first message it holds the card's own 2:1 shape, which keeps the
   page from jumping when it loads (a taller box on phones, where the card
-  stacks). The frame gets its address only after the listener is attached, so
+  stacks). The frame gets its address only when it is about half a screen away,
+  and after the listener is attached, so
   the first message, sent once on load, isn't lost. The card picks its light or
   dark theme from the visitor's system setting.
 */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNear } from '@/lib/useNear';
 
 const ORIGIN = 'https://flashdeck.shebang.pro';
 
 export default function FlashdeckEmbed({ slug, title }: { slug: string; title: string }) {
-  const frame = useRef<HTMLIFrameElement>(null);
+  const [frame, near] = useNear<HTMLIFrameElement>('50% 0px');
   const [h, setH] = useState<number | null>(null);
   const [src, setSrc] = useState<string>();
   useEffect(() => {
+    if (!near) return;
     const on = (e: MessageEvent) => {
       if (e.origin !== ORIGIN || e.source !== frame.current?.contentWindow) return;
       const d = e.data as { flashdeck?: string; h?: number } | null;
@@ -31,7 +34,7 @@ export default function FlashdeckEmbed({ slug, title }: { slug: string; title: s
     addEventListener('message', on);
     setSrc(`${ORIGIN}/${slug}/embed`);
     return () => removeEventListener('message', on);
-  }, [slug]);
+  }, [slug, near, frame]);
   return (
     <iframe
       ref={frame}
@@ -39,7 +42,6 @@ export default function FlashdeckEmbed({ slug, title }: { slug: string; title: s
       src={src}
       title={title}
       allow="serial"
-      loading="lazy"
       data-no-zoom
       style={h ? { height: h, aspectRatio: 'auto' } : undefined}
     />

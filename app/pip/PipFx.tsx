@@ -6,9 +6,12 @@
           sets --p (0..1) on the section, eased by a critically damped spring so
           nothing starts or stops dead, and data-beat when it is split into beats.
           The spring runs only while it is moving and the stage is near the screen.
-  Tab5Hero  the opening: the Tab5 in 3D (tab5Scene.ts) turns to face us and
-          grows until its screen fills the view.
+  HeroMeet  the opening: the Tab5 in 3D (tab5Scene.ts) turns to face us and
+          grows until its screen fills the view. A still of it stands in until
+          the page has settled and the scene has loaded, and for good on a poor
+          connection (a tap on the tablet still loads the scene).
   Clip    an autoplaying loop that loads near the screen and plays only on it.
+          On a poor connection its still stands in until it is tapped.
   Desktops  the dots at the foot of the screen: one per chapter, in that
           chapter's desktop colour, like Pip's own desktop pill.
   PageFx  the nav's bottom edge as --pp-nav, and the slide-in for [data-pp-in].
@@ -17,6 +20,10 @@
 */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Tab } from './Parts';
+import { clipSources, pickClip, usePoster, type ClipSource } from '@/components/clips';
+import { slowNet } from '@/lib/net';
+import { pic } from '@/lib/pic';
+import { whenSettled } from '@/lib/settle';
 import type { PipCopy } from './_copy';
 
 /* The labels of the moving parts, from the page's copy (copy.ui); the article passes them in. */
@@ -126,12 +133,14 @@ export function Stage({ id, className, style, children, screens, beats = 0, onBe
   );
 }
 
-/* ── An autoplaying loop that loads near the screen and plays only while on it ── */
-export function Clip({ src, poster, className, label, active = true, eager = false }: {
-  src: string; poster: string; className?: string; label?: string; active?: boolean; eager?: boolean;
+/* ── An autoplaying loop that loads near the screen and plays only while on it ──
+   `tap`: on a poor connection a tap on the still loads the clip (off where a tap already means something else). */
+export function Clip({ src, poster, className, label, active = true, tap = true }: {
+  src: string; poster: string; className?: string; label?: string; active?: boolean; tap?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [load, setLoad] = useState(eager);
+  const [load, setLoad] = useState<ClipSource[] | null>(null);
+  const still = usePoster(ref, poster);
   const reduced = useReduced();
   // the observers outlive renders, so everything sync() reads lives in a ref
   const state = useRef({ on: false, active, load, reduced });
@@ -149,22 +158,25 @@ export function Clip({ src, poster, className, label, active = true, eager = fal
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setLoad(true); near.disconnect(); } }, { rootMargin: '60% 0px' });
+    const fetchIt = () => { v.removeEventListener('click', fetchIt); setLoad(clipSources(src)); };
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      near.disconnect();
+      if (!slowNet()) fetchIt(); else if (tap) v.addEventListener('click', fetchIt);
+    }, { rootMargin: '60% 0px' });
     const on = new IntersectionObserver(([e]) => { state.current.on = e.isIntersecting; sync(); }, { threshold: 0.05 });
-    const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
-    if (!conn?.saveData) near.observe(v);
+    near.observe(v);
     on.observe(v);
-    return () => { near.disconnect(); on.disconnect(); };
+    return () => { near.disconnect(); on.disconnect(); v.removeEventListener('click', fetchIt); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => { const v = ref.current; if (v && load && !reduced) v.load(); sync(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [load, reduced]);
   useEffect(() => { if (active && ref.current) ref.current.currentTime = 0; sync(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [active]);
 
   return (
-    <video ref={ref} className={className} poster={poster} muted loop playsInline preload="none"
+    <video ref={ref} className={className} poster={still} muted loop playsInline preload="none"
       aria-label={label} aria-hidden={label ? undefined : true}>
-      {load && !reduced && <source src={src + '.webm'} type="video/webm" />}
-      {load && !reduced && <source src={src + '.mp4'} type="video/mp4" />}
+      {!reduced && load?.map((f) => <source key={f.src} src={f.src} type={f.type} />)}
     </video>
   );
 }
@@ -176,8 +188,12 @@ export function Clip({ src, poster, className, label, active = true, eager = fal
                     whole way, so there is no cut and no swap)
    q 0.50 to 1      the Meet Pip opener: the title rises letter by letter round Pip, the line follows,
                     and at the end everything, Pip included, slides off like a desktop switch
-   Reduced motion: no pinning; a still of the tablet, then the opener with a still of Pip. */
+   Until the scene is up, a still of the tablet (HERO_STILL, cut from the scene's own opening frame and
+   laid exactly where the scene draws it) plays the first part and a still of Pip fills the slot, so the
+   opening reads the same with or without the scene.
+   Reduced motion: no pinning; the still of the tablet, then the opener with a still of Pip. */
 const ZOOM_END = 0.42;
+const HERO_STILL = '/images/pip/hero-still';
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const span = (v: number, a: number, b: number) => clamp01((v - a) / (b - a));
 
@@ -185,13 +201,31 @@ export function HeroMeet({ hero, title, lede, slotLabel, ui }: { hero: ReactNode
   const host = useRef<HTMLDivElement>(null);
   const slot = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
+  const [slotStill, setSlotStill] = useState(false);   // the reader is on the way to Meet Pip and there is no scene yet
   const reduced = useReduced();
   const q = useRef(0);
   const scene = useRef<import('./tab5Scene').Tab5Scene | null>(null);
 
   useEffect(() => {
     const el = host.current;
-    if (!el) return;
+    if (!el || reduced) return;
+    let close = () => {}, settled = false, near = false;
+    const begin = () => { stopWaiting(); close = open(el); };
+    const maybe = () => { if (settled && near) begin(); };
+    const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; maybe(); }, { rootMargin: '25% 0px' });
+    const calm = whenSettled((slow) => {
+      if (slow) { el.addEventListener('click', begin); return; }
+      settled = true;
+      maybe();
+    });
+    const stopWaiting = () => { calm(); io.disconnect(); el.removeEventListener('click', begin); };
+    io.observe(el);
+    return () => { stopWaiting(); close(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduced]);
+
+  /* Loads the scene into the host and runs it; returns what takes it down again. */
+  const open = (el: HTMLDivElement) => {
     let alive = true, raf = 0, visible = true;
     const video = document.createElement('video');
     video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
@@ -204,12 +238,12 @@ export function HeroMeet({ hero, title, lede, slotLabel, ui }: { hero: ReactNode
     el.insertBefore(video, el.firstChild);
     // if Safari still refuses (Low Power Mode does), the reader's first tap starts it
     let started = false;
-    const unlock = () => { if (started || reduced) return; video.play().then(() => { started = true; if (!visible || document.hidden) video.pause(); }, () => {}); };
+    const unlock = () => { if (started) return; video.play().then(() => { started = true; if (!visible || document.hidden) video.pause(); }, () => {}); };
     const GESTURES = ['touchend', 'click', 'keydown'] as const;
     for (const ev of GESTURES) document.addEventListener(ev, unlock, { capture: true, passive: true });
     video.addEventListener('playing', () => { started = true; });
     // the H.264 copy: smaller than the WebM, and decoded in hardware on iPhones
-    if (!reduced) { video.src = '/videos/pip/pip-layer.mp4'; video.preload = 'auto'; }
+    video.src = pickClip('/videos/pip/pip-layer', false); video.preload = 'auto';
 
     // the handoff, worked out every frame from the stage's progress and where the slot is now
     const handoff = () => {
@@ -238,36 +272,39 @@ export function HeroMeet({ hero, title, lede, slotLabel, ui }: { hero: ReactNode
     const start = () => { if (!raf && visible) raf = requestAnimationFrame(loop); };
     import('./tab5Scene').then(({ createTab5Scene }) => {
       if (!alive) return;
+      /* The scene is shown once the tablet, its home picture and Pip's first frame are all there, so it takes
+         over from the still without a gap. A browser that won't load the video by itself doesn't hold it up. */
+      let model = false, pip = video.readyState >= 2;
+      const show = () => {
+        if (!alive || !model || !pip) return;
+        // two frames on, so the first picture shown is a drawn one
+        requestAnimationFrame(() => requestAnimationFrame(() => { if (alive) setReady(true); }));
+      };
+      const pipIn = () => { pip = true; show(); };
+      if (!pip) { video.addEventListener('loadeddata', pipIn, { once: true }); setTimeout(pipIn, 6000); }
       try {
         scene.current = createTab5Scene(el, {
-          video, glb: '/pip/tab5.glb', wallpaper: '/images/pip/mopi-home.webp', still: reduced ? '/images/pip/mopi-home-still.webp' : undefined,
-          onReady: () => {
-            if (!alive) return;
-            setReady(true);
-            if (!reduced && visible) video.play().catch(() => {});
-            // reduced motion: one still frame, the tablet turned a little, Pip on its home screen
-            if (reduced) { scene.current?.setProgress(0.12); scene.current?.render(); }
-          },
+          video, glb: '/pip/tab5.glb', wallpaper: '/images/pip/mopi-home.webp',
+          onReady: () => { model = true; show(); if (alive && visible) video.play().catch(() => {}); },
         });
       } catch { return; }
-      if (reduced) return;
       handoff();
       video.play().catch(() => {});
       start();
-    });
+    }, () => {});
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (visible && !reduced) { video.play().catch(() => {}); start(); } else video.pause();
+      if (visible) { video.play().catch(() => {}); start(); } else video.pause();
     });
     io.observe(el);
-    const onResize = () => { scene.current?.resize(); if (reduced) scene.current?.render(); };
+    const onResize = () => scene.current?.resize();
     window.addEventListener('resize', onResize);
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
       scene.current?.setPointer((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1);
     };
     window.addEventListener('pointermove', onMove, { passive: true });
-    const onVis = () => { if (document.hidden) video.pause(); else if (visible && !reduced) video.play().catch(() => {}); };
+    const onVis = () => { if (document.hidden) video.pause(); else if (visible) video.play().catch(() => {}); };
     document.addEventListener('visibilitychange', onVis);
     return () => {
       alive = false; io.disconnect();
@@ -275,10 +312,11 @@ export function HeroMeet({ hero, title, lede, slotLabel, ui }: { hero: ReactNode
       window.removeEventListener('resize', onResize); window.removeEventListener('pointermove', onMove);
       document.removeEventListener('visibilitychange', onVis);
       if (raf) cancelAnimationFrame(raf);
-      video.pause(); if (video.src) { video.removeAttribute('src'); video.load(); } video.remove();
+      video.pause(); video.removeAttribute('src'); video.load(); video.remove();
       scene.current?.destroy(); scene.current = null;
+      setReady(false);
     };
-  }, [reduced]);
+  };
 
   let i = 0;
   const n = title.replace(/ /g, '').length;
@@ -287,13 +325,17 @@ export function HeroMeet({ hero, title, lede, slotLabel, ui }: { hero: ReactNode
       {/* the desktop dots count Meet Pip from where its opener starts, not from the top of the page */}
       <span id="meet" className="pp-hm-anchor" aria-hidden="true" />
       <Stage className={`pp-hero pp-hm${ready ? ' is-ready' : ''}`} screens={5.6} label={ui.heroStage}
-        onProgress={(v) => { q.current = v; }}>
+        onProgress={(v) => { q.current = v; if (v > 0.05) setSlotStill(true); }}>
+        <picture className="pp-hero-still">
+          <source media="(min-aspect-ratio: 105/100)" srcSet={`${HERO_STILL}-wide.avif`} type="image/avif" />
+          <img src={`${HERO_STILL}.avif`} alt="" width={1000} height={720} fetchPriority="high" loading="eager" decoding="async" />
+        </picture>
         <div className="pp-hero-gl" ref={host} aria-hidden="true" />
         {hero}
         <div className="pp-op pp-hm-op" style={{ ['--acc' as string]: '#00ffff', ['--n' as string]: n }}>
           <div className="pp-op-in">
             <div className="pp-op-pip pp-hm-slot" ref={slot} role="img" aria-label={slotLabel}>
-              {reduced && <img src="/images/pip/mopi-slot.webp" alt="" />}
+              {(reduced || slotStill) && <img {...pic('/images/pip/mopi-slot.webp', '(max-width: 900px) 72vw, 46vh')} alt="" />}
             </div>
             <h2 className="pp-op-t" aria-label={title} style={{ ['--w' as string]: wordUnits(title) }}>
               {title.split(' ').map((w, wi) => (
@@ -420,6 +462,7 @@ const TOUCHES = [
   { k: 'expand', img: '/images/pip/touch-pane.webp', img2: '/images/pip/touch-full.webp' },
   { k: 'back', img: '/images/pip/touch-pane.webp', img2: '/images/pip/touch-full.webp' },
 ] as const satisfies ReadonlyArray<{ k: keyof PipCopy['touches']; img: string; img2?: string }>;
+const TC = '(max-width: 560px) 200vw, (max-width: 900px) 100vw, 45vw';   // two of the cells zoom in 2.2x
 
 export function Touches({ words }: { words: PipCopy['touches'] }) {
   const ref = useRef<HTMLUListElement>(null);
@@ -436,9 +479,9 @@ export function Touches({ words }: { words: PipCopy['touches'] }) {
         <li key={t.k} className={`pp-tc is-${t.k}`}>
           <div className="pp-tc-scr" role="img" aria-label={w.alt}>
             <div className="pp-tc-world">
-              {img2 && t.k === 'back' && <img className="pp-tc-under" src={t.img} alt="" loading="lazy" decoding="async" />}
-              <img className="pp-tc-page" src={t.k === 'back' ? img2 : t.img} alt="" loading="lazy" decoding="async" />
-              {t.k === 'expand' && <img className="pp-tc-grow" src={img2} alt="" loading="lazy" decoding="async" />}
+              {img2 && t.k === 'back' && <img className="pp-tc-under" {...pic(t.img, TC)} alt="" loading="lazy" />}
+              <img className="pp-tc-page" {...pic(t.k === 'back' ? img2! : t.img, TC)} alt="" loading="lazy" />
+              {t.k === 'expand' && <img className="pp-tc-grow" {...pic(img2!, TC)} alt="" loading="lazy" />}
               {t.k === 'drag' && <i className="pp-tc-trail" />}
               {(t.k === 'tap' || t.k === 'expand') && <><i className="pp-tc-dot" /><i className="pp-tc-ring" /></>}
             </div>
@@ -482,8 +525,8 @@ export function HatchSlides({ steps, ui }: { steps: HatchStep[]; ui: Ui }) {
           {steps.map((s, n) => (
             <span key={s.src} className={`pp-slides-step${n === i ? ' on' : ''}`} aria-hidden={n !== i}>
               {s.clip
-                ? <Clip src={s.clip.src} poster={s.clip.poster} className="pp-screen" label={s.alt} active={n === i && on} />
-                : <img className="pp-screen" src={s.src} alt={s.alt} loading="lazy" decoding="async" />}
+                ? <Clip src={s.clip.src} poster={s.clip.poster} className="pp-screen" label={s.alt} active={n === i && on} tap={false} />
+                : <img className="pp-screen" {...pic(s.src, '(max-width: 900px) 100vw, 50vw')} alt={s.alt} loading="lazy" />}
             </span>
           ))}
         </button>
@@ -557,7 +600,7 @@ export function PipDeck({ pips, ui }: { pips: PipCard[]; ui: Ui }) {
             <article key={q.name} className={`pp-deck-card${d === 0 ? ' is-top' : ''}${f}`} aria-hidden={d !== 0}
               style={{ ['--d' as string]: Math.min(d, 3), ['--vis' as string]: d <= 3 ? 1 : 0, ['--c' as string]: q.color, zIndex: n - d } as CSSProperties}
               onAnimationEnd={() => setFly((x) => (x && x.i === i ? null : x))}>
-              <div className="pp-deck-pic"><img src={q.img} alt="" loading="lazy" decoding="async" draggable={false} /></div>
+              <div className="pp-deck-pic"><img {...pic(q.img, '240px')} alt="" loading="lazy" draggable={false} /></div>
               <div className="pp-deck-txt">
                 <b>{q.name}</b>
                 <em>{q.look}</em>

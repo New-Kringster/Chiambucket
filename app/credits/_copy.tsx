@@ -37,7 +37,6 @@ const en = {
     title: 'Software and typefaces',
     list: [
       <><b>Next.js and React</b>, written in TypeScript</>,
-      <><b>Framer Motion</b> for the homelab page and the project demos</>,
       <><b>Lychee</b>, the photo gallery I host for the photography page</>,
       <><b>Oswald, Inter and DM Sans</b>, the main typefaces</>,
       <><b>Canvas</b> for the painted skies, clouds, grass and sea behind every page, drawn once and moved only with CSS</>,

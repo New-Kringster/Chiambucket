@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import PageLink from '@/components/PageLink';
 import { IcGrid, IcHome } from '../../components/Icons';
 import { LANGS, HTML_LANG, localize } from '@/lib/i18n';
 import { notFoundCopy } from './_copy';
@@ -22,8 +22,8 @@ export default function NotFoundBody() {
             <h1 className="nf-code">404</h1>
             <p className="ct-sub nf-sub">{c.sub}</p>
             <div className="nf-btns">
-              <Link href={localize('/', l)} className="hp-btn"><IcHome /> {c.home}</Link>
-              <Link href={localize('/#projects', l)} className="hp-btn hp-btn-ghost"><IcGrid /> {c.projects}</Link>
+              <PageLink href={localize('/', l)} className="hp-btn"><IcHome /> {c.home}</PageLink>
+              <PageLink href={localize('/#projects', l)} className="hp-btn hp-btn-ghost"><IcGrid /> {c.projects}</PageLink>
             </div>
           </div>
         );

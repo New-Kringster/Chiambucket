@@ -25,6 +25,8 @@ export default function PairCompare({ t }: { t: WaterslopCopy['simgen2']['compar
     const r = stage.current?.getBoundingClientRect(); if (!r) return;
     setPos(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)));
   };
+  // the strips' and meters' own sizes, so their room is there before they are
+  const [strip, meter] = p.n > 15 ? [{ width: 141, height: 62 }, { width: 141, height: 124 }] : [{ width: 140, height: 43 }, { width: 140, height: 107 }];
   const style = { '--pos': `${(pos * 100).toFixed(2)}%` } as CSSProperties;
   return (
     <div className="pc" data-no-zoom>
@@ -33,12 +35,12 @@ export default function PairCompare({ t }: { t: WaterslopCopy['simgen2']['compar
         onPointerMove={(e) => { if (dragging.current) at(e); }}
         onPointerUp={() => { dragging.current = false; }} onPointerCancel={() => { dragging.current = false; }}>
         <div className="pc-strip">
-          <img src={`${P}p${p.n}-real-strip.webp`} alt={fill(t.realStrip, { meter: p.meter })} draggable={false} />
-          <img className="over" src={`${P}p${p.n}-virt-strip.webp`} alt={t.simStrip} draggable={false} />
+          <img src={`${P}p${p.n}-real-strip.webp`} alt={fill(t.realStrip, { meter: p.meter })} {...strip} draggable={false} loading="lazy" decoding="async" />
+          <img className="over" src={`${P}p${p.n}-virt-strip.webp`} alt={t.simStrip} draggable={false} loading="lazy" decoding="async" />
         </div>
         <div className="pc-meter">
-          <img src={`${P}p${p.n}-real-meter.webp`} alt={fill(t.realMeter, { meter: p.meter })} draggable={false} />
-          <img className="over" src={`${P}p${p.n}-virt-meter.webp`} alt={t.simMeter} draggable={false} />
+          <img src={`${P}p${p.n}-real-meter.webp`} alt={fill(t.realMeter, { meter: p.meter })} {...meter} draggable={false} loading="lazy" decoding="async" />
+          <img className="over" src={`${P}p${p.n}-virt-meter.webp`} alt={t.simMeter} draggable={false} loading="lazy" decoding="async" />
         </div>
         <div className="pc-div" aria-hidden="true"><span /></div>
         <span className="pc-tag l">{t.real}</span><span className="pc-tag r">{t.sim}</span>

@@ -4,6 +4,7 @@ import { useHomelabCopy } from './_copy/context';
 import { localize } from '@/lib/i18n';
 import { useLang } from '@/lib/useLang';
 import { fill } from '@/lib/fill';
+import Pic from './Pic';
 
 function PlannedOutline() {
   return (
@@ -41,7 +42,7 @@ export default function Fleet({ selected, onSelect }: Props) {
           {machine && info ? (
             <>
               <div className="hx-product" key={machine.id}>
-                {machine.photo ? <img src={machine.photo} alt={fill(c.photoAlt, { name: info.name })} /> : <PlannedOutline />}
+                {machine.photo ? <Pic src={machine.photo} sizes="(max-width: 820px) 50vw, 45vw" alt={fill(c.photoAlt, { name: info.name })} /> : <PlannedOutline />}
               </div>
               <div>
                 <span className="hx-tag">{machine.planned ? c.planned : info.role}</span>
@@ -57,7 +58,7 @@ export default function Fleet({ selected, onSelect }: Props) {
             </>
           ) : (
             <>
-              <div className="hx-product"><img className="hx-rack" src="/images/hl-rack-real.jpg" alt={c.rack.alt} /></div>
+              <div className="hx-product"><Pic className="hx-rack" src="/images/hl-rack-real.jpg" sizes="(max-width: 820px) 92px, 223px" alt={c.rack.alt} /></div>
               <div>
                 <h3>{c.tag}</h3>
                 <p>{c.rack.caption} {c.lead}</p>

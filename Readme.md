@@ -9,13 +9,16 @@ Personal portfolio and website for Braven Chiam. Dark-themed ("Dark Sensory / Si
 ## Stack
 
 - **Next.js 15 (App Router) + React 19 + TypeScript** — `app/` directory, server components by default
-- **framer-motion** — available for React animations (CSS handles most transitions)
 - **GSAP ScrollTrigger** — the homepage scroll story (scroll-linked animations that ease toward native scrolling); **three.js** draws its 3D OCR Reader
 - **Background** — one static CSS layer (`components/Backdrop.tsx`, styles at the end of `mainstyle.css`); no canvas or animation, so idle and scrolling pages do no background work
 - **Vercel Analytics + Speed Insights** — loaded in `app/layout.tsx`
-- **Lychee** — self-hosted photo galleries embedded via a remote script (loaded after paint, non-blocking)
+- **Lychee** — the self-hosted photo server behind `/photography`; the page shows small copies of the photos kept in this repo
 - **No Tailwind, no CSS-in-JS** — one global stylesheet, `public/mainstyle.css`
 - **Vercel** — every route prerenders as static
+
+## Loading on a phone
+
+Pages are built to open quickly on a poor mobile connection. `npm run build` runs three steps: it makes small AVIF copies of new pictures and a minified stylesheet, builds the site, and then rewrites every page so its first screen needs only the HTML (`scripts/first-paint.mjs`). Scripts, fonts and the full stylesheets follow once the first screen's picture is in. The rules for keeping it fast are in the "Loading fast" section of `CLAUDE.md`.
 
 ## Running locally
 

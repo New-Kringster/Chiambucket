@@ -5,8 +5,9 @@
    the finished room. The palette is infrared: a warm black, bone text, amber
    and a laser orange, the same ramp the depth view uses. Figtree throughout,
    like the homepage story. */
-html.lr-route body { background: #0e0a09; }
-html.lr-route:not(.lr-end) :is(.sl-scene, .sl-scene > *) { visibility: hidden; }
+/* :has as well as the class, so these hold from the first paint, before the page's scripts run */
+html.lr-route body, html:has(main.ls) body { background: #0e0a09; }
+html:has(main.ls):not(.lr-end) .sl-scene, html:has(main.ls):not(.lr-end) .sl-scene > * { visibility: hidden; }
 html.sensory-active main.ls { background: transparent; }
 
 .ls {
@@ -26,10 +27,20 @@ html.sensory-active main.ls { background: transparent; }
    from it (see .sl-scene in app/sunlit.css); its child carries the backdrop */
 .ls-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; visibility: hidden; transition: opacity 0.8s ease; }
 html.lr-end .ls-bg { opacity: 0; }
-.ls-gl { position: absolute; inset: 0; visibility: visible;
+.ls-stand, .ls-gl { position: absolute; inset: 0; visibility: visible; overflow: hidden; }
+.ls-stand {
   background: radial-gradient(70% 60% at 62% 42%, rgba(255, 106, 61, 0.1), rgba(255, 106, 61, 0) 70%), var(--ink); }
 .ls-gl canvas { display: block; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity 1.2s ease; }
 html.lr-ready .ls-gl canvas { opacity: 1; }
+/* the stills that stand in for the scene. The opening one is only the robot, placed by the height of the view
+   as the scene does it; the rest fill the view. The scene fades in over them and then they go. */
+.ls-stand picture { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; }
+.ls-stand picture.is-on { opacity: 1; }
+.ls-stand img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ls-stand .is-meet img { inset: auto; left: 50%; top: 18.01%; width: auto; height: 23.93%; transform: translateX(-50%); }
+@media (min-aspect-ratio: 1/1) { .ls-stand .is-meet img { left: 70%; top: 32.11%; height: 45.56%; } }
+html.lr-ready .ls-stand picture { opacity: 0; transition: opacity 0.5s ease 0.7s; }
+html.lr-flat .ls-stand picture { display: none; }
 
 /* chapter dots, right edge */
 .ls-dots { position: fixed; z-index: 5; right: clamp(10px, 1.6vw, 24px); top: 50%; transform: translateY(-50%); display: grid; gap: 12px; transition: opacity 0.4s ease; }
@@ -144,9 +155,10 @@ html.pg-lock .pg-view.is-full { position: fixed; inset: 0; z-index: 2147483000; 
 .pg-gl { position: absolute; inset: 0; }
 .pg-gl canvas { display: block; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity 0.8s ease; }
 .pg.is-ready .pg-gl canvas { opacity: 1; }
-/* the still only stands in without WebGL; otherwise it must not catch the pointer meant for the canvas */
+/* the still stands in without WebGL, and on a slow connection until the view is touched and has loaded;
+   it must not catch the pointer meant for the canvas */
 .pg-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
-.pg.is-flat .pg-still { opacity: 1; }
+.pg.is-flat .pg-still, .pg.is-tap .pg-still { opacity: 1; }
 .pg.is-flat .pg-view { cursor: default; touch-action: auto; }
 .pg-msg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0 !important; padding: 9px 16px; border-radius: 999px; pointer-events: none; text-align: center; max-width: calc(100% - 40px);
   font-size: 0.86rem !important; font-weight: 600; color: var(--bone) !important; background: rgba(14, 10, 9, 0.72); border: 1px solid var(--line); }

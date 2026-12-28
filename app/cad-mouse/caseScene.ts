@@ -16,6 +16,7 @@
 */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { fetchPacked } from '@/lib/unpack';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 export type CaseScene = {
@@ -134,7 +135,7 @@ export function createCaseScene(canvas: HTMLCanvasElement, opts: Opts): CaseScen
 
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
-  loader.load(opts.glb, (gltf) => {
+  fetchPacked(opts.glb).then((file) => loader.parseAsync(file, '')).then((gltf) => {
     if (dead) return;
     const edge = new THREE.LineBasicMaterial({ color: 0x1b222c, transparent: true, opacity: 0.6 });
     gltf.scene.traverse((o) => {
@@ -148,7 +149,7 @@ export function createCaseScene(canvas: HTMLCanvasElement, opts: Opts): CaseScen
     part.add(gltf.scene);
     kick();
     opts.onReady?.();
-  }, undefined, () => opts.onError?.());
+  }).catch(() => opts.onError?.());
 
   const resize = () => {
     const el = canvas.parentElement ?? canvas;

@@ -29,7 +29,6 @@ const ja: CreditsCopy = {
     title: 'ソフトウェアと書体',
     list: [
       <><b>Next.js と React</b>、TypeScript で書いています</>,
-      <><b>Framer Motion</b>、ホームラボのページとプロジェクトのデモに</>,
       <><b>Lychee</b>、写真ページ用に自分でホストしているギャラリー</>,
       <><b>Oswald、Inter、DM Sans</b>、メインの書体</>,
       <><b>Canvas</b>、どのページの背景にもある空や雲、草、海の絵に。一度だけ描いて、動きは CSS だけでつけています</>,

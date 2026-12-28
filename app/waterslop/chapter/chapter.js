@@ -30,13 +30,15 @@ function nativeWheel(event) {
 // `assetBase` is the URL prefix for models and textures, ending in "/".
 // `onCover(covered)` reports when the pinned stage fills the viewport, so a
 // host can pause its own background rendering behind it.
+// `ready` (Chiambucket) holds the 3D scene, and only that, until it resolves;
+// `at` (Chiambucket) is the id of a stop to open on.
 // Returns a function that removes every listener and releases the GPU.
 /**
  * @param {HTMLElement} root
- * @param {{ assetBase: string, onCover?: (covered: boolean) => void }} options
+ * @param {{ assetBase: string, onCover?: (covered: boolean) => void, ready?: Promise<void>, at?: string }} options
  * @returns {() => void}
  */
-export function mountChapter(root, { assetBase, onCover = () => {} }) {
+export function mountChapter(root, { assetBase, onCover = () => {}, ready = Promise.resolve(), at = '' }) {
   const listening = new AbortController(),
     signal = listening.signal;
   const $ = (s) => root.querySelector(s),
@@ -241,7 +243,14 @@ export function mountChapter(root, { assetBase, onCover = () => {} }) {
       { signal },
     );
 
-  const onHash = () => navigate(location.hash.slice(1));
+  // Chiambucket: the page has sections called power, camera and enclosure too.
+  // An address with one of those names means the section, which the browser
+  // scrolls to by itself; the chapter's own links still reach its stops.
+  const onHash = (_, immediate = false) => {
+    const id = location.hash.slice(1),
+      there = id && document.getElementById(id);
+    if (!there || root.contains(there)) navigate(id, immediate);
+  };
   let covered = false;
   const onScroll = () => {
     dirty = true;
@@ -378,13 +387,16 @@ export function mountChapter(root, { assetBase, onCover = () => {} }) {
   html.style.scrollBehavior = "auto";
 
   // Text, navigation and scrolling run while the 3D scene loads.
-  navigate(location.hash.slice(1), true);
+  if (at) navigate(at, true);
+  else onHash(null, true);
   onScroll();
   controller.start();
   frame = requestAnimationFrame(update);
 
   (async () => {
     try {
+      await ready;
+      if (disposed) return;
       const { createScene } = await import("./scene.js");
       const created = await createScene(
         $("#scene"),
@@ -396,8 +408,10 @@ export function mountChapter(root, { assetBase, onCover = () => {} }) {
         return;
       }
       scene = created;
-      $(".load-status").hidden = true;
       measure();
+      created.complete.catch(console.error).then(() => {
+        if (!disposed) $(".load-status").hidden = true;
+      });
     } catch (e) {
       if (disposed) return;
       console.error(e);

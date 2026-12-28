@@ -1,21 +1,23 @@
-import localFont from 'next/font/local';
-
 /*
-  Figtree and Newsreader, served from the site itself (app/fonts/, the latin
-  files Google Fonts serves, both under the SIL Open Font License). They used
-  to come from next/font/google, which downloads them at build time and
-  started failing builds whenever Google's response changed. Figtree is the
-  variable file, so one file carries every weight. Each page's CSS reads its
-  own variable name.
+  Which face each page's own CSS uses, as a class for the page's root element.
+  The classes and the @font-face rules are at the top of public/mainstyle.css;
+  the files are in public/fonts/, built by tools/fonts/build.py. Figtree,
+  Newsreader and Nunito are under the SIL Open Font License. Figtree and Nunito
+  are variable files, so one file carries every weight.
+
+  next/font is not used: it put preload hints for the homepage's fonts in the
+  homepage's prefetch payload, so every page that links to it downloaded them.
 */
 
 /** the homepage */
-export const homeSans = localFont({ src: './fonts/figtree-latin.woff2', weight: '300 900', display: 'swap', variable: '--hs-sans' });
-export const homeSerif = localFont({ src: './fonts/newsreader-italic-latin.woff2', weight: '400', style: 'italic', display: 'swap', variable: '--hs-serif' });
+export const homeSans = { variable: 'ff-hs' };
+export const homeSerif = { variable: 'ff-hs-serif' };
 /** the HomeLab page */
-export const homelabSans = localFont({ src: './fonts/figtree-latin.woff2', weight: '300 900', display: 'swap', variable: '--hx-sans' });
+export const homelabSans = { variable: 'ff-hx' };
 /** the archive */
-export const archiveSans = localFont({ src: './fonts/figtree-latin.woff2', weight: '300 900', display: 'swap', variable: '--ar-sans' });
-export const archiveSerif = localFont({ src: './fonts/newsreader-italic-latin.woff2', weight: '400', style: 'italic', display: 'swap', variable: '--ar-serif' });
+export const archiveSans = { variable: 'ff-ar' };
+export const archiveSerif = { variable: 'ff-ar-serif' };
 /** the Stack-chan LiDAR article and its embed */
-export const lidarSans = localFont({ src: './fonts/figtree-latin.woff2', weight: '300 900', display: 'swap', variable: '--ls-sans' });
+export const lidarSans = { variable: 'ff-ls' };
+/** the Pip article (Nunito, the tablet's own face) */
+export const pipSans = { variable: 'ff-pp' };

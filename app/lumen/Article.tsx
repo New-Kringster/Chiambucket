@@ -1,6 +1,10 @@
 /* The LUMEN article, rendered in any language: the English page (page.tsx) and
    app/[lang]/lumen/page.tsx both render it. Its words come from ./_copy; the system
    prompt (./prompt.ts) stays English. Client widgets get their words as props. */
+import ArtImg from '../../components/ArtImg';
+import ArtCover from '../../components/ArtCover';
+import Embed from '../../components/Embed';
+import LumenVideo from './LumenVideo';
 import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import AiMark from '../../components/AiMark';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
@@ -40,7 +44,7 @@ export default async function LumenArticle({ lang }: { lang: Lang }) {
 
       {/* ── Feature hero (decorative; drop a hero photo into art-hero-bg later) ── */}
       <header className="art-hero">
-        <div className="art-hero-bg"><img src="/images/covers/lumen.webp" alt={c.hero.alt} /></div>
+        <ArtCover src="/images/covers/lumen.webp" alt={c.hero.alt} />
         <div className="art-hero-scrim"></div>
         <div className="art-hero-inner hp-section">
           <a className="art-back" href={localize('/#projects', lang)}><BackArrow /> {c.hero.back}</a>
@@ -53,10 +57,10 @@ export default async function LumenArticle({ lang }: { lang: Lang }) {
           <div className="art-toolrow">
             <span className="hp-key">{c.hero.builtWith}</span>
             <div className="icon-stack">
-              <img src="/images/esp-icon.webp" alt="ESP32" />
-              <img src="/images/python-icon.webp" alt="Python" />
-              <img src="/images/docker-icon.webp" alt="Docker" />
-              <img src="/images/vscode-icon.webp" alt="VS Code" />
+              <img src="/images/esp-icon.webp" alt="ESP32" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/python-icon.webp" alt="Python" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/docker-icon.webp" alt="Docker" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/vscode-icon.webp" alt="VS Code" width={30} height={30} loading="lazy" decoding="async" />
             </div>
           </div>
           {/*  KEY LINKS: the repo is private (the spec doc holds graded credentials) and the
@@ -86,10 +90,7 @@ export default async function LumenArticle({ lang }: { lang: Lang }) {
             <p>{c.overview.p[0]}</p>
             <p>{c.overview.p[1]}</p>
             <figure className="lm-demo">
-              <video controls preload="none" poster="/images/posters/lumen-demo.webp" playsInline width={1280} height={720}>
-                <source src="/videos/lumen-demo.webm" type="video/webm" />
-                <source src="/videos/lumen-demo.mp4" type="video/mp4" />
-              </video>
+              <LumenVideo />
               <figcaption>{c.overview.video}</figcaption>
             </figure>
           </section>
@@ -132,7 +133,7 @@ export default async function LumenArticle({ lang }: { lang: Lang }) {
             <HardwareHub t={c.hub} />
             <p>{c.hardware.p2}</p>
             <figure className="art-fig">
-              <img src="/images/lumen-mic.webp" alt={c.hardware.micAlt} loading="lazy" />
+              <ArtImg src="/images/lumen-mic.webp" w={1700} h={1370} alt={c.hardware.micAlt} />
               <figcaption>{c.hardware.micCaption}</figcaption>
             </figure>
           </section>
@@ -155,7 +156,7 @@ export default async function LumenArticle({ lang }: { lang: Lang }) {
             <p>{c.deploy.p[0]}</p>
             <p>{c.deploy.p[1]}</p>
             <figure className="art-fig lm-dash">
-              <img src="/images/lumen-dashboard.webp" alt={c.deploy.dashAlt} loading="lazy" />
+              <ArtImg src="/images/lumen-dashboard.webp" w={1700} h={3452} vh={80} alt={c.deploy.dashAlt} />
               <figcaption>{c.deploy.dashCaption}</figcaption>
             </figure>
           </section>
@@ -164,7 +165,7 @@ export default async function LumenArticle({ lang }: { lang: Lang }) {
             <h2>{c.slides.h}</h2>
             <p>{c.slides.p}</p>
             <div className="art-embed lm-deck">
-              <iframe
+              <Embed
                 title={c.slides.frame}
                 src="https://embed.figma.com/deck/SPhrhpw7sGvLo9PwOkXY8b/LUMEN?embed-host=share"
                 allowFullScreen
@@ -184,7 +185,7 @@ export default async function LumenArticle({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      <ArticleRecommendations exclude="proj-lumen" />
+      <ArticleRecommendations exclude="proj-lumen" lang={lang} />
 
       <style>{`
         /* ── Signal-path flow (high-level pipeline; CSS so nothing overlaps) ── */

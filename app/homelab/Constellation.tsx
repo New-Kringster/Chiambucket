@@ -3,15 +3,16 @@ import { useEffect, useRef, useState } from 'react';
 import { CORE_PHOTO, NODES, type MapNode, type NodeId } from './data';
 import { useHomelabCopy } from './_copy/context';
 import { IcGitHub } from '../../components/Icons';
+import Pic from './Pic';
 
 /** A system's mark where it has no photo. */
 export function Glyph({ id }: { id: NodeId }) {
-  if (id === 'npm') return <img src="/images/npm-icon.webp" alt="" />;
-  if (id === 'cloudflare') return <img src="/images/cloudflare-icon.webp" alt="" />;
+  if (id === 'npm') return <Pic src="/images/npm-icon.webp" sizes="24px" />;
+  if (id === 'cloudflare') return <Pic src="/images/cloudflare-icon.webp" sizes="24px" />;
   if (id === 'github') return <IcGitHub />;
   if (id === 'vercel') return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 22 20H2Z" fill="currentColor" /></svg>;
-  if (id === 'unifi') return <img className="hx-unifi" src="/images/homelab/unifi.jpg" alt="" />;
-  if (id === 'shebang') return <img className="hx-shebang" src="/images/homelab/shebang.svg" alt="" />;
+  if (id === 'unifi') return <Pic className="hx-unifi" src="/images/homelab/unifi.jpg" sizes="24px" />;
+  if (id === 'shebang') return <Pic className="hx-shebang" src="/images/homelab/shebang.svg" sizes="36px" />;
   return null;
 }
 
@@ -45,7 +46,7 @@ export default function Constellation() {
           ))}
         </svg>
         <div className="hx-core-node">
-          <img src={CORE_PHOTO} alt="" />
+          <Pic src={CORE_PHOTO} sizes="(max-width: 820px) 30vw, 27vw" />
           <span>braven-agents</span>
         </div>
         {points.map(({ node: n, x, y }) => (
@@ -58,7 +59,7 @@ export default function Constellation() {
             onClick={() => setSel(sel === n.id ? null : n.id)}
           >
             <span className="hx-sys-pic" aria-hidden="true">
-              {n.photo ? <img src={n.photo} alt="" /> : n.planned ? <i className="hx-sys-dash" /> : <Glyph id={n.id} />}
+              {n.photo ? <Pic src={n.photo} sizes="46px" /> : n.planned ? <i className="hx-sys-dash" /> : <Glyph id={n.id} />}
             </span>
             <span className="hx-sys-text">
               <span className="hx-sys-name">{name(n)}</span>

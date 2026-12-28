@@ -29,7 +29,6 @@ const nl: CreditsCopy = {
     title: 'Software en lettertypes',
     list: [
       <><b>Next.js en React</b>, geschreven in TypeScript</>,
-      <><b>Framer Motion</b> voor de homelabpagina en de projectdemo’s</>,
       <><b>Lychee</b>, de fotogalerij die ik host voor de fotografiepagina</>,
       <><b>Oswald, Inter en DM Sans</b>, de belangrijkste lettertypes</>,
       <><b>Canvas</b> voor de geschilderde luchten, wolken, het gras en de zee achter elke pagina, één keer getekend en alleen met CSS bewogen</>,

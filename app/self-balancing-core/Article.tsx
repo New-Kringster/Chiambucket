@@ -1,5 +1,7 @@
 /* The Self-Balancing Core article, rendered in any language: the English page (page.tsx) and
    app/[lang]/self-balancing-core/page.tsx both render it. Its words come from ./_copy. */
+import ArtImg from '../../components/ArtImg';
+import ArtCover from '../../components/ArtCover';
 import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import AiMark from '../../components/AiMark';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
@@ -44,7 +46,7 @@ export default async function SelfBalancingArticle({ lang }: { lang: Lang }) {
       <ArticleScrollSpy />
 
       <header className="art-hero">
-        <div className="art-hero-bg"><img src={I + 'cover.webp'} alt={c.hero.alt} /></div>
+        <ArtCover phone="40vw" src={I + 'cover.webp'} alt={c.hero.alt} />
         <div className="art-hero-scrim"></div>
         <div className="art-hero-inner hp-section">
           <a className="art-back" href={localize('/#projects', lang)}><BackArrow /> {c.hero.back}</a>
@@ -52,13 +54,15 @@ export default async function SelfBalancingArticle({ lang }: { lang: Lang }) {
             <AiMark project="proj-balancer" />
             <span className="hp-md-tag internship"><i className="hp-m5" aria-hidden="true" />{c.hero.tag}</span>
           </div>
+          {/* the title takes two lines up to 392 px; its stand-in font is 3 px narrower and would fit it on one at 390, then jump */}
+          {['en', 'fr'].includes(lang) && <style>{'@media (max-width: 392px) { .art-title { padding-inline-end: 4px; } }'}</style>}
           <h1 className="art-title">{c.hero.title}</h1>
           <p className="art-lead">{c.hero.lead}</p>
           <div className="art-toolrow">
             <span className="hp-key">{c.hero.builtWith}</span>
             <div className="icon-stack">
-              <img src="/images/esp-icon.webp" alt="ESP32-S3" />
-              <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" />
+              <img src="/images/esp-icon.webp" alt="ESP32-S3" width={30} height={30} loading="lazy" decoding="async" />
+              <img src="/images/PlatformIO-icon.webp" alt="PlatformIO" width={30} height={30} loading="lazy" decoding="async" />
             </div>
           </div>
           <p className="pt-meta">{c.hero.meta}</p>
@@ -92,7 +96,7 @@ export default async function SelfBalancingArticle({ lang }: { lang: Lang }) {
             <h2>{c.tuning.h}</h2>
             <p>{c.tuning.p}</p>
             <figure className="art-fig">
-              <img src={I + 'desk.webp'} alt={c.tuning.alt} loading="lazy" width={1400} height={1018} />
+              <ArtImg src={I + 'desk.webp'} w={1400} h={1018} alt={c.tuning.alt} />
               <figcaption>{c.tuning.caption}</figcaption>
             </figure>
           </section>
@@ -117,7 +121,7 @@ export default async function SelfBalancingArticle({ lang }: { lang: Lang }) {
           </section>
         </div>
       </div>
-      <ArticleRecommendations exclude="proj-balancer" />
+      <ArticleRecommendations exclude="proj-balancer" lang={lang} />
     </main>
   );
 }

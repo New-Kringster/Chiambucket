@@ -1,5 +1,7 @@
 /* The BeadReader article, rendered in any language: the English page (page.tsx) and
    app/[lang]/beadreader/page.tsx both render it. Its words come from ./_copy. */
+import ArtImg from '../../components/ArtImg';
+import { pic } from '@/lib/pic';
 import ArticleScrollSpy from '../../components/ArticleScrollSpy';
 import ProjectCover from '../../components/ProjectCover';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
@@ -10,6 +12,8 @@ export const URL = 'https://www.chiambucket.com/beadreader';
 const DEPLOY_URL =
   'https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FNew-Kringster%2FBeadReader&env=SESSION_SECRET,BOOTSTRAP_ADMIN_CODE&envDescription=SESSION_SECRET%20signs%20the%20login%20cookie%3B%20BOOTSTRAP_ADMIN_CODE%20is%20your%20first%20admin%20login%20code&envLink=https%3A%2F%2Fgithub.com%2FNew-Kringster%2FBeadReader%23environment-variables&project-name=beadreader&repository-name=beadreader&integration-ids=oac_VqOgBHqhEoFTPzGkPd7L0iH6';
 
+/* how wide the cover's screens show */
+const PAGE = '(max-width: 900px) 105px, 21vw';
 /* the chapter rail, by section id */
 const RAIL = ['room', 'library', 'together', 'gate', 'books', 'stats', 'instant', 'stack'] as const;
 
@@ -37,9 +41,9 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
         jump={{ href: '#together', label: c.together.h }}
         visual={
           <div className="pc-pages">
-            <img src="/images/beadreader/contents-dark.webp" alt={c.gate.alt} />
-            <img src="/images/beadreader/reader-paper.webp" alt={c.library.figs[0].alt} fetchPriority="high" />
-            <img src="/images/beadreader/stats-overview-light.webp" alt={c.stats.figs[0].alt} />
+            <img {...pic('/images/beadreader/contents-dark.webp', PAGE)} width={880} height={1396} alt={c.gate.alt} loading="lazy" />
+            <img {...pic('/images/beadreader/reader-paper.webp', PAGE)} width={880} height={1522} alt={c.library.figs[0].alt} fetchPriority="high" />
+            <img {...pic('/images/beadreader/stats-overview-light.webp', PAGE)} width={880} height={832} alt={c.stats.figs[0].alt} loading="lazy" />
           </div>
         }
         links={[
@@ -47,11 +51,11 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
           { type: 'demo', label: c.hero.links.deploy, url: DEPLOY_URL },
         ]}
       >
-        <img src="/images/nextjs-icon.webp" alt="Next.js" />
-        <img src="/images/typescript-icon.webp" alt="TypeScript" />
-        <img src="/images/supabase-icon.webp" alt="Supabase" />
-        <img src="/images/tailwind-icon.webp" alt="Tailwind CSS" />
-        <img src="/images/cloudflare-icon.webp" alt="Cloudflare R2" />
+        <img src="/images/nextjs-icon.webp" alt="Next.js" width={30} height={30} loading="lazy" decoding="async" />
+        <img src="/images/typescript-icon.webp" alt="TypeScript" width={30} height={30} loading="lazy" decoding="async" />
+        <img src="/images/supabase-icon.webp" alt="Supabase" width={30} height={30} loading="lazy" decoding="async" />
+        <img src="/images/tailwind-icon.webp" alt="Tailwind CSS" width={30} height={30} loading="lazy" decoding="async" />
+        <img src="/images/cloudflare-icon.webp" alt="Cloudflare R2" width={30} height={30} loading="lazy" decoding="async" />
       </ProjectCover>
 
       <style>{`
@@ -62,6 +66,7 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
         .br-article #gate img { width: min(100%, calc(470px * 880 / 1396)); }
         .br-feature { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
         .br-feature .art-fig, .br-feature .art-fig img { margin: 0 auto; }
+        .br-feature .art-fig { width: 100%; }
         .br-feature .art-fig img { max-height: 470px; }
         .br-feature figcaption { line-height: 1.5; }
         .br-feature dl { margin-top: 24px; }
@@ -94,7 +99,7 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
             <p>{c.room.p[0]}</p>
             <p>{c.room.p[1]}</p>
             <figure className="art-fig">
-              <img src="/images/beadreader/login-light.webp" width="880" height="1440" alt={c.room.alt} loading="lazy" />
+              <ArtImg src="/images/beadreader/login-light.webp" w={880} h={1440} alt={c.room.alt} />
               <figcaption>{c.room.caption}</figcaption>
             </figure>
           </section>
@@ -105,11 +110,11 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
             <p>{c.library.p[1]}</p>
             <div className="art-grid">
               <figure className="art-fig">
-                <img src="/images/beadreader/reader-paper.webp" width="880" height="1522" alt={c.library.figs[0].alt} loading="lazy" />
+                <ArtImg late fit={false} sizes="(max-width: 900px) 240px, 360px" src="/images/beadreader/reader-paper.webp" w={880} h={1522} alt={c.library.figs[0].alt} />
                 <figcaption>{c.library.figs[0].caption}</figcaption>
               </figure>
               <figure className="art-fig">
-                <img src="/images/beadreader/contents-light.webp" width="880" height="1396" alt={c.library.figs[1].alt} loading="lazy" />
+                <ArtImg fit={false} sizes="(max-width: 900px) 240px, 360px" src="/images/beadreader/contents-light.webp" w={880} h={1396} alt={c.library.figs[1].alt} />
                 <figcaption>{c.library.figs[1].caption}</figcaption>
               </figure>
             </div>
@@ -122,7 +127,7 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
               <p>{c.together.p[1]}</p>
             </div>
             <figure className="art-fig">
-              <img src="/images/posters/br-online.webp" width="720" height="485" alt={c.together.alt} loading="lazy" />
+              <ArtImg fit={false} sizes="(max-width: 900px) 100vw, 400px" src="/images/posters/br-online.webp" w={720} h={485} alt={c.together.alt} />
               <figcaption>{c.together.caption}</figcaption>
             </figure>
           </section>
@@ -138,7 +143,7 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
               </dl>
             </div>
             <figure className="art-fig">
-              <img src="/images/beadreader/contents-dark.webp" width="880" height="1396" alt={c.gate.alt} loading="lazy" />
+              <ArtImg fit={false} sizes="(max-width: 900px) 200px, 300px" src="/images/beadreader/contents-dark.webp" w={880} h={1396} alt={c.gate.alt} />
               <figcaption>{c.gate.caption}</figcaption>
             </figure>
           </section>
@@ -149,11 +154,11 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
             <p>{c.books.p[1]}</p>
             <div className="art-grid">
               <figure className="art-fig">
-                <img src="/images/beadreader/admin-books-light.webp" alt={c.books.figs[0].alt} loading="lazy" />
+                <ArtImg fit={false} sizes="(max-width: 560px) 100vw, (max-width: 900px) 48vw, 440px" src="/images/beadreader/admin-books-light.webp" w={2080} h={1006} alt={c.books.figs[0].alt} />
                 <figcaption>{c.books.figs[0].caption}</figcaption>
               </figure>
               <figure className="art-fig">
-                <img src="/images/beadreader/webtoon.webp" alt={c.books.figs[1].alt} loading="lazy" />
+                <ArtImg fit={false} sizes="(max-width: 560px) 100vw, (max-width: 900px) 48vw, 440px" src="/images/beadreader/webtoon.webp" w={880} h={1522} alt={c.books.figs[1].alt} />
                 <figcaption>{c.books.figs[1].caption}</figcaption>
               </figure>
             </div>
@@ -165,11 +170,11 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
             <p>{c.stats.p[1]}</p>
             <div className="art-grid">
               <figure className="art-fig">
-                <img src="/images/beadreader/stats-overview-light.webp" alt={c.stats.figs[0].alt} loading="lazy" />
+                <ArtImg fit={false} sizes="(max-width: 560px) 100vw, (max-width: 900px) 48vw, 440px" src="/images/beadreader/stats-overview-light.webp" w={880} h={832} alt={c.stats.figs[0].alt} />
                 <figcaption>{c.stats.figs[0].caption}</figcaption>
               </figure>
               <figure className="art-fig">
-                <img src="/images/beadreader/stats-detail-light.webp" alt={c.stats.figs[1].alt} loading="lazy" />
+                <ArtImg fit={false} sizes="(max-width: 560px) 100vw, (max-width: 900px) 48vw, 440px" src="/images/beadreader/stats-detail-light.webp" w={880} h={1536} alt={c.stats.figs[1].alt} />
                 <figcaption>{c.stats.figs[1].caption}</figcaption>
               </figure>
             </div>
@@ -181,11 +186,11 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
             <p>{c.instant.p[1]}</p>
             <div className="art-grid">
               <figure className="art-fig">
-                <img src="/images/beadreader/account-light.webp" alt={c.instant.figs[0].alt} loading="lazy" />
+                <ArtImg fit={false} sizes="(max-width: 560px) 100vw, (max-width: 900px) 48vw, 440px" src="/images/beadreader/account-light.webp" w={880} h={1970} alt={c.instant.figs[0].alt} />
                 <figcaption>{c.instant.figs[0].caption}</figcaption>
               </figure>
               <figure className="art-fig">
-                <img src="/images/beadreader/changelog-light.webp" alt={c.instant.figs[1].alt} loading="lazy" />
+                <ArtImg fit={false} sizes="(max-width: 560px) 100vw, (max-width: 900px) 48vw, 440px" src="/images/beadreader/changelog-light.webp" w={880} h={944} alt={c.instant.figs[1].alt} />
                 <figcaption>{c.instant.figs[1].caption}</figcaption>
               </figure>
             </div>
@@ -200,7 +205,7 @@ export default async function BeadreaderArticle({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      <ArticleRecommendations exclude="proj-beadreader" />
+      <ArticleRecommendations exclude="proj-beadreader" lang={lang} />
     </main>
   );
 }

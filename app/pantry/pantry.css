@@ -60,13 +60,13 @@
 .pt .pt-parts li b { display: block; font-family: 'dmsans'; }
 .pt .pt-parts li span { display: block; }
 .pt-fridge { margin: 0; }
-.pt-fridge img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 42%; border-radius: 16px; display: block; border: 1px solid rgba(255, 255, 255, 0.08); }
+.pt-fridge img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 42%; border-radius: 16px; display: block; border: 1px solid rgba(255, 255, 255, 0.08); }
 .pt-fridge figcaption { font-family: 'inter'; font-size: 0.78rem; color: rgba(232, 232, 232, 0.5); margin-top: 8px; }
 .pt .pt-steps { gap: 18px; max-width: none; }
 .pt .pt-steps > li { padding-left: 30px; }
 .pt .pt-steps > li::before { font-size: 1rem; }
 .pt .pt-steps figure { margin: 12px 0 0; }
-.pt-code img { width: min(240px, 100%); border-radius: 10px; display: block; }
+.pt-code img { width: min(240px, 100%); height: auto; border-radius: 10px; display: block; }
 
 /* ───────────── The working copy of the screen (PantrySim) ───────────── */
 .pxs { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 36px); align-items: center; margin: 22px 0 6px; user-select: none; -webkit-user-select: none; }

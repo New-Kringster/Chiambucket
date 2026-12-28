@@ -14,3 +14,6 @@ npm-debug.log*
 
 # Dev tooling (not deployed)
 temporary screenshots/
+
+# Written by scripts/main-css.mjs before each build
+public/css/

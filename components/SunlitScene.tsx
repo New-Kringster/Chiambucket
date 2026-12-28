@@ -1,32 +1,37 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { picUrl } from '@/lib/pic';
 
 /*
-  SunlitScene — the background of every page, painted like a pastel poster: a
-  sky with soft pastel washes and brush strokes, the sun with faint rays (or,
-  at night, the moon and stars), drifting clouds, and a field of grass along
-  the bottom. Each page has its own time of day: PRESETS below holds each
-  one's colours, light and cloud layout, and app/scenes.css its sky
-  gradients. components/SceneShell.tsx mounts it for the current route.
+  SunlitScene: the painting behind the pages, like a pastel poster: a sky with
+  soft pastel washes and brush strokes, the sun with faint rays (or, at night,
+  the moon and stars), drifting clouds, and a field of grass (on the contact
+  page a beach) along the bottom. Each page has its own time of day: PRESETS
+  below holds each one's colours, light and cloud layout, and app/scenes.css
+  its sky gradients. Day scenes have tiny birds, the night scene fireflies.
 
-  The homepage adds the stone pine and the bird-free version of the field:
-  there SunlitField renders the grass inside <main>, right after the About
-  section, so it is drawn in front of that section (which rises out of it as
-  you scroll) and behind everything after it. On every other page the scene
-  draws its own field, behind all the content. Day scenes have tiny birds,
-  the night scene fireflies in the grass.
+  components/SceneShell.tsx puts the CSS sky up with the page and brings this
+  file in once the page has settled, so nothing here may be needed for the
+  page to look right: it fades in over the sky.
 
   Each part is its own layer so it can move on the compositor alone: clouds
-  drift, the rays shimmer, the sun's glow breathes, the tree and the field
-  sway. All of it is painted once from a fixed seed (again only on resize) and
-  animated by CSS transforms and opacity. Motion runs only while html.sl-alive
-  is set, which this component does while the hero or the closing section is
-  on screen, so the glass cards over the rest of the page are not re-blurred
-  on every frame. Styles live in app/sunlit.css (.sl-*).
+  drift, the rays shimmer, the sun's glow breathes, the field sways. All of it
+  is painted once from a fixed seed (again only on resize) and animated by CSS
+  transforms and opacity. The draw functions are generators: they stop every
+  few strokes (`yield`), so the first painting is done a few milliseconds at a
+  time (paintInSlices), starting once the page has settled, and never holds up
+  a tap.
+
+  Motion runs only while html.sl-alive is set, which this component does while
+  the hero or the footer is on screen, so the glass cards over the rest of the
+  page are not re-blurred on every frame. Styles live in app/sunlit.css and
+  app/scenes.css (.sl-*).
 */
 
 type Ctx = CanvasRenderingContext2D;
 type Rand = () => number;
+/** A painting in progress: each step is a few strokes. */
+type Painting = Generator<void, void>;
 
 // Small seeded PRNG (mulberry32) so the painting is the same on every visit.
 function seeded(seed: number): Rand {
@@ -324,7 +329,7 @@ function grainPattern(ctx: Ctx, rand: Rand) {
   return ctx.createPattern(tile, 'repeat')!;
 }
 
-function drawSky(canvas: HTMLCanvasElement, w: number, h: number, dpr: number, p: Preset) {
+function* drawSky(canvas: HTMLCanvasElement, w: number, h: number, dpr: number, p: Preset): Painting {
   const ctx = prepare(canvas, w, h, dpr);
   ctx.clearRect(0, 0, w, h);
   const rand = seeded(20261018);
@@ -339,6 +344,7 @@ function drawSky(canvas: HTMLCanvasElement, w: number, h: number, dpr: number, p
     const a = fall + between(rand, -Math.PI / 4, Math.PI / 4);
     const d = Math.pow(rand(), 0.8) * reach * (p.night ? 0.3 : 0.45);
     puff(s, sun.x + Math.cos(a) * d, sun.y + Math.sin(a) * d, between(rand, 0.04, 0.1) * reach, p.haze, between(rand, 0.05, 0.12) * (p.night ? 0.6 : 1));
+    if (i % 6 === 5) yield;
   }
 
   // Pastel brushwork, as if the sky were painted: long soft strokes, more of
@@ -348,6 +354,7 @@ function drawSky(canvas: HTMLCanvasElement, w: number, h: number, dpr: number, p
     const len = w * between(rand, 0.25, 0.75);
     const x = between(rand, -0.2, 1) * w - len * 0.3;
     stroke(s, x, y, len, h * between(rand, 0.02, 0.06), between(rand, -0.14, 0.1), pick(rand, p.tints), between(rand, 0.05, 0.12));
+    if (i % 6 === 5) yield;
   }
 
   // Broad, faint beams.
@@ -363,6 +370,7 @@ function drawSky(canvas: HTMLCanvasElement, w: number, h: number, dpr: number, p
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(soft, 0, 0, w, h);
+  yield;
 
   if (p.night) drawMoon(ctx, w, h, sun, rand);
 
@@ -400,7 +408,7 @@ function drawMoon(ctx: Ctx, w: number, h: number, at: { x: number; y: number }, 
 
 /* Stars: many faint ones, denser and brighter towards the top of the sky.
    `bright` paints only the few brighter stars that twinkle on their own layer. */
-function drawStars(canvas: HTMLCanvasElement, w: number, h: number, dpr: number, bright: boolean) {
+function* drawStars(canvas: HTMLCanvasElement, w: number, h: number, dpr: number, bright: boolean): Painting {
   const ctx = prepare(canvas, w, h, dpr);
   ctx.clearRect(0, 0, w, h);
   const rand = seeded(bright ? 8821 : 4410);
@@ -415,12 +423,13 @@ function drawStars(canvas: HTMLCanvasElement, w: number, h: number, dpr: number,
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
     if (bright) puff(ctx, x, y, r * 5, '210,226,255', 0.12);
+    if (i % 32 === 31) yield;
   }
 }
 
 // Thin rays on their own layer, so they can shimmer: faint, uneven, and
 // starting at different distances from the sun.
-function drawRays(canvas: HTMLCanvasElement, w: number, h: number, dpr: number, p: Preset) {
+function* drawRays(canvas: HTMLCanvasElement, w: number, h: number, dpr: number, p: Preset): Painting {
   const ctx = prepare(canvas, w, h, dpr);
   ctx.clearRect(0, 0, w, h);
   if (p.rays <= 0) return;
@@ -436,6 +445,7 @@ function drawRays(canvas: HTMLCanvasElement, w: number, h: number, dpr: number, 
     const alpha = between(rand, 0.06, 0.18) * p.rays;
     beam(ctx, sun, angle, length, gap, 0.4, width * 3.5, p.ray[0], alpha * 0.4);
     beam(ctx, sun, angle, length, gap, 0.2, width, p.ray[1], alpha);
+    if (i % 4 === 3) yield;
   }
 }
 
@@ -556,7 +566,10 @@ const CREST = ['#dcc66f', '#e3d085', '#cdb862', '#c2b05b', '#b6a755'];
    rises to reach above the footer. */
 const FIELD_TOP = 0.6;
 
-function drawGrass(canvas: HTMLCanvasElement, w: number, h: number, full: number, dpr: number, p: Preset, horizon: string | null) {
+// Blades laid between two pauses: well under a millisecond's work on a phone.
+const STROKES = 16;
+
+function* drawGrass(canvas: HTMLCanvasElement, w: number, h: number, full: number, dpr: number, p: Preset, horizon: string | null): Painting {
   const origin = h * FIELD_TOP;
   const ctx = prepare(canvas, w, full - origin, dpr);
   ctx.clearRect(0, 0, w, full - origin);
@@ -593,15 +606,18 @@ function drawGrass(canvas: HTMLCanvasElement, w: number, h: number, full: number
     const dark = depth > 0.25 && rand() < 0.6;
     blade(s, x, y, between(rand, 0.4, 1.1) * band, between(rand, -0.5, -0.18), between(rand, 8, 22) * k, between(rand, -10, 10),
       dark ? '#5d5517' : pick(rand, ['#c7b763', '#b4ab62', '#d6c374']), dark ? between(rand, 0.12, 0.28) : between(rand, 0.1, 0.25));
+    if (i % STROKES === 0) yield;
   }
   ctx.globalAlpha = 1;
   ctx.drawImage(soft, 0, 0, w, full);
+  yield;
 
   // Short tufts along the crest so the hilltop is ragged rather than a clean line.
   for (let i = 0; i < Math.round(w / 1.6); i++) {
     const x = between(rand, -10, w + 10);
     blade(ctx, x, ridge(x) + between(rand, 4, 12), between(rand, 0.03, 0.1) * band, between(rand, -1.6, -0.75),
       between(rand, 1.2, 3.2) * k, between(rand, -3, 3), pick(rand, ['#d2bc66', '#c9b45e', '#dcc66f', '#bfad58']), between(rand, 0.7, 1));
+    if (i % STROKES === 0) yield;
   }
 
   // The main field of strokes, painted back to front, in perspective: the
@@ -618,9 +634,13 @@ function drawGrass(canvas: HTMLCanvasElement, w: number, h: number, full: number
     const r = ridge(x);
     const depth = i < count ? Math.pow(rand(), 1.45) : between(rand, 1, reach);
     strokes.push({ x, y: r + 4 + depth * (h - r + 30), depth });
+    if (i % 500 === 499) yield;
   }
   strokes.sort((a, b) => a.y - b.y);
+  yield;
+  let laid = 0;
   for (const st of strokes) {
+    if (++laid % STROKES === 0) yield;
     const near = Math.min(1, st.depth);
     const size = 0.4 + 1.5 * Math.pow(near, 1.5);
     const t = st.depth + between(rand, -0.1, 0.1);
@@ -648,11 +668,13 @@ function drawGrass(canvas: HTMLCanvasElement, w: number, h: number, full: number
       wv.ellipse(x, y + between(rand, -0.4, 0.4) * tall, between(rand, 70, 170) * (0.45 + d), tall, between(rand, -0.06, 0.06), 0, Math.PI * 2);
       wv.fill();
     }
+    yield;
   }
   ctx.globalAlpha = 1;
   ctx.globalCompositeOperation = 'source-atop';
   ctx.drawImage(wind, 0, 0, w, full);
   ctx.globalCompositeOperation = 'source-over';
+  yield;
 
   // A few pale highlights catching the light, mostly near the crest.
   for (let i = 0; i < Math.round(w / 4); i++) {
@@ -662,6 +684,7 @@ function drawGrass(canvas: HTMLCanvasElement, w: number, h: number, full: number
     const size = 0.5 + 0.6 * depth;
     blade(ctx, x, r + depth * (h - r), between(rand, 0.1, 0.3) * band * size, between(rand, -1.15, -0.5),
       between(rand, 0.4, 1) * k * size, between(rand, -5, 5), pick(rand, ['#ecdd9c', '#e3d189', '#d8ca85']), between(rand, 0.25, 0.6) * (1 - depth * 0.5));
+    if (i % STROKES === 0) yield;
   }
 
   // Clumps of taller blades break up the crest.
@@ -674,6 +697,7 @@ function drawGrass(canvas: HTMLCanvasElement, w: number, h: number, full: number
       blade(ctx, x, ridge(x) + between(rand, 4, band * 0.07), tall * between(rand, 0.45, 1), between(rand, -1.65, -0.8),
         between(rand, 0.5, 1.4) * k, between(rand, -6, 6), pick(rand, [...CREST, '#a99c4f']), between(rand, 0.55, 0.95));
     }
+    yield;
   }
 
   // Stray blades standing against the sky along the crest.
@@ -681,6 +705,7 @@ function drawGrass(canvas: HTMLCanvasElement, w: number, h: number, full: number
     const x = rand() * w;
     blade(ctx, x, ridgeAt(x, w, h) + between(rand, 2, band * 0.06), between(rand, 0.04, 0.2) * band, between(rand, -1.75, -0.9),
       between(rand, 0.3, 0.9) * k, between(rand, -5, 5), pick(rand, CREST), between(rand, 0.45, 0.9));
+    if (i % STROKES === 0) yield;
   }
 
   // Out of focus right in front: a few long, dark blades rising from below the
@@ -702,8 +727,10 @@ function drawGrass(canvas: HTMLCanvasElement, w: number, h: number, full: number
   foot.addColorStop(1, 'rgba(62,58,16,0.4)');
   ctx.fillStyle = foot;
   ctx.fillRect(0, h - band * 0.45, w, full - h + band * 0.45);
+  yield;
 
   gradeField(canvas, p.grass, h, origin, dpr);
+  yield;
 
   // Distance: the far grass along the crest takes on the colour of the sky
   // just above it, and that fades out down the slope. Laid on after the grade
@@ -765,7 +792,7 @@ const SAND_SHADE = ['#d3bb8f', '#c9ae82', '#dcc59a'];
 
 export type BeachLayers = { surf: HTMLCanvasElement[]; glints: HTMLCanvasElement[] };
 
-function drawBeach(canvas: HTMLCanvasElement, w: number, h: number, full: number, dpr: number, p: Preset, horizon: string | null, layers: BeachLayers | null) {
+function* drawBeach(canvas: HTMLCanvasElement, w: number, h: number, full: number, dpr: number, p: Preset, horizon: string | null, layers: BeachLayers): Painting {
   const origin = h * FIELD_TOP;
   const ctx = prepare(canvas, w, full - origin, dpr);
   ctx.clearRect(0, 0, w, full - origin);
@@ -794,6 +821,7 @@ function drawBeach(canvas: HTMLCanvasElement, w: number, h: number, full: number
   for (let i = 0; i < Math.round(w / 2.2); i++) {
     const s = Math.pow(rand(), 1.6) * 0.46;
     const x = between(rand, -60, w + 60);
+    if (i % STROKES === 0) yield;
     if (yAt(s) > shoreY(x) - 2) continue;
     ctx.globalAlpha = between(rand, 0.08, 0.26);
     ctx.fillStyle = rand() < 0.45 ? '#cfe3ec' : pick(rand, SEA_BRUSH);
@@ -820,6 +848,7 @@ function drawBeach(canvas: HTMLCanvasElement, w: number, h: number, full: number
       ctx.stroke();
       x += len + between(rand, 20, 160) * (0.4 + s * 2);
     }
+    yield;
   }
 
   // Whitecaps: specks out at sea, short dashes nearer in.
@@ -832,6 +861,7 @@ function drawBeach(canvas: HTMLCanvasElement, w: number, h: number, full: number
     ctx.beginPath();
     ctx.ellipse(x, yAt(s), len, Math.max(0.35, (0.3 + s * 3) * k), 0, 0, Math.PI * 2);
     ctx.fill();
+    if (i % STROKES === 0) yield;
   }
 
   // The sun on the water: a soft column of light under the sun, widening towards the shore.
@@ -844,6 +874,7 @@ function drawBeach(canvas: HTMLCanvasElement, w: number, h: number, full: number
     g.beginPath();
     g.ellipse(sunX + between(rand, -1, 1) * spread, yAt(s), between(rand, 10, 40) * (0.4 + s * 3), (0.6 + s * 4) * k, 0, 0, Math.PI * 2);
     g.fill();
+    if (i % STROKES === 0) yield;
   }
   ctx.globalAlpha = 1;
   ctx.drawImage(glow, 0, 0, w, full);
@@ -865,6 +896,7 @@ function drawBeach(canvas: HTMLCanvasElement, w: number, h: number, full: number
   ctx.fill();
   // The crest: foam that swells and thins along the wave in clumps.
   for (let x = -20; x < w + 20; x += 2) {
+    if (x % (STROKES * 2) === 0) yield;
     const swell = 0.5 + 0.5 * Math.sin(x / 47 + 1.3) * Math.sin(x / 131 + 0.4);
     const thick = (0.8 + swell * 2.6) * k;
     ctx.globalAlpha = between(rand, 0.55, 0.95);
@@ -885,6 +917,7 @@ function drawBeach(canvas: HTMLCanvasElement, w: number, h: number, full: number
     ctx.moveTo(x, y);
     ctx.bezierCurveTo(x + len * 0.3, y + between(rand, -4, 4) * k, x + len * 0.7, y + between(rand, -4, 4) * k, x + len, y + between(rand, -1.5, 1.5) * k);
     ctx.stroke();
+    if (i % STROKES === 0) yield;
   }
 
   // The sand. Wet and dark at the waterline with the sky in it, drying to pale
@@ -914,6 +947,7 @@ function drawBeach(canvas: HTMLCanvasElement, w: number, h: number, full: number
     ctx.fillStyle = sheen;
     ctx.fillRect(x, top, 24, band * 0.15);
   }
+  yield;
   ctx.globalCompositeOperation = 'source-over';
 
   // Ripples the wind has left in the dry sand, finer and closer together further off.
@@ -927,6 +961,7 @@ function drawBeach(canvas: HTMLCanvasElement, w: number, h: number, full: number
     m.beginPath();
     m.ellipse(x, yAt(sd), between(rand, 30, 110) * (0.3 + sd), between(rand, 3, 9) * (0.3 + sd) * k, 0, 0, Math.PI * 2);
     m.fill();
+    if (i % STROKES === 0) yield;
   }
   ctx.globalAlpha = 1;
   ctx.drawImage(mott, 0, 0, w, full);
@@ -949,6 +984,7 @@ function drawBeach(canvas: HTMLCanvasElement, w: number, h: number, full: number
       }
       x += len + between(rand, 30, 120) * s;
     }
+    yield;
   }
 
   // Grains: fine specks of light and shade, larger close up.
@@ -959,6 +995,7 @@ function drawBeach(canvas: HTMLCanvasElement, w: number, h: number, full: number
     ctx.globalAlpha = between(rand, 0.2, 0.55);
     ctx.fillStyle = rand() < 0.5 ? pick(rand, SAND_LIT) : pick(rand, SAND_SHADE);
     ctx.fillRect(x, yAt(s), size, size);
+    if (i % 64 === 0) yield;
   }
 
   // Close in front: soft, out-of-focus swells of sand along the bottom edge.
@@ -978,24 +1015,26 @@ function drawBeach(canvas: HTMLCanvasElement, w: number, h: number, full: number
   foot.addColorStop(1, 'rgba(110,88,52,0.3)');
   ctx.fillStyle = foot;
   ctx.fillRect(0, h - band * 0.4, w, full - h + band * 0.4);
+  yield;
 
   // Distance: the far sea melts into the sky.
   if (horizon) haze(ctx, 0, w, band * 0.5, () => sea, horizon);
 
-  if (layers) drawShoreLayers(layers, w, h, sea, band, k, sunX, dpr);
+  yield;
+  yield* drawShoreLayers(layers, w, sea, band, k, sunX, dpr);
 }
 
 /* The moving parts, each on a small canvas laid over the waterline or the
    sea: two sheets of surf that take turns washing up the sand, and two sets
    of glints under the sun that twinkle out of step. They are in screen
    coordinates (the field canvas is stretched to 106 % from 3 % left). */
-function drawShoreLayers(layers: BeachLayers, w: number, h: number, sea: number, band: number, k: number, sunX: number, dpr: number) {
+function* drawShoreLayers(layers: BeachLayers, w: number, sea: number, band: number, k: number, sunX: number, dpr: number): Painting {
   const toField = (x: number) => (x + w * 0.03) / 1.06;
   const shore = (x: number) => sea + shoreAt(toField(x), w) * band;
   const rand = seeded(4409);
 
   const surfTop = sea + band * 0.36, surfH = band * 0.34;
-  layers.surf.forEach((el, n) => {
+  for (const [n, el] of layers.surf.entries()) {
     el.style.top = `${surfTop.toFixed(1)}px`;
     el.style.height = `${surfH.toFixed(1)}px`;
     const c = prepare(el, w, surfH, Math.min(dpr, 1.5));
@@ -1012,7 +1051,10 @@ function drawShoreLayers(layers: BeachLayers, w: number, h: number, sea: number,
       c.fillStyle = sheet;
       c.fillRect(x, top, 6.5, bottom - top);
     }
+    yield;
+    let drops = 0;
     for (let x = -4; x < w + 4; x += 2.2) {
+      if (++drops % STROKES === 0) yield;
       const y = reachOf(x);
       c.globalAlpha = between(rand, 0.5, 0.95);
       c.fillStyle = rand() < 0.85 ? '#fbfefe' : '#e2f2f1';
@@ -1026,10 +1068,11 @@ function drawShoreLayers(layers: BeachLayers, w: number, h: number, sea: number,
         c.fill();
       }
     }
-  });
+  }
 
   const glintTop = sea, glintH = band * 0.45;
-  layers.glints.forEach((el) => {
+  for (const el of layers.glints) {
+    yield;
     el.style.top = `${glintTop.toFixed(1)}px`;
     el.style.height = `${glintH.toFixed(1)}px`;
     const c = prepare(el, w, glintH, Math.min(dpr, 1.5));
@@ -1047,7 +1090,7 @@ function drawShoreLayers(layers: BeachLayers, w: number, h: number, sea: number,
       c.ellipse(x, y, r * 2.6, Math.max(0.35, r * 0.32), 0, 0, Math.PI * 2);
       c.fill();
     }
-  });
+  }
 }
 
 /* A coconut palm on the left of the beach: a painting
@@ -1067,6 +1110,17 @@ const PALM = {
 };
 
 const PALM_PHONE = { height: 0.6, stretch: 1.1, crownX: 0.1 };
+
+/** The painting, ready to draw. Phones get a copy the size they draw it; an old browser without AVIF the original. */
+async function loadPalm() {
+  const phone = window.innerWidth < 600;
+  for (const src of [phone ? '/r/images/sunlit/beach-palm.small.avif' : picUrl(PALM.src, 1280), PALM.src]) {
+    const img = new Image();
+    img.src = src;
+    try { await img.decode(); return img; } catch { /* the next one */ }
+  }
+  throw new Error('no palm');
+}
 
 function drawPalm(canvas: HTMLCanvasElement, w: number, h: number, dpr: number, img: HTMLImageElement) {
   const ctx = prepare(canvas, w, h, dpr);
@@ -1174,69 +1228,6 @@ function gradeField(canvas: HTMLCanvasElement, grades: Grade[], h: number, origi
   ctx.restore();
 }
 
-/* ---------------- The tree ---------------- */
-
-/* A painted Italian stone pine (public/images/sunlit/stone-pine.webp) on the
-   hill at the left. It is drawn in two parts: the crown at one scale, sized to
-   fit between the nav and the name, and the bare trunk under it stretched down
-   into the grass. So on any screen the crown stays above the name and the
-   trunk to the left of it. */
-const TREE = {
-  src: '/images/sunlit/stone-pine.webp',
-  crownTop: 127 / 1536, // first row of needles in the painting
-  split: 740 / 1536, // below this row the trunk is bare
-  trunkX: 236 / 1024, // the trunk's centre, across the painting
-};
-
-type NameBox = { left: number; top: number };
-
-function drawTree(canvas: HTMLCanvasElement, w: number, h: number, dpr: number, img: HTMLImageElement, name: NameBox) {
-  const ctx = prepare(canvas, w, h, dpr);
-  ctx.clearRect(0, 0, w, h);
-  const iw = img.naturalWidth;
-  const ih = img.naturalHeight;
-  if (!iw || !ih) return;
-  const portrait = w < h * 0.9;
-  const crownBottom = name.top - h * 0.012;
-  const below = 66; // the nav pills
-  const s = Math.max(0.05, Math.min(
-    (crownBottom - below) / ((TREE.split - TREE.crownTop) * ih),
-    ((portrait ? 0.82 : 0.38) * w) / iw,
-  ));
-  const trunkX = Math.max(6, name.left - Math.max(18, w * 0.045));
-  const left = trunkX - TREE.trunkX * iw * s;
-  const splitY = TREE.split * ih;
-  const ground = ridgeAt(Math.max(0, trunkX), w, h) + h * 0.06;
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(img, 0, 0, iw, splitY, left, crownBottom - splitY * s, iw * s, splitY * s);
-  ctx.drawImage(img, 0, splitY, iw, ih - splitY, left, crownBottom, iw * s, Math.max(1, ground - crownBottom));
-
-  // A little of the sky's colour over it, so it sits in the same air, then the grain.
-  ctx.globalCompositeOperation = 'source-atop';
-  ctx.fillStyle = 'rgba(176, 194, 162, 0.12)';
-  ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = grainPattern(ctx, seeded(3301));
-  ctx.fillRect(0, 0, w, h);
-  ctx.globalCompositeOperation = 'source-over';
-}
-
-// Where the name sits, from layout offsets so its load animation (a scale) does not skew it.
-function nameBox(w: number, h: number): NameBox {
-  const words = Array.from(document.querySelectorAll<HTMLElement>('.slp-word'));
-  if (!words.length) return { left: w * 0.08, top: h * 0.35 };
-  const at = (el: HTMLElement) => {
-    let x = 0;
-    let y = 0;
-    for (let e: HTMLElement | null = el; e; e = e.offsetParent as HTMLElement | null) { x += e.offsetLeft; y += e.offsetTop; }
-    return { x, y };
-  };
-  const spots = words.map(at);
-  const size = parseFloat(getComputedStyle(words[0]).fontSize) || 100;
-  // the cap height starts a little below the top of the line
-  return { left: Math.min(...spots.map((p) => p.x)), top: Math.min(...spots.map((p) => p.y)) + size * 0.18 };
-}
-
 /* ---------------- Birds ---------------- */
 
 /* Now and then a few tiny birds cross the sky far away, flapping and gliding. */
@@ -1257,25 +1248,6 @@ const wings = (lift: number) => {
   const y = (5 - lift * 4.2).toFixed(2);
   return `M1 ${y} Q5.5 ${(5 - lift * 2.2).toFixed(2)} 10 5.6 Q14.5 ${(5 - lift * 2.2).toFixed(2)} 19 ${y}`;
 };
-
-
-/** The grass. Render it inside <main>, after the section that should rise out of it. */
-export function SunlitField({ beach = false }: { beach?: boolean }) {
-  return (
-    <div className={`sl-grass${beach ? ' is-beach' : ''}`} aria-hidden="true">
-      <canvas className="sl-grass-canvas" />
-      {beach && (
-        <>
-          <canvas className="sl-glint" />
-          <canvas className="sl-glint is-b" />
-          <canvas className="sl-surf" />
-          <canvas className="sl-surf is-b" />
-          <canvas className="sl-palm" />
-        </>
-      )}
-    </div>
-  );
-}
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -1300,89 +1272,75 @@ function addFireflies(field: HTMLElement, h: number) {
   return flies;
 }
 
-type SceneProps = {
-  theme: string;
-  /** The homepage: the stone pine, the grass rendered by the page (SunlitField), the About section rising out of it. */
-  home: boolean;
-};
+/** Paint `job` in 8 ms slices, with room for a frame or a tap between them. Returns a cancel function. */
+function paintInSlices(job: Painting, done: () => void) {
+  let live = true;
+  const turn = () => {
+    if (!live) return;
+    const end = performance.now() + 8;
+    do {
+      if (job.next().done) { done(); return; }
+    } while (performance.now() < end);
+    // Not requestIdleCallback: asked for from inside one, the next only comes
+    // with the next idle period, up to 50 ms later, and the scene took seconds.
+    setTimeout(turn, 4);
+  };
+  turn();
+  return () => { live = false; };
+}
 
-export default function SunlitScene({ theme, home }: SceneProps) {
-  const sceneRef = useRef<HTMLDivElement>(null);
+/** The painted layers, between the CSS sky and the sun's glow. Its parent is .sl-scene, and the field the element after that. */
+export function SceneLayers({ theme }: { theme: string }) {
   const skyRef = useRef<HTMLCanvasElement>(null);
   const starsRef = useRef<HTMLCanvasElement>(null);
   const twinkleRef = useRef<HTMLCanvasElement>(null);
   const raysRef = useRef<HTMLCanvasElement>(null);
-  const treeRef = useRef<HTMLCanvasElement>(null);
+  const flockRef = useRef<HTMLDivElement>(null);
   const cloudRefs = useRef<(HTMLCanvasElement | null)[]>([]);
   const preset = presetFor(theme);
 
   useEffect(() => {
     const p = preset;
-    const scene = sceneRef.current;
     const sky = skyRef.current;
     const rays = raysRef.current;
-    const tree = home ? treeRef.current : null;
-    // The field: on the homepage SunlitField renders it in <main> (same commit, so it is in the page
-    // already); elsewhere it is rendered right after the scene.
-    const field = document.querySelector<HTMLElement>('.sl-grass');
+    const flock = flockRef.current;
+    const scene = sky?.parentElement;
+    const field = scene?.nextElementSibling as HTMLElement | null | undefined;
     const grass = field?.querySelector<HTMLCanvasElement>('.sl-grass-canvas');
-    const flock = scene?.querySelector<HTMLElement>('.sl-birds');
     if (!scene || !sky || !rays || !field || !grass || !flock) return;
-    const treeLayer = tree?.parentElement ?? null;
-    const treeImg = home ? new Image() : null;
-    if (treeImg) {
-      treeImg.decoding = 'async';
-      treeImg.src = TREE.src;
-    }
-    // the beach's palm painting; drawn once it arrives
-    const palmImg = p.ground === 'beach' ? new Image() : null;
-    if (palmImg) {
-      palmImg.decoding = 'async';
-      palmImg.src = PALM.src;
-    }
+    const coarse = window.matchMedia('(pointer: coarse)').matches;
+    /* Resolution. The sky, rays and stars are soft paintings with grain, so
+       they draw at one pixel per CSS pixel; only the grass and the palm need
+       the screen's sharpness. On phones that keeps the scene to a few
+       megabytes of graphics memory: iOS paints layers black when a page runs
+       out of it, and the articles stack many layers over the scene. */
+    const sharp = () => Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
 
     let drawnW = 0;
     let drawnH = 0;
     let flies: HTMLElement[] = [];
-    const draw = () => {
-      const rect = scene.getBoundingClientRect();
-      const w = Math.round(rect.width);
-      const h = Math.round(rect.height);
-      if (!w || !h || (w === drawnW && h === drawnH)) return;
-      drawnW = w;
-      drawnH = h;
-      /* Resolution. The sky, rays and stars are soft paintings with grain, so
-         they draw at one pixel per CSS pixel; only the grass and the tree need
-         the screen's sharpness. On phones that keeps the scene to a few
-         megabytes of graphics memory: iOS paints layers black when a page runs
-         out of it, and the articles stack many layers over the scene. */
-      const dpr = Math.min(window.devicePixelRatio || 1, window.matchMedia('(pointer: coarse)').matches ? 1.5 : 2);
-      const soft = 1;
-      drawSky(sky, w, h, soft, p);
-      if ((p.night || p.stars) && starsRef.current && twinkleRef.current) {
-        drawStars(starsRef.current, w, h, soft, false);
-        drawStars(twinkleRef.current, w, h, soft, true);
+
+    // the beach's palm painting; drawn once it arrives
+    const palmEl = field.querySelector<HTMLCanvasElement>('.sl-palm');
+    let palmImg: HTMLImageElement | null = null;
+    const drawPalmNow = () => { if (palmEl && palmImg && drawnW) drawPalm(palmEl, drawnW, drawnH, sharp(), palmImg); };
+    if (palmEl) loadPalm().then((img) => { palmImg = img; drawPalmNow(); }, () => {});
+
+    function* paintScene(w: number, h: number): Painting {
+      yield* drawSky(sky!, w, h, 1, p);
+      yield;
+      if (starsRef.current && twinkleRef.current) {
+        yield* drawStars(starsRef.current, w, h, 1, false);
+        yield* drawStars(twinkleRef.current, w, h, 1, true);
       }
-      drawRays(rays, w, h, soft, p);
-      if (tree && treeImg?.complete) drawTree(tree, w, h, dpr, treeImg, nameBox(w, h));
-      const full = Math.max(h, Math.round(field.getBoundingClientRect().height));
-      if (p.ground === 'beach') {
-        drawBeach(grass, w, h, full, dpr, p, horizonOf(sky, h), {
-          surf: Array.from(field.querySelectorAll<HTMLCanvasElement>('.sl-surf')),
-          glints: Array.from(field.querySelectorAll<HTMLCanvasElement>('.sl-glint')),
-        });
-        const palm = field.querySelector<HTMLCanvasElement>('.sl-palm');
-        if (palm && palmImg?.complete) drawPalm(palm, w, h, dpr, palmImg);
-      } else {
-        drawGrass(grass, w, h, full, dpr, p, horizonOf(sky, h));
-      }
-      if (p.night) { flies.forEach((f) => f.remove()); flies = addFireflies(field, h); }
+      yield* drawRays(rays!, w, h, 1, p);
 
       const unit = Math.min(w, h * 1.15);
       const rand = seeded(5150);
-      p.clouds.forEach((c, i) => {
+      for (const [i, c] of p.clouds.entries()) {
         const el = cloudRefs.current[i];
-        if (!el) return;
+        if (!el) continue;
+        yield;
         const cw = c.w * unit * 1.4;
         const ch = c.h * unit * 2.6;
         el.style.width = `${cw}px`;
@@ -1392,24 +1350,51 @@ export default function SunlitScene({ theme, home }: SceneProps) {
         el.style.opacity = String(Math.min(1, c.k * p.cloud.k));
         el.style.filter = `blur(${Math.max(2, c.h * unit * 0.07).toFixed(1)}px)`;
         paintCloud(el, cw, ch, rand, p.cloud);
-      });
-      scene.classList.add('is-drawn');
-      field.classList.add('is-drawn');
+      }
+      yield;
+
+      const full = Math.max(h, Math.round(field!.getBoundingClientRect().height));
+      const horizon = horizonOf(sky!, h);
+      yield;
+      if (p.ground === 'beach') {
+        yield* drawBeach(grass!, w, h, full, sharp(), p, horizon, {
+          surf: Array.from(field!.querySelectorAll<HTMLCanvasElement>('.sl-surf')),
+          glints: Array.from(field!.querySelectorAll<HTMLCanvasElement>('.sl-glint')),
+        });
+      } else {
+        yield* drawGrass(grass!, w, h, full, sharp(), p, horizon);
+      }
+    }
+
+    /* A canvas on the page is copied to the screen after every slice, seen or
+       not, which took longer than the painting: keep them out until it is done. */
+    const canvases = [scene, field].flatMap((el) => Array.from(el.querySelectorAll('canvas')));
+    const show = (on: boolean) => canvases.forEach((c) => { c.style.display = on ? '' : 'none'; });
+
+    let stop = () => {};
+    let painted = false;
+    const draw = () => {
+      const rect = scene.getBoundingClientRect();
+      const w = Math.round(rect.width);
+      const h = Math.round(rect.height);
+      if (!w || !h || (w === drawnW && h === drawnH)) return;
+      drawnW = w;
+      drawnH = h;
+      stop();
+      const job = paintScene(w, h);
+      const done = () => {
+        painted = true;
+        if (p.night) { flies.forEach((f) => f.remove()); flies = addFireflies(field, h); }
+        drawPalmNow();
+        show(true);
+        void grass.offsetWidth; // so they fade in from here
+        scene.classList.add('is-drawn');
+        field.classList.add('is-drawn');
+      };
+      // Resizing a canvas empties it, so a painting that is already up is redone in one go.
+      if (painted) { while (!job.next().done); done(); } else { show(false); stop = paintInSlices(job, done); }
     };
     draw();
-    // The painting may arrive after the first draw, and the name moves a little once its font loads.
-    const redrawTree = () => {
-      if (!tree || !treeImg || !drawnW || !treeImg.complete) return;
-      drawTree(tree, drawnW, drawnH, Math.min(window.devicePixelRatio || 1, 2), treeImg, nameBox(drawnW, drawnH));
-    };
-    treeImg?.addEventListener('load', redrawTree);
-    const drawPalmNow = () => {
-      const palm = field.querySelector<HTMLCanvasElement>('.sl-palm');
-      if (!palm || !palmImg || !drawnW) return;
-      drawPalm(palm, drawnW, drawnH, Math.min(window.devicePixelRatio || 1, window.matchMedia('(pointer: coarse)').matches ? 1.5 : 2), palmImg);
-    };
-    palmImg?.addEventListener('load', drawPalmNow);
-    if (home) document.fonts?.ready.then(redrawTree);
 
     let timer = 0;
     const onResize = () => {
@@ -1418,73 +1403,34 @@ export default function SunlitScene({ theme, home }: SceneProps) {
     };
     window.addEventListener('resize', onResize);
 
-    /* Scrolling, written at most once a frame:
-       - On the homepage the About section rises out of the grass. Each
-         .sl-emerge block is soft and faint while it is still near the crest
-         and comes into focus as it clears it.
-       - Then the field (and the tree) sink a little and dissolve into the
-         haze, so the middle of the page sits in open sky.
-       - Near the end the field comes back and rises until its crest is above
-         the footer, so the footer stands in the grass on any screen. */
+    /* Scrolling, written at most once a frame: the field sinks a little and
+       dissolves into the haze, so the middle of the page sits in open sky.
+       Near the end it comes back and rises until its crest is above the
+       footer, so the footer stands in the grass on any screen. */
     const root = document.documentElement;
-    const palmEl = field.querySelector<HTMLElement>('.sl-palm');
     const footer = document.querySelector<HTMLElement>('.footer');
-    const rising = home ? Array.from(document.querySelectorAll<HTMLElement>('#about .sl-emerge')) : [];
-    const shifted = new Map<HTMLElement, number>(); // the translate we last gave each block, in px
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
 
-    const settle = (el: HTMLElement) => {
-      if (!shifted.has(el)) return;
-      shifted.delete(el);
-      el.style.filter = '';
-      el.style.opacity = '';
-      el.style.translate = '';
-    };
-
     const place = () => {
       frame = 0;
-      // With reduced motion nothing moves: the field and the tree only fade,
-      // the field appears already raised at the end, and nothing blurs.
+      // With reduced motion nothing moves: the field only fades, and appears already raised at the end.
       const calm = still.matches;
       const vh = window.innerHeight;
       const y = window.scrollY;
       const end = root.scrollHeight - vh;
       const crest = vh * HILL;
 
-      // The field stays solid while the first content comes up over it, then
-      // drops away quickly; the tree leaves with it.
+      // The field stays solid while the first content comes up over it, then drops away quickly.
       const back = clamp01((y - (end - vh * 1.1)) / (vh * 0.9));
-      const fade = (from: number, over: number) => {
-        const t = Math.max(0, clamp01((y - vh * from) / (vh * over)) - back);
-        return t * t * (3 - 2 * t);
-      };
-      const gone = fade(0.42, 0.3);
+      const t = Math.max(0, clamp01((y - vh * 0.42) / (vh * 0.3)) - back);
+      const gone = t * t * (3 - 2 * t);
       const reach = footer ? Math.max(0, crest - (vh - footer.offsetHeight - 28)) : 0;
       const lift = calm ? (back > 0 ? reach : 0) : reach * back;
       field.style.opacity = gone >= 1 ? '0' : (1 - gone).toFixed(3);
       field.style.translate = `0 ${((calm ? 0 : gone * vh * 0.18) - lift).toFixed(1)}px`;
       // the palm keeps its place on screen while the beach lifts behind its foot
       if (palmEl) palmEl.style.translate = lift ? `0 ${lift.toFixed(1)}px` : '';
-      if (treeLayer) {
-        const treeGone = fade(0.3, 0.38);
-        treeLayer.style.opacity = treeGone >= 1 ? '0' : (1 - treeGone).toFixed(3);
-        treeLayer.style.translate = calm ? '' : `0 ${(treeGone * vh * 0.04).toFixed(1)}px`;
-      }
-
-      if (calm) { rising.forEach(settle); return; }
-      const present = 1 - gone;
-      for (const el of rising) {
-        const top = el.getBoundingClientRect().top - (shifted.get(el) ?? 0);
-        if (top > vh * 1.2 || top < -vh) { settle(el); continue; }
-        const soft = (1 - clamp01((crest - top) / (vh * 0.3))) * present;
-        if (soft < 0.01) { settle(el); continue; }
-        const drop = soft * 28;
-        shifted.set(el, drop);
-        el.style.filter = `blur(${(soft * 12).toFixed(2)}px)`;
-        el.style.opacity = (1 - soft * 0.6).toFixed(3);
-        el.style.translate = `0 ${drop.toFixed(1)}px`;
-      }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(place);
@@ -1548,9 +1494,8 @@ export default function SunlitScene({ theme, home }: SceneProps) {
     };
 
     // Motion runs only while the top of the page or its end is in view.
-    const first = Array.from(document.querySelector('main')?.children ?? []).find((el) => !['STYLE', 'SCRIPT'].includes(el.tagName));
-    const watched = (home ? ['.slp', '.hp-cta'].map((q) => document.querySelector(q)) : [first, footer])
-      .filter(Boolean) as Element[];
+    const first = Array.from(document.querySelector('main')?.children ?? []).find((el) => !['STYLE', 'SCRIPT'].includes(el.tagName)) as HTMLElement | undefined;
+    const watched = [first, footer].filter((el): el is HTMLElement => !!el);
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (e.isIntersecting) showing.add(e.target);
@@ -1563,6 +1508,7 @@ export default function SunlitScene({ theme, home }: SceneProps) {
     still.addEventListener('change', setMotion);
 
     return () => {
+      stop();
       window.clearTimeout(timer);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('scroll', onScroll);
@@ -1573,43 +1519,49 @@ export default function SunlitScene({ theme, home }: SceneProps) {
       io.disconnect();
       document.removeEventListener('visibilitychange', setMotion);
       still.removeEventListener('change', setMotion);
-      treeImg?.removeEventListener('load', redrawTree);
-      palmImg?.removeEventListener('load', drawPalmNow);
       birds.forEach((b) => b.svg.remove());
       flies.forEach((f) => f.remove());
-      rising.forEach(settle);
       root.classList.remove('sl-alive');
     };
-  }, [preset, home]);
+  }, [preset]);
 
+  const stars = `sl-stars${preset.stars ? ' is-faint' : ''}`;
   return (
     <>
-      <div className="sl-scene" ref={sceneRef} aria-hidden="true">
-        <div className="sl-sky" />
-        <div className="sl-wash" />
-        <canvas className="sl-sky-canvas" ref={skyRef} />
-        {(preset.night || preset.stars) && <canvas className={`sl-stars${preset.stars ? ' is-faint' : ''}`} ref={starsRef} />}
-        {(preset.night || preset.stars) && <canvas className={`sl-stars sl-twinkle${preset.stars ? ' is-faint' : ''}`} ref={twinkleRef} />}
-        <div className="sl-clouds">
-          {preset.clouds.map((c, i) => (
-            <canvas
-              key={i}
-              className="sl-cloud"
-              ref={(el) => { cloudRefs.current[i] = el; }}
-              style={{ '--drift': `${c.drift}vw`, '--secs': `${c.secs}s`, '--delay': `${-c.secs * (i * 0.37 % 1)}s` } as React.CSSProperties}
-            />
-          ))}
-        </div>
-        <div className="sl-birds" />
-        {home && (
-          <div className="sl-tree">
-            <canvas className="sl-tree-canvas" ref={treeRef} />
-          </div>
-        )}
-        <canvas className="sl-rays" ref={raysRef} />
-        <div className="sl-sun-bloom" />
+      <canvas className="sl-sky-canvas" ref={skyRef} />
+      {(preset.night || preset.stars) && <canvas className={stars} ref={starsRef} />}
+      {(preset.night || preset.stars) && <canvas className={`${stars} sl-twinkle`} ref={twinkleRef} />}
+      <div className="sl-clouds">
+        {preset.clouds.map((c, i) => (
+          <canvas
+            key={i}
+            className="sl-cloud"
+            ref={(el) => { cloudRefs.current[i] = el; }}
+            style={{ '--drift': `${c.drift}vw`, '--secs': `${c.secs}s`, '--delay': `${-c.secs * (i * 0.37 % 1)}s` } as React.CSSProperties}
+          />
+        ))}
       </div>
-      {!home && <SunlitField beach={preset.ground === 'beach'} />}
+      <div className="sl-birds" ref={flockRef} />
+      <canvas className="sl-rays" ref={raysRef} />
     </>
+  );
+}
+
+/** The field along the bottom: grass, or on the contact page sand, sea and a palm. */
+export function SceneField({ theme }: { theme: string }) {
+  const beach = presetFor(theme).ground === 'beach';
+  return (
+    <div className={`sl-grass${beach ? ' is-beach' : ''}`} aria-hidden="true">
+      <canvas className="sl-grass-canvas" />
+      {beach && (
+        <>
+          <canvas className="sl-glint" />
+          <canvas className="sl-glint is-b" />
+          <canvas className="sl-surf" />
+          <canvas className="sl-surf is-b" />
+          <canvas className="sl-palm" />
+        </>
+      )}
+    </div>
   );
 }

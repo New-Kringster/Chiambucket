@@ -4,16 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/check-i18n.mjs --ci",
-    "build": "next build",
+    "prebuild": "node scripts/check-i18n.mjs --ci && node scripts/gen-pics.mjs --missing && node scripts/gen-clips.mjs --check && node scripts/main-css.mjs",
+    "build": "next build --webpack",
+    "postbuild": "node scripts/first-paint.mjs",
     "start": "next start",
     "check:i18n": "node scripts/check-i18n.mjs",
-    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
+    "pics": "node scripts/gen-pics.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^1.2.0",
-    "framer-motion": "^12.40.0",
     "gsap": "^3.13.0",
     "next": "^16.2.7",
     "react": "^19.0.0",
@@ -25,6 +26,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.180.0",
+    "postcss": "^8.4.31",
     "typescript": "^5"
   }
 }
