@@ -2,11 +2,8 @@ import ArticleRecommendations from '../../components/ArticleRecommendations';
 import WaterslopChapter, { WaterslopChapterStyle } from './WaterslopChapter';
 import { Cover, Page, type Frame } from './Story';
 import { words } from './words';
-import DrumNetStory from './DrumNetWalk';
 import DrumNetTry from './DrumNetTry';
-import FirmwareChapter from './ReadCycle';
-import CameraChapter from './FocusLab';
-import ConfigKingChapter from './ConfigKingStory';
+import { DrumNetStory, ConfigKingChapter, FirmwareChapter, CameraChapter } from './Later';
 import PairCompare from './Compare';
 import { LoopRing, AgentBadges } from './Agents';
 import PageFx from './PageFx';
@@ -14,11 +11,13 @@ import Entrance from './Entrance';
 import MeterProof from './MeterProof';
 import SkipToEnd from './SkipToEnd';
 import { UiProvider } from './UiContext';
+import Shot, { Crop } from './Shot';
 import { loadWaterslopCopy, type WaterslopCopy } from './_copy';
 import PdfEmbed from '../../components/PdfEmbed';
 import { IcRead, IcOut } from '../../components/Icons';
 import AiMark from '../../components/AiMark';
 import { fill } from '@/lib/fill';
+import { pic } from '@/lib/pic';
 import { HTML_LANG, type Lang } from '@/lib/i18n';
 import './waterslop.css';
 import './article.css';
@@ -49,9 +48,9 @@ export function waterslopJsonLd(c: WaterslopCopy, lang: Lang) {
 }
 
 const I = '/images/waterslop/';
-const img = (src: string, alt: string, cls?: string) => <img src={I + src} alt={alt} loading="lazy" decoding="async" className={cls} />;
+const img = (src: string, alt: string, cls?: string, small?: boolean) => <Shot src={I + src} alt={alt} className={cls} small={small} />;
 const pair = (a: string, b: string, alt: string[], cls?: string) => (
-  <div className={`ws-pair${cls ? ` ${cls}` : ''}`}>{img(a, alt[0])}{img(b, alt[1])}</div>
+  <div className={`ws-pair${cls ? ` ${cls}` : ''}`}>{img(a, alt[0], undefined, true)}{img(b, alt[1], undefined, true)}</div>
 );
 /* a cover's contents: the copy's labels, in order, against their frame ids */
 const toc = (labels: string[], hrefs: string[]) => labels.map((label, i) => ({ label, href: hrefs[i] }));
@@ -98,7 +97,7 @@ const simgen2 = (c: WaterslopCopy['simgen2']): Frame[] => {
           {c.stages.map(([title, description], i) => (
             <li key={title}>
               {/* Keep each sixth of the original contact sheet with its caption as the grid wraps. */}
-              <div><img src={I + 'simgen2-stages.webp'} alt="" loading="lazy" decoding="async"
+              <div><img {...pic(I + 'simgen2-stages.webp', '(max-width: 900px) 430px, 90vw')} alt="" loading="lazy"
                 style={{ left: `-${100 * i}%` }} /></div>
               <b>{title}</b>
               <span>{description}</span>
@@ -150,7 +149,7 @@ const power = (c: WaterslopCopy['power']): Frame[] => {
           {MODES.map((m, i) => (
             <figure key={m.res} className={m.on ? 'on' : undefined}>
               <img className="full" src={I + m.src} alt={fill(c.modeAlt, { res: m.res })} loading="lazy" decoding="async" />
-              <div className="drums" role="img" aria-label={fill(c.drumsAria, { res: m.res })} style={{ backgroundImage: `url(${I + m.src})`, ['--ox' as string]: `${m.ox}%`, ['--oy' as string]: `${m.oy}%` }} />
+              <div className="drums" role="img" aria-label={fill(c.drumsAria, { res: m.res })} ><Crop src={I + m.src} zoom={3.3} x={m.ox} y={m.oy} /></div>
               <figcaption><b>{m.res}</b><span>{c.modes[i].time} · {c.modes[i].note}</span></figcaption>
             </figure>
           ))}
@@ -182,7 +181,7 @@ const enclosure = (c: WaterslopCopy['proto']): Frame[] => [
     id: 'en-all', ...words(c.rows['en-all']),
     visual: (
       <div className="ws-quad">
-        {c.rows['en-all'].figures.map((f, i) => <figure key={i}>{img(ENC_PICS[i][0], f.alt, ENC_PICS[i][1])}<figcaption>{f.caption}</figcaption></figure>)}
+        {c.rows['en-all'].figures.map((f, i) => <figure key={i}>{img(ENC_PICS[i][0], f.alt, ENC_PICS[i][1], true)}<figcaption>{f.caption}</figcaption></figure>)}
       </div>
     ),
   },
@@ -317,7 +316,7 @@ export default async function WaterslopArticle({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <ArticleRecommendations exclude="proj-waterslop" />
+      <ArticleRecommendations exclude="proj-waterslop" lang={lang} />
     </main>
     </UiProvider>
   );

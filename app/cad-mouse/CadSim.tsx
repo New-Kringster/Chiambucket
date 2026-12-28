@@ -16,6 +16,7 @@
   copy (`t`, the copy's `sim`).
 */
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { pic } from '@/lib/pic';
 import type { CadMouseCopy } from './_copy/en';
 import type { CaseScene } from './caseScene';
 
@@ -216,7 +217,7 @@ export default function CadSim({ t: tx }: { t: CadMouseCopy['sim'] }) {
 
       <div className="cmx-dev" aria-hidden="true">
         <div className="cmx-cap" ref={cap}>
-          <img src="/images/cad-mouse/cover.webp" alt="" width={535} height={823} draggable={false} />
+          <img {...pic('/images/cad-mouse/cover.webp', '(max-width: 900px) 76px, 150px')} alt="" width={535} height={823} loading="lazy" draggable={false} />
           <span className="cmx-btn"><i /></span>
         </div>
         <p className={`cmx-led is-${led}`}>

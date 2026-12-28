@@ -103,7 +103,7 @@
 .cm .cmx-key .cmx-move.on::before { opacity: 1; transform: scale(1.3); box-shadow: 0 0 10px 2px color-mix(in srgb, var(--c) 60%, transparent); }
 
 .cm-hold { margin: 0; }
-.cm-hold img { width: 100%; border-radius: 16px; display: block; }
+.cm-hold img { width: 100%; height: auto; border-radius: 16px; display: block; }
 
 @media (max-width: 760px) {
   .cm .pt-demo { grid-template-columns: minmax(0, 1fr); }

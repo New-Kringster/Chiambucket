@@ -7,10 +7,15 @@
    cyan, violet, pink, lime, gold, orange. Green and amber are kept for
    status, as on the tablet.
    ──────────────────────────────────────────────────────────────── */
-html.pp-route body { background: #000; }
+html.pp-route body, html:has(main.pp) body { background: #000; }
 /* The page is the black of the screen until the end, where it fades out into the painted night scene
    behind the recommendations and the footer, like the other articles. The scene is hidden until then. */
-html.pp-route:not(.pp-end) :is(.sl-scene, .sl-scene > *) { visibility: hidden; }
+html:has(main.pp):not(.pp-end) .sl-scene, html:has(main.pp):not(.pp-end) .sl-scene > * { visibility: hidden; }
+
+/* The nav's bottom edge, from components/nav.css; PageFx then measures the real one. Without it the first screen
+   moved when the script ran. */
+:root { --pp-nav: calc(56px + env(safe-area-inset-top, 0px)); }
+@media (max-width: 760px) { :root { --pp-nav: calc(52px + env(safe-area-inset-top, 0px)); } }
 
 .pp {
   --bg: #000;
@@ -73,11 +78,26 @@ html.sensory-active main.pp { background: transparent; z-index: 2; }
 .pp-hero-gl { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
 .pp-hero.is-ready .pp-hero-gl { opacity: 1; }
 .pp-hero-gl canvas { display: block; width: 100%; height: 100%; }
+/* The still of the scene's opening frame, laid where the scene draws it (tab5Scene place(): the tablet's
+   width --tw and its centre), so the live scene fades in over it without a jump. While there is no scene it
+   comes forward and leaves as the page scrolls, and a still of Pip fills the slot after it. */
+.pp-hero-still { --tw: min(78vw, 54.4svh); --z: clamp(0, (var(--p, 0) - 0.03) / 0.27, 1);
+  position: absolute; left: 50%; top: 77.02svh; width: calc(var(--tw) * 1.0958); pointer-events: none;
+  opacity: calc(1 - clamp(0, (var(--p, 0) - 0.18) / 0.14, 1));
+  transform: translate(-50%, calc(-50% - var(--z) * 24svh)) scale(calc(1 + var(--z) * 0.2)); }
+.pp-hero-still img { width: 100%; height: auto; aspect-ratio: 1000 / 720; }
+@media (min-aspect-ratio: 105/100) {
+  .pp-hero-still { --tw: min(44vw, 99.2svh); left: calc(71% + var(--tw) * 0.067); top: calc(51svh - var(--tw) * 0.011); width: calc(var(--tw) * 1.0417);
+    transform: translate(calc(-50% - var(--z) * 18vw), -50%) scale(calc(1 + var(--z) * 0.3)); }
+  .pp-hero-still img { aspect-ratio: 1320 / 1040; }
+}
+.pp-hero.is-still .pp-hero-still { opacity: 1; transform: translate(-50%, -50%); }
 .pp-hero-copy { position: absolute; z-index: 2; left: var(--gut); top: 50%; width: min(48rem, 40vw);
   transform: translateY(calc(-50% - var(--f) * 8svh)); opacity: calc(1 - var(--f)); }
 .pp-hero-t { font-size: clamp(132px, 17vw, 460px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.8; margin: 0 0 0.12em -0.05em; padding-bottom: 0.06em;
   color: var(--ink); text-shadow: 0 0 80px color-mix(in srgb, var(--acc) 22%, transparent); }
-.pp-hero-lead { font-size: clamp(17px, 1.25vw, 32px); line-height: 1.55; color: var(--ink2); font-weight: 600; max-width: 32ch; text-wrap: pretty; }
+/* Line widths on this page are in em, 0.6 of it to a Nunito digit: in ch they changed when the font arrived. */
+.pp-hero-lead { font-size: clamp(17px, 1.25vw, 32px); line-height: 1.55; color: var(--ink2); font-weight: 600; max-width: 19.2em; text-wrap: pretty; }
 .pp-hero-row { display: flex; align-items: center; gap: 18px; margin-top: clamp(22px, 3.4vh, 40px); flex-wrap: wrap; }
 .pp-hero-row .ai-mark { display: block; width: 52px; }
 .pp-hero-row .ai-mark img { width: 100%; height: auto; }
@@ -98,7 +118,7 @@ html.sensory-active main.pp { background: transparent; z-index: 2; }
 .pp-op-l { display: inline-block;
   --l: clamp(0, (var(--op, var(--p, 0)) - 0.34) / 0.22 * (var(--n) * 0.3 + 1) - var(--i) * 0.3, 1);
   opacity: var(--l); transform: translateY(calc((1 - var(--l)) * 0.38em)); }
-.pp-op-lede { margin-top: clamp(14px, 2.4vh, 30px); max-width: 30ch; font-size: clamp(18px, 1.55vw, 36px); line-height: 1.45; font-weight: 700; color: var(--ink2);
+.pp-op-lede { margin-top: clamp(14px, 2.4vh, 30px); max-width: 18em; font-size: clamp(18px, 1.55vw, 36px); line-height: 1.45; font-weight: 700; color: var(--ink2);
   opacity: clamp(0, (var(--op, var(--p, 0)) - 0.5) / 0.12, 1); transform: translateY(calc((1 - clamp(0, (var(--op, var(--p, 0)) - 0.5) / 0.12, 1)) * 14px)); text-wrap: balance; }
 .pp-op.is-still { --e: 1; --x: 0; }
 
@@ -111,7 +131,8 @@ html.sensory-active main.pp { background: transparent; z-index: 2; }
 .pp-hero.pp-hm { --f: clamp(0, (var(--p, 0) / 0.42 - 0.03) / 0.17, 1); }
 .pp-hm-op { --op: calc(0.3 + (var(--p, 0) - 0.5) * 1.4); position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; pointer-events: none; }
 .pp-hm-op .pp-hm-slot { opacity: 1; transform: none; }
-.pp-hm-slot img { width: 100%; height: 100%; display: block; }
+.pp-hm-slot img { width: 100%; height: 100%; display: block; opacity: clamp(0, (var(--p, 0) - 0.4) / 0.08, 1); }
+.pp-hm.is-ready .pp-hm-slot img { opacity: 0; transition: opacity 0.8s ease; }
 .pp-hm.is-still .pp-sticky { height: auto; min-height: 0; }
 .pp-hm.is-still .pp-hero-gl { position: relative; height: 100svh; }
 .pp-hm.is-still .pp-hero-copy { top: 50svh; }
@@ -134,11 +155,11 @@ html.sensory-active main.pp { background: transparent; z-index: 2; }
 .pp-row.wide { grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 6vh, 72px); }
 .pp-row.wide .pp-row-media { width: min(100%, 118svh); margin-inline: auto; }
 .pp-row.wide .pp-row-copy { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 140px); align-items: start; width: min(100%, 150svh); margin-inline: auto; }
-.pp-row.wide .pp-row-copy p { max-width: 60ch; }
+.pp-row.wide .pp-row-copy p { max-width: 36em; }
 /* the browser window: its whole height (bar + 808:616 page) fits in 80% of the screen */
 .pp-row.wide .pp-win { width: min(100%, calc((80svh - 50px) * 808 / 616)); margin-inline: auto; }
 .pp-row h3, .pp-built h3, .pp-hw h3, .pp-next h3 { font-size: clamp(28px, 3vw, 72px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; color: var(--ink); text-wrap: balance; }
-.pp-row p, .pp-built > p { font-size: clamp(17px, 1.15vw, 27px); line-height: 1.65; color: var(--ink2); max-width: 38ch; text-wrap: pretty; }
+.pp-row p, .pp-built > p { font-size: clamp(17px, 1.15vw, 27px); line-height: 1.65; color: var(--ink2); max-width: 22.8em; text-wrap: pretty; }
 .pp-row:not(.wide) h3 { margin-bottom: 18px; }
 .pp-row p + p { margin-top: 12px; }
 
@@ -277,7 +298,7 @@ html.sensory-active main.pp { background: transparent; z-index: 2; }
 
 /* The real crew card, four frames in a row */
 .pp-crewhome { margin: clamp(56px, 9vh, 110px) auto 0; width: min(100%, 124svh); }
-.pp-crewhome figcaption { margin-top: 18px; font-size: clamp(15px, 0.95vw, 21px); line-height: 1.55; color: var(--ink2); max-width: 60ch; }
+.pp-crewhome figcaption { margin-top: 18px; font-size: clamp(15px, 0.95vw, 21px); line-height: 1.55; color: var(--ink2); max-width: 36em; }
 
 /* Eight Pips, each in its own colour, in its own words */
 
@@ -288,7 +309,8 @@ html.sensory-active main.pp { background: transparent; z-index: 2; }
 /* Desktops: three real home screens, switched by scrolling */
 
 /* Strips of pips (props, the crew) sit straight on the black */
-.pp-strip { height: auto; aspect-ratio: auto; }
+.pp-strip { height: auto; aspect-ratio: auto 4 / 1; }   /* its shape until the poster is in */
+.pp-strip.is-crew { aspect-ratio: auto 30 / 7; }
 
 /* ── Moods: one beat each, pinned ── */
 .pp-moods .pp-sticky { display: grid; place-items: center; }
@@ -301,7 +323,7 @@ html.sensory-active main.pp { background: transparent; z-index: 2; }
 .pp-mood { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; opacity: 0; transform: scale(0.96); transition: opacity 0.45s ease, transform 0.6s var(--ease); pointer-events: none; }
 .pp-mood.on { opacity: 1; transform: none; }
 .pp-mood .pp-pipvid { width: min(60svh, 100%); aspect-ratio: 1; height: auto; }
-.pp-mood figcaption { margin-top: -4svh; max-width: 30ch; text-align: center; font-size: clamp(17px, 1.3vw, 30px); line-height: 1.5; color: var(--ink2); font-weight: 600; min-height: 3em; }
+.pp-mood figcaption { margin-top: -4svh; max-width: 18em; text-align: center; font-size: clamp(17px, 1.3vw, 30px); line-height: 1.5; color: var(--ink2); font-weight: 600; min-height: 3em; }
 .pp-mood figcaption b { display: none; }
 .pp-moods.is-still .pp-sticky { min-height: 0; padding: 10vh 0; }
 .pp-moods.is-still .pp-moods-in { grid-template-columns: 1fr; }
@@ -314,7 +336,7 @@ html.sensory-active main.pp { background: transparent; z-index: 2; }
 
 /* ── Applets ── */
 .pp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); margin-top: clamp(80px, 14vh, 160px); }
-.pp-pair figcaption { margin-top: 22px; font-size: clamp(16px, 1.05vw, 25px); line-height: 1.6; color: var(--ink2); max-width: 40ch; }
+.pp-pair figcaption { margin-top: 22px; font-size: clamp(16px, 1.05vw, 25px); line-height: 1.6; color: var(--ink2); max-width: 24em; }
 .pp-pair figcaption b { color: var(--ink); font-weight: 800; }
 /* the video call: the Tab5 is the picture; the MacBook peeks out behind it, top right, with its
    browser bar, a sliver of the call, the preview panel and its chin still showing.
@@ -355,7 +377,7 @@ html.sensory-active main.pp { background: transparent; z-index: 2; }
 .pp-link-line i::before, .pp-link-line i::after { content: ''; position: absolute; width: 0; height: 0; border: 5px solid transparent; }
 .pp-link-line i::before { right: 4px; top: -2px; border-left: 8px solid var(--acc); border-right: 0; }
 .pp-link-line i::after { left: 4px; bottom: -2px; border-right: 8px solid var(--ink3); border-left: 0; }
-.pp-flow figcaption { margin-top: clamp(26px, 4vh, 44px); max-width: 52ch; font-size: clamp(16px, 1.05vw, 25px); line-height: 1.6; color: var(--ink2); }
+.pp-flow figcaption { margin-top: clamp(26px, 4vh, 44px); max-width: 31.2em; font-size: clamp(16px, 1.05vw, 25px); line-height: 1.6; color: var(--ink2); }
 
 .pp-hw { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); margin-top: clamp(80px, 14vh, 160px); }
 .pp-hw h3 { font-size: clamp(24px, 2.2vw, 50px); margin-bottom: 20px; }
@@ -367,8 +389,8 @@ html.sensory-active main.pp { background: transparent; z-index: 2; }
 
 .pp-next { margin-top: clamp(80px, 14vh, 160px); }
 .pp-next h3 { margin-bottom: 20px; }
-.pp-next p { font-size: clamp(17px, 1.15vw, 27px); line-height: 1.65; color: var(--ink2); max-width: 52ch; }
-.pp-credit { margin-top: clamp(60px, 10vh, 120px); max-width: 70ch; font-size: clamp(14px, 0.75vw, 18px); line-height: 1.6; color: var(--ink3); }
+.pp-next p { font-size: clamp(17px, 1.15vw, 27px); line-height: 1.65; color: var(--ink2); max-width: 31.2em; }
+.pp-credit { margin-top: clamp(60px, 10vh, 120px); max-width: 42em; font-size: clamp(14px, 0.75vw, 18px); line-height: 1.6; color: var(--ink3); }
 .pp-credit a { color: var(--ink2); text-decoration: underline; text-underline-offset: 3px; }
 .pp-credit a:hover { color: var(--ink); }
 
@@ -402,7 +424,7 @@ html.sensory-active main.pp { background: transparent; z-index: 2; }
   .pp-hero.is-still .pp-hero-copy { transform: none; }
   .pp-hm.is-still .pp-hero-copy { top: calc(var(--pp-nav, 80px) + 3svh); }
   .pp-hero-t { font-size: clamp(110px, 34vw, 200px); }
-  .pp-hero-lead { max-width: 34ch; font-size: 17px; }
+  .pp-hero-lead { max-width: 20.4em; font-size: 17px; }
   .pp-hero-row { margin-top: 18px; }
   .pp-hero-meta { display: none; }
   .pp-row, .pp-row.flip { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 88px; }
@@ -471,7 +493,7 @@ html.sensory-active main.pp { background: transparent; z-index: 2; }
 /* ── Every Pip makes itself up: the copy with the deck under it, the slide beside, one grid ── */
 .pp-newpip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(28px, 5vw, 96px); align-items: center; margin-top: clamp(80px, 15vh, 180px); }
 .pp-newpip-copy h3 { font-size: clamp(28px, 3vw, 72px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; color: var(--ink); text-wrap: balance; margin-bottom: 18px; }
-.pp-newpip-copy > p { font-size: clamp(17px, 1.15vw, 27px); line-height: 1.65; color: var(--ink2); max-width: 40ch; text-wrap: pretty; }
+.pp-newpip-copy > p { font-size: clamp(17px, 1.15vw, 27px); line-height: 1.65; color: var(--ink2); max-width: 24em; text-wrap: pretty; }
 .pp .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ── The Pips (PipDeck): a deck of their own cards ── */

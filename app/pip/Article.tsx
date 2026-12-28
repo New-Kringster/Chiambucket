@@ -1,18 +1,15 @@
 /* The Pip article, rendered in any language: the English page (page.tsx) and
    app/[lang]/pip/page.tsx both render it. Its words come from ./_copy. */
-import localFont from 'next/font/local';
+import { pic } from '@/lib/pic';
 import ArticleRecommendations from '../../components/ArticleRecommendations';
 import AiMark from '../../components/AiMark';
 import { IcRead } from '../../components/Icons';
 import { HeroMeet, Opener, Moods, Clip, Desktops, PageFx, Touches, HatchSlides, PipDeck, type Mood, type HatchStep } from './PipFx';
 import { Tab, Win, Flow } from './Parts';
 import { loadPipCopy, type PipCopy } from './_copy';
+import { pipSans } from '../fonts';
 import { HTML_LANG, localize, type Lang } from '@/lib/i18n';
 import './pip.css';
-
-/* Pip's own typeface: the tablet's UI is set in Nunito (SIL Open Font License). Self-hosted, the
-   Latin subset of the variable font (weights 500 to 900), so the build never waits on Google Fonts. */
-const nunito = localFont({ src: './nunito-latin-var.woff2', weight: '500 900', variable: '--pp-font', display: 'swap' });
 
 export const URL = 'https://www.chiambucket.com/pip';
 
@@ -74,7 +71,7 @@ export default async function PipArticle({ lang }: { lang: Lang }) {
   };
 
   return (
-    <main className={`pp ${nunito.variable}`}>
+    <main className={`pp ${pipSans.variable}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageFx />
       <div className="pp-body">
@@ -104,7 +101,7 @@ export default async function PipArticle({ lang }: { lang: Lang }) {
             <p>{c.props.p}</p>
           </Row>
           <Row title={c.desk.title} flip
-            media={<figure className="pp-photo"><img src={I + 'desk-photo.webp'} alt={c.desk.alt} loading="lazy" decoding="async" /></figure>}>
+            media={<figure className="pp-photo"><img {...pic(I + 'desk-photo.webp')} width={1600} height={1200} alt={c.desk.alt} loading="lazy" /></figure>}>
             <p>{c.desk.p}</p>
           </Row>
         </div>
@@ -124,11 +121,11 @@ export default async function PipArticle({ lang }: { lang: Lang }) {
             <p>{c.point.p}</p>
           </Row>
           <Row title={c.markdown.title}
-            media={<Tab><img className="pp-screen" src={I + 'markdown.webp'} alt={c.markdown.alt} loading="lazy" decoding="async" /></Tab>}>
+            media={<Tab><img className="pp-screen" {...pic(I + 'markdown.webp')} alt={c.markdown.alt} loading="lazy" /></Tab>}>
             <p>{c.markdown.p}</p>
           </Row>
           <Row title={c.question.title} flip
-            media={<Tab><img className="pp-screen" src={I + 'question.webp'} alt={c.question.alt} loading="lazy" decoding="async" /></Tab>}>
+            media={<Tab><img className="pp-screen" {...pic(I + 'question.webp')} alt={c.question.alt} loading="lazy" /></Tab>}>
             <p>{c.question.p}</p>
           </Row>
           <div className="pp-touchwrap" data-pp-in><Touches words={c.touches} /></div>
@@ -147,13 +144,13 @@ export default async function PipArticle({ lang }: { lang: Lang }) {
           <div className="pp-pair" data-pp-in>
             <figure>
               <div className="pp-call">
-                <img className="pp-call-mac" src={I + 'intercom-mac.webp'} alt={c.web.macAlt} loading="lazy" decoding="async" />
-                <Tab className="pp-call-tab"><img className="pp-screen" src={I + 'intercom-call.webp'} alt={c.web.tabAlt} loading="lazy" decoding="async" /></Tab>
+                <img className="pp-call-mac" {...pic(I + 'intercom-mac.webp')} alt={c.web.macAlt} loading="lazy" />
+                <Tab className="pp-call-tab"><img className="pp-screen" {...pic(I + 'intercom-call.webp', '(max-width: 900px) 60vw, 40vw')} alt={c.web.tabAlt} loading="lazy" /></Tab>
               </div>
               <figcaption>{c.web.caption}</figcaption>
             </figure>
             <figure>
-              <Tab><img className="pp-screen" src={I + 'native.webp'} alt={c.native.alt} loading="lazy" decoding="async" /></Tab>
+              <Tab><img className="pp-screen" {...pic(I + 'native.webp')} alt={c.native.alt} loading="lazy" /></Tab>
               <figcaption>{c.native.caption}</figcaption>
             </figure>
           </div>
@@ -210,22 +207,22 @@ export default async function PipArticle({ lang }: { lang: Lang }) {
       <div className="pp-chapter" style={{ ['--acc' as string]: C.gold }}>
         <div className="pp-wrap">
           <Row title={c.subagents.title} wide
-            media={<Clip src={V + 'crew'} poster={V + 'crew.webp'} className="pp-pipvid pp-strip" label={c.subagents.label} />}>
+            media={<Clip src={V + 'crew'} poster={V + 'crew.webp'} className="pp-pipvid pp-strip is-crew" label={c.subagents.label} />}>
             <p>{c.subagents.p}</p>
           </Row>
           <figure className="pp-crewhome" data-pp-in>
-            <Tab><img className="pp-screen" src={I + 'crew-home.webp'} alt={c.crewHome.alt} loading="lazy" decoding="async" /></Tab>
+            <Tab><img className="pp-screen" {...pic(I + 'crew-home.webp')} alt={c.crewHome.alt} loading="lazy" /></Tab>
             <figcaption>{c.crewHome.caption}</figcaption>
           </figure>
           <Row title={c.tasks.title} flip
-            media={<figure className="pp-zoomlist" data-no-zoom><img src={I + 'desk-fizz.webp'} alt={c.tasks.alt} loading="lazy" decoding="async" /></figure>}>
+            media={<figure className="pp-zoomlist" data-no-zoom><img {...pic(I + 'desk-fizz.webp', '(max-width: 900px) 430px, 90vw')} alt={c.tasks.alt} loading="lazy" /></figure>}>
             <p>{c.tasks.p}</p>
           </Row>
           <Row title={c.kimi.title} wide
             media={
               <ol className="pp-steps">
                 {c.kimi.steps.map((st, i) => (
-                  <li key={i}><Tab><img className="pp-screen" src={I + `kimi-${i + 1}.webp`} alt={st.alt} loading="lazy" decoding="async" /></Tab><span>{st.caption}</span></li>
+                  <li key={i}><Tab><img className="pp-screen" {...pic(I + `kimi-${i + 1}.webp`, '(max-width: 900px) 100vw, 30vw')} alt={st.alt} loading="lazy" /></Tab><span>{st.caption}</span></li>
                 ))}
               </ol>
             }>
@@ -266,7 +263,7 @@ export default async function PipArticle({ lang }: { lang: Lang }) {
 
       </div>
 
-      <ArticleRecommendations exclude="proj-pip" />
+      <ArticleRecommendations exclude="proj-pip" lang={lang} />
     </main>
   );
 }

@@ -1,6 +1,11 @@
 /* WaterSlop article: the whole page speaks the PCB chapter's language.
    Tokens, faces and controls mirror chapter/chapter.css so the scroll-driven
    chapter and the written article read as one document. Scoped to .ws-page. */
+/* The nav's bottom edge, from components/nav.css; PageFx then measures the real one. Without it the first screen
+   moved when the script ran. */
+:root { --ws-nav: calc(56px + env(safe-area-inset-top, 0px)); }
+@media (max-width: 760px) { :root { --ws-nav: calc(52px + env(safe-area-inset-top, 0px)); } }
+
 .ws-page {
   --bg: #181716;
   --ink: #d8cbb8;
@@ -13,7 +18,7 @@
   --btn-ink: #28231e;
   --blue-bg: #07101b;
   --serif: "Libre Baskerville", Baskerville, "Times New Roman", serif;
-  --sans: Manrope, Arial, sans-serif;
+  --sans: Manrope, 'Manrope fallback', Arial, sans-serif;
   position: relative;
   z-index: 2;
   background: var(--bg);

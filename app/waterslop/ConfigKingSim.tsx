@@ -1,6 +1,7 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
+import { picUrl } from '@/lib/pic';
 import { useFrame } from './Story';
 import { useUi } from './UiContext';
 
@@ -1077,7 +1078,10 @@ export default function ConfigKingSim({ scene = 'free', keys = true, className, 
         </>
       )}
       <div ref={unitRef} className="ck-unit" style={unit}>
-        <img src="/images/waterslop/cardputer.webp" alt="" draggable={false} />
+        <picture>
+          <source type="image/avif" srcSet={picUrl('/images/waterslop/cardputer.webp', 1280)} />
+          <img src="/images/waterslop/cardputer.webp" alt="" loading="lazy" decoding="async" draggable={false} />
+        </picture>
         <canvas ref={small} className={`ck-lcd${!zoom && keys ? ' live' : ''}`} aria-hidden="true" style={{ left: pct(LCD.x), top: pct(LCD.y), width: pct(LCD.w), height: pct(LCD.h) }} {...(zoom ? {} : touch)} />
         {!zoom && <div className="ck-lcd-hint" style={{ left: pct(LCD.x), top: pct(LCD.y), width: pct(LCD.w), height: pct(LCD.h) }}>{hint}</div>}
         <div className="ck-kb" aria-label={ui.keyboard}>
@@ -1180,11 +1184,12 @@ export const CK_STYLE = `
   .ck-unit { position: absolute; filter: drop-shadow(0 22px 34px #000b); --ck-mx: 220%; --ck-my: 220%;
     transition: --ck-mx 0.56s cubic-bezier(0.2, 0.75, 0.2, 1), --ck-my 0.56s cubic-bezier(0.2, 0.75, 0.2, 1); }
   /* masked inside the unit (the photo and the key glows), so the unit's own shadow is not clipped */
-  .ck-unit > img, .ck-unit > .ck-kb { -webkit-mask-image: radial-gradient(ellipse var(--ck-mx) var(--ck-my) at 40.2% 20.2%, #000 52%, transparent 100%); mask-image: radial-gradient(ellipse var(--ck-mx) var(--ck-my) at 40.2% 20.2%, #000 52%, transparent 100%); }
+  .ck-unit > picture > img, .ck-unit > .ck-kb { -webkit-mask-image: radial-gradient(ellipse var(--ck-mx) var(--ck-my) at 40.2% 20.2%, #000 52%, transparent 100%); mask-image: radial-gradient(ellipse var(--ck-mx) var(--ck-my) at 40.2% 20.2%, #000 52%, transparent 100%); }
   /* the magnified screen and its callout fade in as the device moves down under them */
   .ck-zoom, .ck-callout { animation: ck-in 0.5s cubic-bezier(0.2, 0.75, 0.2, 1) both; }
   @keyframes ck-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
-  .ck-unit > img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+  .ck-unit > picture { display: contents; }
+  .ck-unit > picture > img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
   .ck-lcd { position: absolute; display: block; background: #000; border-radius: 0.2cqw; }
   .ck-lcd.live { cursor: pointer; }
   .ck-kb { position: absolute; inset: 0; pointer-events: none; }

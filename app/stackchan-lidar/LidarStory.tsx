@@ -9,6 +9,12 @@
   hands the scene its shot and t (the scene eases toward it), and writes t to
   the chapter as --t so its captions can come and go.
 
+  Until the scene is up, stills of it stand in (STILLS, cut from the scene
+  itself): the opening frame is in the page's HTML, laid exactly where the
+  scene draws it, and the later ones load as the reader gets to them. The
+  scene, about 650 KB with three.js, is fetched once the page has settled. On a
+  poor connection it isn't fetched, and the stills tell the story.
+
   The route takes the page over like Pip's: the body is the warm black of the
   scene until the recommendations, where the painted night scene shows again
   (html.lr-end). Without WebGL, or with reduced motion, html.lr-flat collapses
@@ -16,14 +22,22 @@
   jump between chapters.
 */
 import { useEffect, useRef, useState } from 'react';
-import { createLidarScene, hasWebGL, type LidarScene, type Shot } from './lidarScene';
+import { whenSettled } from '@/lib/settle';
+import { hasWebGL } from './data';
+import type { LidarScene, Shot } from './lidarScene';
 
 export type Chapter = { id: string; name: string };
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
+/* The stand-in views in order: the robot, the scan half filled in, the whole room by depth, and in colour. */
+const STILLS = ['meet', 'sweep', 'room', 'colour'] as const;
+const stillAt = (shot: Shot, t: number) => (shot === 'meet' ? 0 : shot === 'sweep' ? (t < 0.72 ? 1 : 2) : shot === 'colour' ? (t < 0.45 ? 2 : 3) : 3);
+const S = '/images/stackchan-lidar/still-';
+
 export default function LidarStory({ chapters, label }: { chapters: Chapter[]; label: string }) {
   const host = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(chapters[0]?.id);
+  const [still, setStill] = useState({ on: 0, upTo: 0 });   // the one showing, and how many have been asked for
 
   useEffect(() => {
     const html = document.documentElement;
@@ -33,12 +47,25 @@ export default function LidarStory({ chapters, label }: { chapters: Chapter[]; l
     if (end) eo.observe(end);
 
     const flat = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !hasWebGL();
-    let scene: LidarScene | null = null;
+    let scene: LidarScene | null = null, alive = true, calm = () => {};
     if (flat) html.classList.add('lr-flat');
     else {
-      try { scene = createLidarScene(host.current!); } catch { html.classList.add('lr-flat'); }
-      // development only: lets screenshot scripts snap the camera to its target (window.__lidar.settle())
-      if (process.env.NODE_ENV !== 'production' && scene) (window as unknown as { __lidar?: LidarScene }).__lidar = scene;
+      calm = whenSettled((slow) => {
+        if (slow) return;   // the stills carry on
+        import('./lidarScene').then(({ createLidarScene }) => {
+          if (!alive) return;
+          scene = createLidarScene(host.current!);
+          // development only: lets screenshot scripts snap the camera to its target (window.__lidar.settle())
+          if (process.env.NODE_ENV !== 'production') (window as unknown as { __lidar?: LidarScene }).__lidar = scene;
+          return scene.ready.then(() => {
+            if (!alive) return;
+            ready = true;
+            scene!.resize();
+            update(); scene!.settle(); visible();
+            html.classList.add('lr-ready');
+          });
+        }).catch((e) => { console.error('LiDAR scene', e); scene?.destroy(); scene = null; ready = false; });
+      });
     }
 
     const shots = Array.from(document.querySelectorAll<HTMLElement>('[data-shot]'));
@@ -60,6 +87,9 @@ export default function LidarStory({ chapters, label }: { chapters: Chapter[]; l
       if (scene && ready) {
         scene.setShot(shot, t);
         if (shot !== lastShot) { lastShot = shot; html.dataset.lrShot = shot; }
+      } else if (!flat && window.scrollY > 0) {
+        const on = stillAt(shot, t), upTo = Math.min(on + 1, STILLS.length - 1);
+        setStill((v) => (v.on === on && v.upTo >= upTo ? v : { on, upTo: Math.max(v.upTo, upTo) }));
       }
       // the chapter dots follow whichever chapter's top has passed the middle
       let cur = marks[0]?.id;
@@ -73,16 +103,11 @@ export default function LidarStory({ chapters, label }: { chapters: Chapter[]; l
     mo.observe(html, { attributes: true, attributeFilter: ['class'] });
     document.addEventListener('visibilitychange', visible);
     const onResize = () => { scene?.resize(); kick(); };
-    scene?.ready.then(() => {
-      ready = true;
-      scene!.resize();
-      html.classList.add('lr-ready');
-      update(); scene!.settle(); visible();
-    }).catch(() => html.classList.add('lr-flat'));
     window.addEventListener('scroll', kick, { passive: true });
     window.addEventListener('resize', onResize);
     update();
     return () => {
+      alive = false; calm();
       cancelAnimationFrame(raf); eo.disconnect(); mo.disconnect();
       document.removeEventListener('visibilitychange', visible);
       window.removeEventListener('scroll', kick); window.removeEventListener('resize', onResize);
@@ -94,7 +119,17 @@ export default function LidarStory({ chapters, label }: { chapters: Chapter[]; l
 
   return (
     <>
-      <div className="ls-bg" aria-hidden="true"><div className="ls-gl" ref={host} /></div>
+      <div className="ls-bg" aria-hidden="true">
+        <div className="ls-stand">
+          {STILLS.slice(0, still.upTo + 1).map((name, i) => (
+            <picture key={name} className={`is-${name}${i === still.on ? ' is-on' : ''}`}>
+              <source media="(min-aspect-ratio: 1/1)" srcSet={`${S}${name}-wide.avif`} type="image/avif" />
+              <img src={`${S}${name}.avif`} alt="" loading="eager" fetchPriority={i ? 'auto' : 'high'} decoding="async" />
+            </picture>
+          ))}
+        </div>
+        <div className="ls-gl" ref={host} />
+      </div>
       <nav className="ls-dots" aria-label={label}>
         {chapters.map((c) => (
           <a key={c.id} href={`#${c.id}`} className={c.id === current ? 'is-on' : ''} aria-current={c.id === current ? 'true' : undefined}>

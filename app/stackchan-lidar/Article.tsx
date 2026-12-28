@@ -8,6 +8,7 @@ import ArticleRecommendations from '../../components/ArticleRecommendations';
 import FlashdeckEmbed from '../../components/FlashdeckEmbed';
 import LidarStory, { type Chapter } from './LidarStory';
 import LidarVideo from './LidarVideo';
+import { pic } from '@/lib/pic';
 import PlyPlayground from './PlyPlayground';
 import { loadLidarCopy } from './_copy';
 import { HTML_LANG, localize, type Lang } from '@/lib/i18n';
@@ -62,7 +63,7 @@ export default async function LidarArticle({ lang }: { lang: Lang }) {
       {/* ── Meet: Stack-chan close up beside the title; at the end the camera swings behind it ── */}
       <header className="ls-pin is-meet" data-shot="meet" id="top">
         <div className="ls-sticky">
-          <img className="ls-still" src={I + 'shot-meet.webp'} alt={c.hero.alt} />
+          <img className="ls-still" {...pic('/images/stackchan-lidar/shot-meet.webp', '(max-width: 900px) 100vw, 1240px')} alt={c.hero.alt} loading="lazy" />
           <div className="ls-intro">
             <a className="ls-back" href={localize('/#projects', lang)}>{c.hero.back}</a>
             <div className="ls-tags">
@@ -90,7 +91,7 @@ export default async function LidarArticle({ lang }: { lang: Lang }) {
       {/* ── The sweep: the real scan fills in as the head pans across ── */}
       <section className="ls-pin is-sweep" data-shot="sweep" id="sweep">
         <div className="ls-sticky">
-          <img className="ls-still" src={I + 'shot-sweep.webp'} alt={c.sweep.alt} />
+          <img className="ls-still" {...pic('/images/stackchan-lidar/shot-sweep.webp', '(max-width: 900px) 100vw, 1240px')} alt={c.sweep.alt} loading="lazy" />
           <Cap a={0.04} b={0.5} n="01" title={sw1.title}>
             <p>{sw1.p}</p>
           </Cap>
@@ -103,7 +104,7 @@ export default async function LidarArticle({ lang }: { lang: Lang }) {
       {/* ── Colour: depth fades into the photos' colours as the view pulls back ── */}
       <section className="ls-pin is-colour" data-shot="colour" id="colour">
         <div className="ls-sticky">
-          <img className="ls-still" src={I + 'shot-colour.webp'} alt={c.colour.alt} />
+          <img className="ls-still" {...pic('/images/stackchan-lidar/shot-colour.webp', '(max-width: 900px) 100vw, 1240px')} alt={c.colour.alt} loading="lazy" />
           <Cap a={0.06} b={0.55} n="02" title={co1.title}>
             <p>{co1.p}</p>
           </Cap>
@@ -133,7 +134,7 @@ export default async function LidarArticle({ lang }: { lang: Lang }) {
               {c.setup.parts.map((p, i) => <li key={i}>{p}</li>)}
             </ul>
             <figure className="ls-photo">
-              <img src={I + 'cover.webp'} alt={c.setup.photoAlt} loading="lazy" />
+              <img {...pic('/images/stackchan-lidar/cover.webp', '(max-width: 900px) 100vw, 240px')} width={900} height={912} alt={c.setup.photoAlt} loading="lazy" />
               <figcaption>{c.setup.photoCaption}</figcaption>
             </figure>
           </div>
@@ -144,7 +145,7 @@ export default async function LidarArticle({ lang }: { lang: Lang }) {
         </section>
       </div>
 
-      <ArticleRecommendations exclude="proj-lidar" />
+      <ArticleRecommendations exclude="proj-lidar" lang={lang} />
     </main>
   );
 }

@@ -8,9 +8,10 @@ import { useEffect, useRef, type CSSProperties } from 'react';
    bright dissolve to show the article.
 
    It plays once per tab session, on a full load or a client navigation. Any
-   click, key or wheel skips to the dissolve. Reduced motion, or a second visit
-   in the same session, never shows it. The inline script hides it before first
-   paint in those cases; a CSS timeout removes it if scripts never run.
+   click, key or wheel skips to the dissolve. Reduced motion, a poor connection or
+   a second visit in the same session never shows it. The inline script hides it
+   before first paint in those cases. If the page's scripts are not here when the
+   drums have settled, CSS alone fades it out.
 
    The drums spell the product's name in every language; the caption under
    them comes from the page's copy. */
@@ -41,7 +42,9 @@ export default function Entrance({ caption }: { caption: string }) {
     const html = document.documentElement;
     let seen = false;
     try { seen = sessionStorage.getItem(SKIP) === '1'; } catch { /* private mode */ }
-    if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.classList.add('gone'); return; }
+    // too late: the drums have settled and CSS has already begun to fade the plate
+    const rolled = Number(el.querySelector('.wi-reel')?.getAnimations?.()[0]?.currentTime ?? 0) || 0;
+    if (seen || rolled > 3000 || document.documentElement.classList.contains('ws-intro-skip') || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.classList.add('gone'); return; }
 
     html.dataset.intro = '1';
     el.classList.add('run');
@@ -137,7 +140,7 @@ export default function Entrance({ caption }: { caption: string }) {
         </div>
         <p className="wi-cap">{caption}</p>
       </div>
-      <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem('${SKIP}')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('ws-intro-skip')}catch(e){}` }} />
+      <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem('${SKIP}')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches||(function(c){return c&&(c.saveData||(c.effectiveType&&c.effectiveType!=='4g')||c.downlink<1.5)})(navigator.connection))document.documentElement.classList.add('ws-intro-skip')}catch(e){}` }} />
       <style>{CSS}</style>
     </>
   );
@@ -146,7 +149,7 @@ export default function Entrance({ caption }: { caption: string }) {
 const CSS = `
 html.ws-intro-skip #ws-intro { display: none; }
 .wi { position: fixed; inset: 0; z-index: 10000; background: #181716; color: #d8cbb8; display: grid; place-items: center; overflow: hidden;
-  animation: wi-failsafe 0.01s linear 6s forwards; --cell: min(8.4vw, 98px); }
+  animation: wi-failsafe 0.6s ease 3s forwards; --cell: min(8.4vw, 98px); }
 .wi.run { animation: none; }
 .wi.gl { background: transparent; }
 .wi-glhost, .wi-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

@@ -148,9 +148,13 @@ export default function DrumNetFilm({ chapter, t: tx }: { chapter: string; t: Fi
     reducedRef.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     FILES.forEach((f) => { const im = new Image(); im.src = A + f; images.current[f] = im; });
     Promise.all([document.fonts?.load("16px 'Libre Baskerville'"), document.fonts?.load('16px Manrope')].filter(Boolean)).catch(() => {});
-    last.current = performance.now();
-    raf.current = requestAnimationFrame(tick);
     const el = section.current!;
+    // the map is redrawn only while the film is on screen or about to be
+    const seen = new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf.current);
+      if (e.isIntersecting) { last.current = performance.now(); raf.current = requestAnimationFrame(tick); }
+    }, { rootMargin: '50% 0px' });
+    seen.observe(el);
     // The film sits over the end of the 3D chapter (margin-top: -100svh) and stays
     // invisible until its top reaches the top of the screen, where its first frame
     // is the chapter's last: the same photo, full-bleed. It starts there, not before,
@@ -235,7 +239,6 @@ export default function DrumNetFilm({ chapter, t: tx }: { chapter: string; t: Fi
       }
     };
     const onScrollPlace = () => { if (!sraf) sraf = requestAnimationFrame(place); };
-    el.dataset.under = 'true';
     place();
     window.addEventListener('scroll', onScrollPlace, { passive: true });
     window.addEventListener('resize', onScrollPlace);
@@ -250,7 +253,7 @@ export default function DrumNetFilm({ chapter, t: tx }: { chapter: string; t: Fi
     const w = window as unknown as { __dnf?: unknown };
     w.__dnf = { seek: (s: number) => { t.current = Math.max(0, Math.min(TOTAL - 0.001, s)); cam.current = null; }, pause: () => { playingRef.current = false; setPlaying(false); }, play: () => { playingRef.current = true; setPlaying(true); }, zoom: (z: boolean) => { zoomRef.current = z; setZoomOut(z); }, starts: STARTS, total: TOTAL };
     return () => {
-      cancelAnimationFrame(raf.current); cancelAnimationFrame(sraf); io.disconnect();
+      cancelAnimationFrame(raf.current); cancelAnimationFrame(sraf); io.disconnect(); seen.disconnect();
       window.removeEventListener('scroll', onScrollPlace); window.removeEventListener('resize', onScrollPlace);
       disarm(); window.clearTimeout(nudgeTimer.current);
       delete w.__dnf;
@@ -299,7 +302,7 @@ export default function DrumNetFilm({ chapter, t: tx }: { chapter: string; t: Fi
 
   const sc = tx.scenes[SCENES[k].id];
   return (
-    <section ref={section} id="drumnet" className="dnf" aria-label={tx.aria}>
+    <section ref={section} id="drumnet" className="dnf" data-under="true" aria-label={tx.aria}>
       <canvas ref={canvas} aria-hidden="true" />
       <div className="ws-stage-chapter dnf-chapter">{fill(ui.chapterDash, { n: chapter })}<span>{tx.title}</span></div>
       <div ref={copy} className="dnf-copy" aria-live="polite">

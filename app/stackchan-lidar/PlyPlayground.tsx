@@ -3,12 +3,14 @@
   The playground around plyViewer.ts: Braven's scan to turn, move, zoom and
   recolour, and room for the reader's own .ply (a link or a drop). The few
   controls sit on the view itself: the colour switch, Stack-chan's view, reset
-  and full screen. It loads when it comes near the screen and renders only
-  while it is on screen.
+  and full screen. It loads when it comes near the screen (on a poor
+  connection, when it is touched) and renders only while it is on screen.
 */
 import { useEffect, useRef, useState } from 'react';
-import { createPlyViewer, PlyError, type PlyInfo, type PlyViewer } from './plyViewer';
-import { hasWebGL } from './lidarScene';
+import { slowNet } from '@/lib/net';
+import { pic } from '@/lib/pic';
+import { hasWebGL } from './data';
+import type { PlyErrorCode, PlyInfo, PlyViewer } from './plyViewer';
 import type { LidarCopy } from './_copy';
 import { fill } from '@/lib/fill';
 
@@ -37,22 +39,32 @@ export default function PlyPlayground({ still, stillAlt, t }: { still: string; s
   const [drag, setDrag] = useState(false);
   const [touched, setTouched] = useState(false);
   const [coarse, setCoarse] = useState(false);
+  const [tap, setTap] = useState(false);   // slow connection: the still shows until the reader touches the view
   const last = useRef<File | null>(null);
+  const wake = useRef<(() => Promise<void>) | null>(null);
 
   useEffect(() => {
     const el = box.current, gl = host.current;
     if (!el || !gl) return;
     setCoarse(window.matchMedia('(pointer: coarse)').matches);
     if (!hasWebGL()) { setState('flat'); return; }
-    let alive = true;
+    let alive = true, asked: Promise<void> | null = null, shown = false;
+    const open = () => asked ??= (() => {
+      el.removeEventListener('pointerdown', open);
+      setState('loading');
+      return import('./plyViewer').then(({ createPlyViewer }) => {
+        if (!alive) return;
+        const v = viewer.current = createPlyViewer(gl);
+        v.resize();
+        v.setActive(shown);
+        return v.bundled().then((i) => { if (alive) { setInfo(i); setState('ready'); } });
+      }).catch(() => { if (alive) setState('flat'); });
+    })();
+    wake.current = open;
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !viewer.current) {
-        setState('loading');
-        try { viewer.current = createPlyViewer(gl); } catch { setState('flat'); return; }
-        viewer.current.resize();
-        viewer.current.bundled().then((i) => { if (!alive) return; setInfo(i); setState('ready'); }).catch(() => setState('flat'));
-      }
-      viewer.current?.setActive(e.isIntersecting);
+      shown = e.isIntersecting;
+      if (shown && !asked) { if (slowNet()) { setTap(true); el.addEventListener('pointerdown', open); } else open(); }
+      viewer.current?.setActive(shown);
     }, { rootMargin: '200px' });
     io.observe(el);
     const onResize = () => viewer.current?.resize();
@@ -62,7 +74,7 @@ export default function PlyPlayground({ still, stillAlt, t }: { still: string; s
     window.addEventListener('resize', onResize);
     document.addEventListener('fullscreenchange', onFull);
     return () => {
-      alive = false; io.disconnect();
+      alive = false; io.disconnect(); el.removeEventListener('pointerdown', open);
       window.removeEventListener('resize', onResize); document.removeEventListener('fullscreenchange', onFull);
       window.removeEventListener('keydown', onKey); document.documentElement.classList.remove('pg-lock');
       viewer.current?.destroy(); viewer.current = null;
@@ -70,10 +82,14 @@ export default function PlyPlayground({ still, stillAlt, t }: { still: string; s
   }, []);
 
   const load = async (f: File, y = upY) => {
+    await wake.current?.();
     if (!viewer.current) return;
     setErr(''); last.current = f; setEye(false);
     try { setInfo(await viewer.current.open(f, y)); }
-    catch (e) { setErr(e instanceof PlyError ? t.errors[e.code] : e instanceof Error ? e.message : t.errors.unreadable); }
+    catch (e) {
+      const code = (e as { code?: PlyErrorCode }).code;   // a PlyError's; other errors have none, or a number
+      setErr(typeof code === 'string' ? t.errors[code] : e instanceof Error ? e.message : t.errors.unreadable);
+    }
   };
   const back = async () => { if (!viewer.current) return; setErr(''); last.current = null; setEye(false); setInfo(await viewer.current.bundled()); };
   /* Full screen: the browser's own where it allows it for an element; phones that don't (Safari on iPhone)
@@ -96,7 +112,7 @@ export default function PlyPlayground({ still, stillAlt, t }: { still: string; s
   const hint = coarse ? t.hintTouch : t.hintMouse;
 
   return (
-    <div className={`pg is-${state}${drag ? ' is-drag' : ''}`} data-no-zoom>
+    <div className={`pg is-${state}${tap && state !== 'ready' ? ' is-tap' : ''}${drag ? ' is-drag' : ''}`} data-no-zoom>
       <div className={`pg-view${full ? ' is-full' : ''}`} ref={box}
         onPointerDown={() => setTouched(true)}
         onWheel={() => setTouched(true)}
@@ -104,9 +120,9 @@ export default function PlyPlayground({ still, stillAlt, t }: { still: string; s
         onDragLeave={() => setDrag(false)}
         onDrop={(e) => { e.preventDefault(); setDrag(false); const f = e.dataTransfer.files?.[0]; if (f) load(f); }}>
         <div className="pg-gl" ref={host} role="img" aria-label={t.view} />
-        <img className="pg-still" src={still} alt={stillAlt} loading="lazy" />
+        <img className="pg-still" {...pic(still, '(max-width: 900px) 100vw, 1100px')} alt={stillAlt} loading="lazy" />
         {state === 'loading' && <p className="pg-msg">{t.loading}</p>}
-        {state === 'ready' && !touched && <p className="pg-msg is-hint" aria-hidden="true">{hint}</p>}
+        {(state === 'ready' || (tap && state === 'idle')) && !touched && <p className="pg-msg is-hint" aria-hidden="true">{hint}</p>}
         {drag && <p className="pg-drop">{t.drop}</p>}
         {info && state === 'ready' && (
           <p className="pg-stat"><b>{info.name}</b><span>{fill(t.stat, { n: fmt(info.points), size: sizeTxt })}</span></p>
@@ -138,7 +154,7 @@ export default function PlyPlayground({ still, stillAlt, t }: { still: string; s
       </div>
 
       <div className="pg-files">
-        <button type="button" className="pg-text" onClick={() => file.current?.click()} disabled={state !== 'ready'}>{t.open}</button>
+        <button type="button" className="pg-text" onClick={() => file.current?.click()} disabled={state !== 'ready' && !(tap && state === 'idle')}>{t.open}</button>
         <input ref={file} type="file" accept=".ply" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) load(f); e.target.value = ''; }} />
         {info && !info.robot ? (
           <>

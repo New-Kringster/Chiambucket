@@ -2,9 +2,11 @@
 
 import { useEffect, useRef } from 'react';
 import { chapterMarkup } from './chapter/markup.js';
-import { mountChapter } from './chapter/chapter.js';
 import './chapter/chapter.css';
 import './waterslop.css';
+import { whenSettled } from '@/lib/settle';
+import { slowNet } from '@/lib/net';
+import { whenNear } from './near';
 
 // Rendered on the server too, so the component notes are in the HTML. The
 // exported chapter numbers itself V and calls the board WaterSlop; the article
@@ -18,12 +20,38 @@ export default function WaterslopChapter({ labels }: { labels: Labels }) {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const unmount = mountChapter(el, {
-      assetBase: '/waterslop/',
-      // The chapter's stage is opaque; the scene behind the page needs nothing from it.
-      onCover: () => {},
-    });
-    return unmount;
+    let off = false, started = false, at = '', unmount = () => {};
+    const start = async (slow: boolean) => {
+      if (started || off) return;
+      started = true;
+      const { mountChapter } = await import('./chapter/chapter.js');
+      if (off) return;
+      el.removeEventListener('click', onLink);
+      unmount = mountChapter(el, {
+        assetBase: '/waterslop/',
+        at,
+        // on a poor connection the 3D waits for the reader to reach it; the words don't
+        ready: slow ? whenNear(el, 0) : undefined,
+      });
+    };
+    // An address naming one of the chapter's own stops: only its code knows where that is. A section of the page with
+    // the same name (power, camera, enclosure) comes first, and the browser finds that one by itself.
+    const { hash } = window.location;
+    const there = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+    const toStop = hash.length > 1 && (!there || el.contains(there));
+    const onLink = (e: MouseEvent) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!a) return;
+      e.preventDefault();
+      window.history.pushState(null, '', a.hash);
+      at = a.hash.slice(1);   // the chapter goes there as it wakes
+      start(slowNet());
+    };
+    el.addEventListener('click', onLink);
+    let stop = () => {};
+    if (toStop) start(slowNet());
+    else stop = whenSettled((slow) => { whenNear(el, 1.5).then(() => start(slow)); });
+    return () => { off = true; stop(); el.removeEventListener('click', onLink); unmount(); };
   }, []);
   return (
     <div
