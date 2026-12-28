@@ -28,7 +28,7 @@
   they do, and a #link's target is lined up again once the page has settled. Without
   JavaScript, <noscript> links the stylesheets as usual.
 */
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, copyFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import postcss from 'postcss';
 import { minify, absolute } from './css-tools.mjs';
@@ -220,4 +220,6 @@ for (const file of walk(APP)) {
   writeFileSync(file, html);
   pages++; before += urls.reduce((n, u) => n + readFileSync(onDisk(u)).length, 0); after += top.length;
 }
+// Next writes the 404 page twice, and this copy is the one Vercel serves
+copyFileSync(join(APP, '_not-found.html'), '.next/server/pages/404.html');
 console.log(`first paint: ${pages} pages, about ${(after / pages / 1024).toFixed(0)} KB of CSS before the first paint instead of ${(before / pages / 1024).toFixed(0)} KB in files`);
